@@ -4,7 +4,7 @@ The following data is the minimum necessary to start a simulation with near bare
 
 * Meteorology data with sub-daily resolution (recommended between 15 min to 6hr)
 * Radiation data, with sub-daily resolution (recommended between 15 min to 1hr)
-* [[ED2IN_Namelist|ED2IN]] with the appropriate configuration.
+* [[Ed2in_Namelist|ED2IN]] with the appropriate configuration.
 
 === Additional data required for a regional ED2 simulation. ===
 
