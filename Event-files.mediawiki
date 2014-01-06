@@ -1,0 +1,51 @@
+==EVENTS events.xml ==
+
+The events.xml file is an optional file that can be added to deal with events when it is desirable to specify a specific date. This was developed to deal with agricultural management and disturbance, and it contrasts the default model behavior that updates only once per year in June. 
+
+All units for the highest level are date. Lower levels can have density, e.g. kg/ha for fertilizer or individuals/m2 for planting density. 
+
+The location of the events.xml file is set in the ED2IN file as NL%EVENT_FILE. Event types and details are set in EDBRAMS/ED/src/dynamics/events.f90. 
+
+{| border="1"
+!Variable
+!specifier
+!units
+!Description
+|-
+|fertilize
+|<type>
+|kg/ha
+|
+|-
+|till
+|
+|
+|
+|-
+|planting 
+|<density> 
+|individuals / m^2
+|add new individuals at any date in run.
+|-
+|irrigate
+|
+|
+|
+|-
+|pesticide
+|
+|
+|
+|-
+|harvest
+|<agb_frac>
+
+<bgb_frac>
+
+<fol_frac>
+
+<stor_frac>
+|fraction [0,1]
+|fraction of each component removed 
+|-
+|}
