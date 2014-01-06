@@ -1,0 +1,20 @@
+== Useful Constants and Conversions ==
+
+Temperature :   0 C = 273.15 K
+
+Pressure:  1 Pa ≡ 1 N/m² = 10−5  bar = 9.8692×10−6 atm = 7.5006×10−3 mmHG = 145.04×10−6 psi
+
+Moisture:  1 mm/m2 = 1 liter/m2 = 1 kg/m2
+
+Latent heat:  2272 j/g   -> 1 mm/day = 2272000W/kg / 86400sec/day = 26.2963 W/m2
+
+	1kg/m2s = 2272000 W/m2
+
+Flux:  1 umol/m2/s 	=  0.010368 tC/ha/day 
+			= 3.786912 tC/ha/yr
+			= 1.2E-8 kg/m2/s
+
+Time:  86400 sec = 1day
+
+Biomass:
+	1 kg/m2 = 10 tC/ha
