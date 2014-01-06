@@ -1,0 +1,62 @@
+'''Ecosystem Demography Model (ED) version 2.1'''
+
+Current and past releases of the ED code can be found on the [http://www.oeb.harvard.edu/faculty/moorcroft/code_and_data/index.html Moorcroft Lab website]
+
+== Research Overview ==
+
+* [[Model Overview]]
+
+* [[ED Release Notes]]
+
+* [[Code Organization and Design Philosophy]]
+
+* [[Publications]]
+
+* [[Current Projects and Future Development]]
+
+== Installation ==
+
+* [[Quick Start]]
+
+== Configuration ==
+
+* [[ED2IN Namelist]]: Used to control model settings
+
+* [[Model parameters and XML parameter files]]
+
+* [[Event Files]]: Allows specification of dates and impacts of specific management activities and disturbance events
+
+* [[Initial Conditions]]
+** Land cover
+** Vegetation composition and structure
+** Soil biogeochemisty and thermodynamics
+
+* [[Plant Functional Types]]
+
+* [[Drivers]]
+** Meteorology
+** Land use
+
+* [[Glossary / Unit Conversions]]
+
+== Troubleshooting ==
+
+* [[FAQ]]
+
+* [[Common Mistakes]]
+
+* [[Error Messages]]
+
+== Utilities ==
+
+* [[RAPP|NCEP Re-Analysis Pre-Processor (RAPP)]]
+
+* [[Output/Post-processing]]
+
+* [[EDDI - Ecosystem Demography Display Interface]]
+
+* [[User Scripts]]
+
+== Technical Manuals ==
+
+Hybrid Integration:  [http://web.mit.edu/~rknox/Public/TechMan_ED21_Hybrid.pdf TechMan_ED21_Hybrid.pdf]

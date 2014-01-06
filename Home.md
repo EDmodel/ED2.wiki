@@ -1,1 +1,0 @@
-Welcome to the ED2 wiki!
