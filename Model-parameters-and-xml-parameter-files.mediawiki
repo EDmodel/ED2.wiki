@@ -693,3 +693,191 @@ Parameters controlling the fusion and fission of patches and cohorts due to dist
 |Maximum patch age for fusion
 |}
 
+=== DISTURBANCE <disturbance> ===
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|patch_dynamics
+|Bool
+|Specifies if we include disturbance
+|-
+|min_new_patch_area
+|Proportion
+|Minimum area required to make a new patch
+|-
+|include_fire
+|0/1
+|set this to 1 to turn on internally-calculated fire dynamics
+|-
+|ianth_disturb
+|0/1
+|set this to 1 to include anthropogenic disturbance
+|-
+|treefall_disturbance_rate
+|1/years
+|Treefall disturbance rate
+|-
+|treefall_hite_threshold
+|Meters
+|Cohorts above vs below this height are treated differently during treefall
+|-
+|treefall_age_threshold
+|years
+|Patches below this age do not suffer treefall disturbance
+|-
+|plantation-year
+|
+|Minimum year for which plantations occur.
+|-
+|plantation_rotation
+|
+|Number of years that plantations require to reach maturity.
+|-
+|mature_harvest_age
+|
+|Number of years that non-plantation forest requires to reach maturity.
+|-
+|forestry_on
+|0/1
+|Set to 1 to turn on forest harvesting.
+|-
+|agriculture_on
+|0/1
+|Set to 1 to turn on agriculture.
+|-
+|fire_dryness_threshold
+|meters
+|fire may occur if the amount of (soil+surface) water falls below this depth.
+|-
+|fire_parameter
+|dimensionless
+|controls speed of fire spread.
+|}
+
+=== PHYSIOLOGY <physiology> ===
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|istoma_scheme
+|0/1
+|Set to 0 to solve the full stomatal conductance-photosynthesis equations.  Set to 1 to use an approximate but faster form of the equations.
+|-
+|n_plant_lim
+|0/1
+|If this is set to 1, nitrogen limitation will applied to plants.  In this case, you will also need to be sure to initialize nitrogen correctly.  
+|}
+
+=== PHENOLOGY <phenology> ===
+
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|retained_carbon_fraction
+|fraction ranging from 0-1.
+|Fraction of carbon translocated from leaf to storage before leaf scenecence
+|-
+|theta_crit
+|fraction ranging from 0-1.
+|This is a soil water threshold.  When soil water (as a fraction of saturation) sinks below this threshold, drought deciduous plants drop their leaves.  When soil water (as a fraction of saturation) rises above this threshold, drought deciduous plants flush their leaves.
+|-
+|dl_tr
+|minutes
+|daylength threshold used in Botta et al. phenology scheme
+|-
+|st_tr1
+|K
+|soil temperature threshold used in Botta et al. phenology scheme
+|-
+|st_tr2
+|K
+|soil temperature threshold used in Botta et al. phenology scheme
+|-
+|phen_a
+|days
+|parameter used to determine timing of leaf flush in Botta et al. phenology scheme.
+|-
+|phen_b
+|days
+|parameter used to determine timing of leaf flush in Botta et al. phenology scheme.
+|-
+|phen_c
+|1/days
+|parameter used to determine timing of leaf flush in Botta et al. phenology scheme.
+|-
+|iphen_scheme
+| categorical
+|Flag specifying which phenology scheme to use.
+0 - Botta et al. for cold deciduous.  Simple theta_crit threshold for drought deciduous.
+1 - Prescribed phenology.
+2 - Botta et al. for cold deciduous.  Kim et al. for drought deciduous.
+3 - Botta et al. for cold deciduous.  Kim et al. for drought deciduous and light phenology (not tested).
+|-
+|iphenys1
+|(year)
+|If using a prescribed phenology scheme, this is the earliest year for which spring phenology data exists.
+|-
+|iphenysf
+|(year)
+|If using a prescribed phenology scheme, this is the latest year for which spring phenology data exists.
+|-
+|iphenyf1
+|(year)
+|If using a prescribed phenology scheme, this is the earliest year for which fall phenology data exists.
+|-
+|iphenyff
+|(year)
+|If using a prescribed phenology scheme, this is the latest year for which fall phenology data exists.
+|}
+
+
+== SPATIAL PARAMETERS ==
+
+=== SOILS ===
+
+	In addition to parameters that apply to the model as a whole, there are parameters that vary in space.  Foremost among these are the parameters for soil physics.  The soil physics for a polygon are set using two databases.  First, the soils are set using a global dataset from the UN Food and Agriculture Organization (FAO) at a 1x1 degree resolution that has been converted to a HDF5 file.   Second, soil physics is updated, where available, from the ~1x1 km USGS STATSGO soils database.  The directory and prefix for these soil texture files are set by ISOILFN.  The STATSGO soils are stored in ASCII files in 5x5 degree tiles that are generated using the program “rextract” which reads the data from the binary file “layertext.bsq”.  This database has not yet been ported to v2.1 using HDF5.  Data in each file is stored in a 2 character field (no delimiter) and takes on the following values:
+
+{| border="1"
+|-
+|1
+|sand
+|6
+|Sandy clay loam
+|11
+|clay
+|-
+|2
+|Loamy sand
+|7
+|Silty clay loam
+|12
+|peat
+|-
+|3
+|Sandy loam
+|8
+|Clay loam
+|13
+|Bedrock
+|-
+|4
+|Silt loam
+|9
+|Sandy clay
+|-
+|5
+|loam
+|10
+|Silty clay
+|}
+
+
+Soil physical parameters are then assigned based on a table.  The format of the file is with longitude as the outer loop, latitude the middle loop, and soil depth the inner loop.  The code assumes 11 soil layers with pre-defined depths (centers = 0.025,0.075,0.15,0.25,0.35,0.5,0.7,0.9,1.25,1.75,2.25m) and that the lat/lon grid is 600x600 cells (i.e. the soils are actually stored on a 30 x 30 second grid).  Currently the modal soil type (i.e. The type with the highest frequency) is assigned to the whole polygon, however the soil types for individual types can be specified in the site file, as described in Initial Conditions.
