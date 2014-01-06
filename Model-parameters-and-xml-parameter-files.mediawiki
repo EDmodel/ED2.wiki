@@ -879,5 +879,4 @@ Parameters controlling the fusion and fission of patches and cohorts due to dist
 |Silty clay
 |}
 
-
 Soil physical parameters are then assigned based on a table.  The format of the file is with longitude as the outer loop, latitude the middle loop, and soil depth the inner loop.  The code assumes 11 soil layers with pre-defined depths (centers = 0.025,0.075,0.15,0.25,0.35,0.5,0.7,0.9,1.25,1.75,2.25m) and that the lat/lon grid is 600x600 cells (i.e. the soils are actually stored on a 30 x 30 second grid).  Currently the modal soil type (i.e. The type with the highest frequency) is assigned to the whole polygon, however the soil types for individual types can be specified in the site file, as described in Initial Conditions.
