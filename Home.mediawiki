@@ -1,6 +1,6 @@
 '''Ecosystem Demography Model (ED) version 2.1'''
 
-Current and past releases of the ED code can be found on the [http://www.oeb.harvard.edu/faculty/moorcroft/code_and_data/index.html Moorcroft Lab website]
+In addition to the current development code, which is here in Github, past releases of the ED code can be found on the [http://www.oeb.harvard.edu/faculty/moorcroft/code_and_data/index.html Moorcroft Lab website]
 
 == Research Overview ==
 
