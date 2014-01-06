@@ -362,3 +362,334 @@ Parameters that apply to all PFT's equally
 |1/years
 |frost mortality rate
 |}
+
+
+=== HYDROLOGY <hydro> ===
+
+Parameters controlling TOPMODEL lateral soil moisture flow and surface runoff model.
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|useTOPMODEL
+|boolean
+|Use the among site TOPMODEL subsurface hydrology routine
+|-
+|useRUNOFF
+|boolean
+|Use the among site surface runoff routine
+|-
+|outputPeriod
+|integer
+|How often hydrology status is written to file
+|-
+|MoistRateTuning
+|
+|Constant multiplier to soil conductivity decay (f)
+|-
+|MoistSatThresh
+|
+|
+|-
+|MoistdWT
+|
+|Maximum rate of change in water table
+|-
+|FracLiqRunoff
+|
+|Threshold fraction of frozen surface water for runoff to occur
+|-
+|runoff_vmax
+|
+|maximum runoff velocity
+|-
+|GrassLAImax
+|
+|Grass LAI at which maximum surface resistance to runoff occurs
+|}
+
+===LAPSE RATES <lapse>===
+
+Rate of change in meteorological variables with change in elevation
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|geoht
+|m/m
+|Change in geopotential height with elevation
+|-
+|vels
+|m/s/m
+|Change in wind velocity with elevation
+|-
+|atm_temp
+|C/m
+|Change in air temperature with elevation
+|-
+|rv
+|(kg H2O)/(kg air)/m
+|Change in humidity with elevation
+|-
+|prss
+|Pa/m
+|Change in pressure with elevation
+|-
+|pcpg
+|mm/m
+|Change in precipitation with elevation
+|-
+|atm_co2
+|ppm/m
+|Change in CO2 with elevation
+|-
+|rlong
+|(W/m2)/m
+|Change in long-wave radiation with elevation
+|-
+|par_diffuse
+|(W/m2)/m
+|Change in diffuse PAR with elevation
+|-
+|par_beam
+|(W/m2)/m
+|Change in direct beam PAR with elevation
+|-
+|nir_diffuse
+|(W/m2)/m
+|Change in diffuse near IR with elevation
+|-
+|nir_beam
+|(W/m2)/m
+|Change in direct beam near IR with elevation
+|}
+
+=== Canopy Radiation <radiation> ===
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|mubar
+|dimensionless
+|Parameter derived from the distribution of leaf orientation angles.  Currently, we assume that leaf angles are distributed isotropically. 
+|-
+|lai_min
+| (m2 leaf)/(m2 ground)
+|Integrator will ignore cohorts with LAI below this threshold
+|-
+|visible_fraction
+|dimensionless
+|If given total solar radiation, this is the fraction assumed to lie in the visible.
+|-
+|visible_fraction_dir
+|dimensionless
+|If given direct beam solar radiation, this is the fraction assumed to lie in the visible.
+|-
+|visible_fraction_dif
+|dimensionless
+|If given diffuse solar radiation, this is the fraction assumed to lie in the visible.
+|-
+|leaf_scatter_vis
+|dimensionless
+|scattering parameter for visible
+|-
+|leaf_scatter_nir
+|dimensionless
+|scattering parameter for near infrared
+|-
+|leaf_reflect_vis
+|dimensionless
+|reflectivity for visible
+|-
+|leaf_reflect_nir
+|dimensionless
+|reflectivity for near infrared
+|-
+|leaf_trans_vis
+|dimensionless
+|transmittivity for visible
+|-
+|leaf_trans_nir
+|dimensionless
+|transmittivity for near infrared
+|-
+|diffuse_backscatter_vis
+|dimensionless
+|backscatter fraction for visible
+|-
+|diffuse_backscatter_nir
+|dimensionless
+|backscatter fraction for near infrared
+|}
+
+===SOILS <soil>===
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|water_stab_thresh
+|kg/m2
+|Threshold beyond which a temporary water layer is considered stable and is thus treated independently in the integrator
+|-
+|infiltration_method
+|flag specifying infiltration scheme.
+|For now, the only available option is scheme 0.
+|-
+|dewmax
+|kg/m2/s
+|maximum rate of dew formation
+|-
+|vegetation_database
+|character string
+|location of the OGE database.  We use this to determine the land-sea mask.
+|-
+|soil_database
+|character string
+|Location of the FAO soil database.  We use this to determine soil textural class.
+|-
+|<span id="soilstate_db">soilstate_db</span>
+|character string
+|Location of the file containing the initial conditions for soil temperature and soil water. For more information on the file itself, see documentation on the [[Soil State File]].
+|-
+|<span id="soildepth_db">soildepth_db</span>
+|character string
+|Location of the file containing soil depth information. For more information on the file itself, see documentation on the [[Soil Depth File]].
+|-
+|isoilstateinit
+|Flag (0/1) 
+|Set this to 0 for uniform soil water and soil temperature initialization based on namelist values.  Set this to 1 to initialize soils according to soilstate_db.
+|-
+|isoildepthflg
+|Flag (0/1)
+|Set this to 0 for uniform soil depths based on namelist values.  Set this to 1 to set soil depths according to soildepth_db.
+|-
+|runoff_time
+|sec
+|rate of decay in surface moisture to runoff (used if hydro:useRUNOFF = 0) 
+|}
+
+
+===SOIL DECOMPOSITION <decomposition>===
+
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|cwd_fract
+|dimensionless
+|Ratio of CWD:(CWD + Soil Carbon)
+|-
+|resp_opt_water
+|dimensionless; range is between 0-1.
+|Optimal soil water for heterotrophic respiration as a fraction of the maximum possible soil water.
+|-
+|resp_water_below
+|dimensionless
+|Determines the rate at which heterotrophic respiration decays as soil water falls below resp_opt_water. 
+|-
+|resp_water_above
+|dimensionless
+|Determines the rate at which heterotrophic respiration decays as soil water increases above resp_opt_water.
+|-
+|resp_temperature_increase
+|1/K
+|Determines how rapidly heterotrophic respiration increases with increasing temperature.
+|-
+|N_immobil_supply_scale
+|1/day
+|Supply coefficient for nitrogen immobilization.
+|-
+|r_fsc
+|Dimensionless; ranges between 0-1.
+|Fraction of the fast soil carbon pool going to heterotrophic respiration.
+|-
+|r_stsc
+|Dimensionless; ranges between 0-1.
+|Fraction of the structural soil carbon pool going to heterotrophic respiration (instead of to the slow pool).
+|-
+|r_ssc
+|Dimensionless; ranges between 0-1.
+|Fraction of the slow soil carbon pool going to heterotrophic respiration.
+|-
+|K1
+|1/day
+|structural soil carbon decomposition rate
+|-
+|K2
+|1/day
+|fast soil carbon decomposition rate
+|-
+|K3
+|1/day
+|slow soil carbon decomposition rate
+|-
+|N_decomp_lim
+|flag equal to 0 or 1.
+|Set to 1 if you want decomposition to be limited by nitrogen.
+|}
+
+=== FUSION/FISSION <fusefiss> ===
+
+Parameters controlling the fusion and fission of patches and cohorts due to disturbance, recruitment, aging, etc.
+
+{| border="1"
+|+ <fusefiss>
+!Variable
+!Units
+!Description
+|-
+|min_recruitment_size
+|kgC/m2
+|threshold for recruit formation.
+|-
+|min_dbh_class
+|cm
+|Minimum dbh class in patch profiling
+|-
+|min_hgt_class
+|m
+|Minimum height class for patch profiling
+|-
+|maxdbh
+|cm
+|Maximum dbh class in patch profiling
+|-
+|fusetol
+|cm
+|Cohort fusion tolerance (DBH)
+|-
+|fusetol_h
+|m
+|Cohort fusion tolerance (HEIGHT)
+|-
+|lai_fuse_tol
+|(m2 leaf) / (m2 ground)
+|Cohort fusion tolerance (LAI)
+|-
+|lai_tol
+|(m2 leaf) / (m2 ground)
+|Cohort splitting tolerance (LAI)
+|-
+|ntol
+|(#/m2)
+|Min plant density for height bin to be usind in height profile comparisons
+|-
+|profile_tol
+|dimensionless
+|Fractional tolerance for patch pft height comparisons
+|-
+|max_patch_age
+|years
+|Maximum patch age for fusion
+|}
+
