@@ -1,0 +1,8 @@
+This is a place to share personal scripts among the EDM community.  Please indicate author, scripting language, purpose and provide a link.
+
+
+
+[http://web.mit.edu/rknox/Public/edpoi_ts_laiprofs.m edpoi_ts_laiprof.m] <br/>
+Author:   Ryan Knox <br/>
+Language: Matlab    <br/>
+Purpose:  Time series visualization of polygon instantaneous LAI profiles, and LAI by pft. <br/>
