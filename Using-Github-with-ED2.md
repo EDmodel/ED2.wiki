@@ -1,4 +1,3 @@
-
 ## Setting up (first time)
 
 ### Before any work is done:
@@ -14,11 +13,11 @@
 
 4. Clone to your local machine 
 ```bash 
-git clone git@github.com:<username>/pecan.git
+git clone git@github.com:<username>/ED2.git
 ```
 5. Define upstream 
 ```bash 
-git remote add upstream git@github.com:PecanProject/pecan.git
+git remote add upstream git@github.com:EDmodel/ED2.git
 ```
 
 ## Daily usage
