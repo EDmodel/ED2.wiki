@@ -1,4 +1,27 @@
 
+## Setting up (first time)
+
+### Before any work is done:
+
+1. First fork pecan on github into your own github space ([github help: "fork a repo"](https://help.github.com/articles/fork-a-repo)) 
+
+2. Introduce yourself to GIT
+
+        git config --global user.name "FULLNAME"
+        git config --global user.email you@yourdomain.example.com
+
+3. If you are working from a cluster, you may need to [set up ssh keys](https://help.github.com/articles/generating-ssh-keys)
+
+4. Clone to your local machine 
+```bash 
+git clone git@github.com:<username>/pecan.git
+```
+5. Define upstream 
+```bash 
+git remote add upstream git@github.com:PecanProject/pecan.git
+```
+
+## Daily usage
 
 1 - Get the latest code from the main repository
 ```bash 
