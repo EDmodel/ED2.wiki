@@ -45,3 +45,11 @@ git push origin <branchname>
 ```
 
 6 - submit pull request ([see github documentation](https://help.github.com/articles/using-pull-requests))
+
+## Resolving Conflicts
+
+## Pulling from someone else's repository
+
+This doesn't work yet...
+
+git pull git@github.com:<someone_else>/ED2.git
