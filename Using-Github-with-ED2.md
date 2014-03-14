@@ -50,6 +50,6 @@ git push origin <branchname>
 
 ## Pulling from someone else's repository
 
-This doesn't work yet...
-
-git pull git@github.com:<someone_else>/ED2.git
+```bash
+git pull git@github.com:<someone_else>/ED2.git master
+```
