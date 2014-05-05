@@ -1,5 +1,3 @@
-# Updating to F03/F08
-
 This page contains links to information relevant to a potential update of ED2 from F90 to F03/F08. Soon to be posted here: An outline of motivations/pros/cons etc.
 
 ### GCC Status:
