@@ -8,7 +8,9 @@ A driver dataset is required to run the tests, which can be found here:
 
 https://webspace.lbl.gov/users/RGKnox/Shared/edts_datasets
 
-Contact Ryan Knox if access is restricted.
+Contact Ryan Knox for access to driver data, server is restricted.
+
+
 
 
 
