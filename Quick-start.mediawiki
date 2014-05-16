@@ -66,6 +66,8 @@ ED currently requires that the code be run through MPI even for serial runs, thu
 > ln -s myincludefile.mk.opt include.mk.opt
 </pre>
 
+Note that if you are using gfortran, you need to change the CMACH compiling flag in include.mk.opt file from CMACH=PC_LINUX1 to CMACH=PC_GFORTRAN.
+
 * From the EDBRAMS/ED/build/bin/ directory type
 
 <pre>
