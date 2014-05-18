@@ -1,5 +1,3 @@
-This page contains links to information relevant to a potential update of ED2 from F90 to F03/F08 and some ideas about constructing a traversable representation of its principle data structures. Some of it is still being written/in progress...
-
 ### Overview:
 This article addresses two separate but related topics of interest; The implementation of iterators for the principal data structures in the model and the potential benefits, difficulties, and motivations for adopting the Fortran 2003 or Fortran 2008 standards. Information about these standards, object oriented programming, and compiler compatibility can be found below.
 
