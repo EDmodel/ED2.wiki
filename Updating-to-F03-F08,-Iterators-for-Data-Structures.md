@@ -86,7 +86,8 @@ patchloop: do ipa=1,csite%npatches
          cpatch%today_leaf_resp_C13(ico) = cpatch%today_leaf_resp_C13(ico)*timefac1
          cpatch%today_root_resp_C13(ico) = cpatch%today_root_resp_C13(ico)*timefac1
          if (c_alloc_flg > 0) then
-            cpatch%today_lassim_resp_C13(ico) = cpatch%today_lassim_resp_C13(ico) * timefac1
+            cpatch%today_lassim_resp_C13(ico) = cpatch%today_lassim_resp_C13(ico) &
+                                                * timefac1
          end if
       end if
       !---------------------------------------------------------------------------!
@@ -185,10 +186,10 @@ The first interesting thing to note here is that at the site level save_monthly 
 
 The second thing to point out is that the additional conditions of c_alloc_flg and c13af, because they overlap with both save_daily and save_monthly as well as each other, require the addition of 6 conditionals, which provides a simple illustration of a point touched upon above; As variable types in the model increase, the number of conditionals required to deal with them increases combinatorially and nesting hierarchies become significantly more complicated. It is therefore preferable that conditional decision making be as centralized as possible, for the sake of both clarity and parsimony.
 
-Both of these examples reflect a particular aspect of the model's data structures. They are not traversable. The adoption of traversable data structures would substantially reduce the number of lines any developer is required to add in creating a diagnostic variable _and_ facilitate centralized conditional evaluation. One way of accomplishing this is to create a hierarchy of sub-structures to which variables point, replacing the anonymous locations currently created via subroutines like allocate_patchtype. The implementation of these substructures need not necessarily use any more memory than the current (e.g. patchtype) variables; They may simply be _indexed_ locations for the values of those variables. Additionally, the localization of information about manipulating these variables may be accomplished by expanding the content and application of the already existent user defined type 'var_table'! As an illustration of this idea, please see the 'Proof of Concept' pages.
-
+Both of these examples reflect a particular aspect of the model's data structures. They are not traversable. The adoption of traversable data structures would substantially reduce the number of lines any developer is required to add in creating a diagnostic variable _and_ facilitate centralized conditional evaluation. One way of accomplishing this is to create a hierarchy of sub-structures to which variables point, replacing the anonymous locations currently created via subroutines like allocate_patchtype. The implementation of these substructures need not necessarily use any more memory than the current (e.g. patchtype) variables; They may simply be _indexed_ locations for the values of those variables. Additionally, the localization of information about manipulating these variables may be accomplished by expanding the content and application of the already existent user defined type 'var_table'! 
 
 ### Potential Use of OOP:
+[Under construction...]
 If ED were to be restructured in this way, other improvements in the clarity of the structure would be facilitated; In particular, the adoption of certain object oriented programming techniques, namely data encapsulation and the packaging of subroutines with the data on which they act would be relatively straightforward. This would add conceptual clarity because it would centralize certain data manipulations at the core of how ED functions and draw a clearer boundary between the book-keeping necessary to ED and the science being modelled.
 
 The technique of 
