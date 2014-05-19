@@ -6,7 +6,11 @@ compiler supporting these, and have no problems. In fact, compilers with support
 
 
 ### The Case for Implementing a Traversable Data Structure:
-Adding variables to ED is a time consuming, tedious, and potentially error prone task. Every new variable must be added to the subroutines that will allocate, deallocate, nullify, initialize, rescale, copy, integrate, average, and output it, to give an incomplete list. Additionally, within many subroutines there is a heirarchy of nested conditionals to negotiate in properly accomplishing these tasks, and when adding a suite of variables (i.e. a variable and it's integrations) it is not difficult to put one of them in the wrong place. For example, one pernicious bug in creating output for a new variable, lassim_resp (leaf assimilate respiration) was recently resolved when the following code was amended:
+Adding variables to ED is a time consuming, tedious, and potentially error prone task. Every new variable must be added to the subroutines that will allocate, deallocate, nullify, initialize, rescale, copy, integrate, average, and output it, to give an incomplete list. Additionally, when dealing with a variable's integrations there are frequently hierarchies of nested conditionals to negotiate in properly accomplishing these tasks; A diagnostic variable in ED is likely to have 5 corresponding integration variables (daily, daily mean, monthly mean, monthly mean of diurnal cycle, polygon averages) which will all need to be added to these subroutines as well, within various conditionals. As variable types (i.e. 13C vs total C) proliferate this problem will only get worse. 
+
+Consider the following code: One pernicious bug in creating output for a new variable, lassim_resp (leaf assimilate respiration) was recently resolved when the following code was amended:
+
+
 ```
 subroutine reset_averaged_vars(cgrid)
 ...
@@ -35,9 +39,153 @@ cohortloop: do ico=1,cpatch%ncohorts
 ...
 end subroutine reset_averaged_vars
 ```
+
+
 which resolved an anomalously low integration of the lassim_var. With 20/20 hindsight, it is clear the daily integration should not have been zeroed here. But given that e.g. leaf_resp and today_leaf_resp are paired in _many_ routines pepperred throughout the model, it was an easy bug to create and a difficult bug to find.
 
-This reflects a fundamental property of the data structures used within the model; They are not traversable. As the number of variables reflecting various scientific inquiries increases, the number of modifications to ed scales [.....]. One way of addressing this drawback of the current grid through patch data structures is to create a heirarchy of traversable sub-structures to which the grid/polygon/site/patch variables point, rather than the anonymous locations currently created via subroutines like allocate_patchtype. The implementation of these substructures need not necessarily use any more memory than the current (e.g. patchtype) variables; They will simply be _indexed_ locations for the values of those variables.
+Consider now the following piece of code, also from average_utils:
+
+```
+patchloop: do ipa=1,csite%npatches
+
+   csite%today_A_decomp (ipa) = csite%today_A_decomp(ipa)  * timefac1
+   csite%today_Af_decomp(ipa) = csite%today_Af_decomp(ipa) * timefac1
+
+   !----- Copy the decomposition terms to the daily mean if they are sought. -----!
+   if (save_daily) then
+      csite%dmean_A_decomp(ipa)  = csite%today_A_decomp(ipa)
+      csite%dmean_Af_decomp(ipa) = csite%today_Af_decomp(ipa)
+      !----- Integrate the monthly mean. -----------------------------------------!
+      if (save_monthly) then
+         csite%mmean_A_decomp(ipa)  = csite%mmean_A_decomp(ipa)                   &
+                                    + csite%dmean_A_decomp(ipa)
+         csite%mmean_Af_decomp(ipa) = csite%mmean_Af_decomp(ipa)                  &
+                                    + csite%dmean_Af_decomp(ipa)
+      end if
+   end if
+
+   cpatch => csite%patch(ipa)
+
+   !----- Included a loop so it won't crash with empty cohorts... ----------------!
+   cohortloop: do ico=1,cpatch%ncohorts
+      !---------------------------------------------------------------------------!
+      !     Normalise the variables used to compute carbon balance.               !
+      !---------------------------------------------------------------------------!
+      cpatch%today_gpp          (ico) = cpatch%today_gpp          (ico) * timefac1
+      cpatch%today_gpp_pot      (ico) = cpatch%today_gpp_pot      (ico) * timefac1
+      cpatch%today_gpp_lightmax (ico) = cpatch%today_gpp_lightmax (ico) * timefac1
+      cpatch%today_gpp_moistmax (ico) = cpatch%today_gpp_moistmax (ico) * timefac1
+      cpatch%today_leaf_resp    (ico) = cpatch%today_leaf_resp    (ico) * timefac1
+      cpatch%today_root_resp    (ico) = cpatch%today_root_resp    (ico) * timefac1
+               
+      if (c_alloc_flg > 0) then
+         cpatch%today_lassim_resp(ico) = cpatch%today_lassim_resp(ico) * timefac1
+      end if
+      if (c13af > 0) then !!!DSC!!!
+         cpatch%today_gpp_C13      (ico) = cpatch%today_gpp_C13      (ico)*timefac1
+         cpatch%today_leaf_resp_C13(ico) = cpatch%today_leaf_resp_C13(ico)*timefac1
+         cpatch%today_root_resp_C13(ico) = cpatch%today_root_resp_C13(ico)*timefac1
+         if (c_alloc_flg > 0) then
+            cpatch%today_lassim_resp_C13(ico) = cpatch%today_lassim_resp_C13(ico) * timefac1
+         end if
+      end if
+      !---------------------------------------------------------------------------!
+
+      !---------------------------------------------------------------------------!
+      !    We now update the daily means of GPP, and leaf and root respiration,   !
+      ! and we convert them to kgC/plant/yr.                                      !
+      !---------------------------------------------------------------------------!
+      if (save_daily) then
+         cpatch%dmean_gpp(ico)       = cpatch%today_gpp(ico)                      &
+                                     * umols_2_kgCyr / cpatch%nplant(ico)
+         cpatch%dmean_leaf_resp(ico) = cpatch%today_leaf_resp(ico)                &
+                                     * umols_2_kgCyr / cpatch%nplant(ico)
+         cpatch%dmean_root_resp(ico) = cpatch%today_root_resp(ico)                &
+                                     * umols_2_kgCyr / cpatch%nplant(ico)
+         pss_gpp                     = pss_gpp                                    &
+                                     + cpatch%today_gpp(ico)                      &
+                                     * csite%area(ipa)                            &
+                                     * umols_2_kgCyr                           
+         pss_leaf_resp               = pss_leaf_resp                              &
+                                     + cpatch%today_leaf_resp(ico)                &
+                                     * csite%area(ipa)                            &
+                                     * umols_2_kgCyr
+         pss_root_resp               = pss_root_resp                              &
+                                     + cpatch%today_root_resp(ico)                &
+                                     * csite%area(ipa)                            &
+                                     * umols_2_kgCyr
+         if (c_alloc_flg > 0) then
+            cpatch%dmean_lassim_resp(ico) = cpatch%today_lassim_resp(ico)         &
+                                            * umols_2_kgCyr / cpatch%nplant(ico)
+         end if
+         if (c13af > 0) then !!!DSC!!!
+            cpatch%dmean_gpp_C13(ico)  = cpatch%today_gpp_C13(ico)                &
+                                       * umols_2_kgCyr / cpatch%nplant(ico)
+            cpatch%dmean_leaf_resp_C13(ico) = cpatch%today_leaf_resp_C13(ico)     &
+                                            * umols_2_kgCyr / cpatch%nplant(ico)
+            cpatch%dmean_root_resp_C13(ico) = cpatch%today_root_resp_C13(ico)     &
+                                            * umols_2_kgCyr / cpatch%nplant(ico)
+
+            pss_gpp_C13             = pss_gpp_C13                                 &
+                                    + cpatch%today_gpp_C13(ico)                   &
+                                    * csite%area(ipa)                             &
+                                    * umols_2_kgCyr                           
+            pss_leaf_resp_C13       = pss_leaf_resp_C13                           &
+                                    + cpatch%today_leaf_resp_C13(ico)             &
+                                    * csite%area(ipa)                             &
+                                    * umols_2_kgCyr
+            pss_root_resp_C13       = pss_root_resp_C13                           &
+                                    + cpatch%today_root_resp_C13(ico)             &
+                                    * csite%area(ipa)                             &
+                                    * umols_2_kgCyr
+            if (c_alloc_flg > 0) then
+               cpatch%dmean_lassim_resp_C13(ico) = cpatch%today_lassim_resp_C13(ico)&
+                                               * umols_2_kgCyr / cpatch%nplant(ico)
+            end if
+         end if
+      end if
+      !---------------------------------------------------------------------------!
+
+
+      !---------------------------------------------------------------------------!
+      !    We update the following monthly means here because these dmean vari-   !
+      ! ables will be discarded before integrate_ed_monthly_output_vars is        !
+      ! called.                                                                   !
+      !---------------------------------------------------------------------------!
+      if (save_monthly) then 
+         cpatch%mmean_gpp(ico)           = cpatch%mmean_gpp(ico)                  &
+                                         + cpatch%dmean_gpp(ico)
+         cpatch%mmean_leaf_resp(ico)     = cpatch%mmean_leaf_resp(ico)            &
+                                         + cpatch%dmean_leaf_resp(ico)
+         cpatch%mmean_root_resp(ico)     = cpatch%mmean_root_resp(ico)            &
+                                         + cpatch%dmean_root_resp(ico)
+         if (c_alloc_flg > 0) then
+            cpatch%mmean_lassim_resp(ico)= cpatch%mmean_lassim_resp(ico)          &
+                                           + cpatch%dmean_lassim_resp(ico)
+         end if
+         if (c13af > 0) then !!!DSC!!!
+            cpatch%mmean_gpp_C13(ico)       = cpatch%mmean_gpp_C13(ico)           &
+                                            + cpatch%dmean_gpp_C13(ico)
+            cpatch%mmean_leaf_resp_C13(ico) = cpatch%mmean_leaf_resp_C13(ico)     &
+                                            + cpatch%dmean_leaf_resp_C13(ico)
+            cpatch%mmean_root_resp_C13(ico) = cpatch%mmean_root_resp_C13(ico)     &
+                                            + cpatch%dmean_root_resp_C13(ico)
+            if (c_alloc_flg > 0) then
+               cpatch%mmean_lassim_resp_C13(ico)= cpatch%mmean_lassim_resp_C13(ico)&
+                                              + cpatch%dmean_lassim_resp_C13(ico)
+            end if
+         end if
+      end if
+      !---------------------------------------------------------------------------!
+   end do cohortloop
+   !------------------------------------------------------------------------------!
+end do patchloop
+```
+The first interesting thing to note here is that at the site level save_monthly is being conditioned on save_daily, whereas at the patch level it is not. While this is not presently problematic it could easily become so; At some point someone may want to re-factor the code to allow for certain monthly outputs which are not derived from daily means, at which point every situation like this will have to be checked.
+
+The second thing to point out is that the additional conditions of c_alloc_flg and c13af, because they overlap with both save_daily and save_monthly as well as each other, require the addition of 6 conditionals, which provides a simple illustration of a point touched upon above; As variable types in the model increase, the number of conditionals required to deal with them increases combinatorially and nesting hierarchies become significantly more complicated. It is therefore preferable that conditional decision making be as centralized as possible, for the sake of both clarity and parsimony.
+
+Both of these examples reflect a particular aspect of the model's data structures. They are not traversable. The adoption of traversable data structures would substantially reduce the number of lines any developer is required to add in creating a diagnostic variable _and_ facilitate centralized conditional evaluation. One way of accomplishing this is to create a hierarchy of sub-structures to which variables point, replacing the anonymous locations currently created via subroutines like allocate_patchtype. The implementation of these substructures need not necessarily use any more memory than the current (e.g. patchtype) variables; They may simply be _indexed_ locations for the values of those variables. Additionally, the localization of information about manipulating these variables may be accomplished by expanding the content and application of the already existent user defined type 'var_table'! As an illustration of this idea, please see the 'Proof of Concept' pages.
 
 
 ### Potential Use of OOP:
