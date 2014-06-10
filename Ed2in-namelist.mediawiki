@@ -375,6 +375,9 @@ the biomass information as a simple initial condition, and assume thermal equili
 |NL%METCYCF
 |Latest year for which meteorological driver files exist.  In addition, the model assumes that files exist for all years between METCYC1 and METCYCF.
 |-
+|NL%IMETAVG
+|How the input radiation was originally averaged.  You must tell this because ED-2.1 can make a interpolation accounting for the cosine of zenith angle. If you are using met data which are extracted and converted from NARR, you need to set this option to 3 (Averages centred at the reference time) since that is how it is being calculated in NARR 3D Var steps.
+|-
 |NL%INITIAL_CO2
 |Initial value for CO2 in case no CO2 is provided at the meteorological driver dataset
 |-
