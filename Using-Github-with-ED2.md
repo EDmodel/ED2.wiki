@@ -19,6 +19,10 @@ git clone git@github.com:<username>/ED2.git
 ```bash 
 git remote add upstream git@github.com:EDmodel/ED2.git
 ```
+or (avoiding SSH)
+```bash 
+git remote add upstream https://github.com/EDmodel/ED2.git
+```
 
 ## Daily usage
 
