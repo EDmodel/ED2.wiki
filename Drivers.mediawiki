@@ -35,6 +35,19 @@ The organization of the meteorological data header file
 {<list of variable flags>                                             }
 </pre>
 
+nlon - Number of longitude grid cells
+
+nlat - Number of latitude grid cells
+
+dx - Size of longitude grid cell (degrees)
+
+dy - Size of latitude grid cell (degrees)
+
+xmin - Minimum longitude 
+
+ymin - Minimum latitude
+
+
 '''VARIABLE FLAGS'''
         (0) read gridded data - no time interpolation
         (1) read gridded data - with time interpolatation
