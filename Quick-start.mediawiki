@@ -45,22 +45,18 @@ From the data above you then need to build:
 ED currently requires that the code be run through MPI even for serial runs, thus it is important that a version of the MPI exacutables and the MPI libraries be installed.  ED also uses the HDF5 libraries for the reading and writing of most files.
 
 ==Compilation==
-* Check out most recent code using bazaar following instructions [http://128.174.125.122/wiki/index.php/EBI_Cluster here]
+* Check out most recent code using git following instructions [https://github.com/EDmodel/ED2/wiki/Using-Github-with-ED2]
+
+* Make sure that ED_ROOT is properly set at .../ED/build/bin/paths.mk.  The default option is
 <pre>
-> mkdir <newdir> #optional e.g. for keeping multiple versions 
-> cd <newdir>/ #also optional
-> bzr branch /home/mdietze/EDBRAMS
+ED_ROOT=../..
+</pre>
+Alternatively, you can set the full path, like the example below:
+<pre>
+ED_ROOT=/home/john.smith/ED2/ED
 </pre>
 
-* First you need to set the .../ED/build/bin/paths.mk file such that the ED_ROOT variable points to your ED directory (e.g. ED_ROOT=/home/mdietze/ED)
-<pre>
-> cd <newdir>/EDBRAMS/ED/build/bin/
-> sed -i 's/mdietze\/r31/<user>/g' paths.mk 
-#if going to <newdir> 
->sed -i 's/mdietze\/r31/<user>\/<newdir>/g' paths.mk
-</pre>
-
-* Create or edit an include.mk file for your project (e.g. myincludefile.mk.opt).  There are a number of examples in the build/bin directory for different architectures and compilers.  A key set of variables to specify are the HDF5 paths and flags (USE_HDF5, HDF5_INCS, HDF5_LIBS). Once your include file is ready, create a link to include.mk.opt .
+* Create or edit an include.mk file for your project (e.g. myincludefile.mk.opt).  There are a number of examples in the .../ED/build/bin directory for different architectures and compilers.  A key set of variables to specify are the HDF5 paths and flags (USE_HDF5, HDF5_INCS, HDF5_LIBS). Once your include file is ready, create a link to include.mk.opt .
 
 <pre>
 > ln -s myincludefile.mk.opt include.mk.opt
@@ -68,24 +64,15 @@ ED currently requires that the code be run through MPI even for serial runs, thu
 
 Note that if you are using gfortran, you need to change the CMACH compiling flag in include.mk.opt file from CMACH=PC_LINUX1 to CMACH=PC_GFORTRAN.
 
-* From the EDBRAMS/ED/build/bin/ directory type
+* From the .../ED/build/bin/ directory type
 
 <pre>
 > ./install.sh
 </pre>
 
-This will create the executable in the ED/build directory (usually ed_2.1-opt).
+This will create the executable in the .../ED/build directory (usually ed_2.1-opt).
 
-* This is an example moving from one revision subfolder to a new revision subfolder:
-<pre>
->  mkdir aged47a2
->  cd aged47a2/
->  bzr branch /home/mdietze/r47A/EDBRAMS
->  cd EDBRAMS/ED/build/bin/
->  sed -i 's/mdietze\/r47A/dlebauer\/aged47a2/g' paths.mk
->  ln -s include.mk.ebi include.mk.opt
->  ./install.sh 
-</pre>
+* You can also set multiple working versions.  Additional details at [https://github.com/EDmodel/ED2/wiki/Using-Github-with-ED2]
 
 ==Running ==
 
@@ -103,13 +90,13 @@ In case your namelist is called anything other than ED2IN, you must provide the 
 === Parallel run ===
 Regional runs can be run using MPI. In this case, you must submit the job with the mpirun command:
 <pre>
-> mpirun -np <n> ./ed_2.1-opt
+> mpirun -np [n] ./ed_2.1-opt
 </pre>
 
-where <n> is the number of processors to use. The -f option also works in parallel simulations.
+where <b>[n]</b> is the number of processors to use. The -f option also works in parallel simulations.
 
 == Additional information about running on specific systems ==
 
-University of Illinois [[EBI Cluster]]
+* [[University of Illinois (EBI Cluster)|http://help.igb.illinois.edu/EBI_Cluster_Guide]]
 
-Harvard [[Portal]]
+* [[Harvard University (Odyssey)|https://rc.fas.harvard.edu/resources/odyssey-quickstart-guide/]]
