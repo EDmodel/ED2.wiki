@@ -64,9 +64,10 @@ ED_ROOT=/home/john.smith/ED2/ED
 
 Note that if you are using gfortran, you need to change the CMACH compiling flag in include.mk.opt file from CMACH=PC_LINUX1 to CMACH=PC_GFORTRAN.
 
-* From the .../ED/build/bin/ directory type
+* From the .../ED/build/bin/ directory generate dependencies and create the executable by typing
 
 <pre>
+> ./generate_deps.sh
 > ./install.sh
 </pre>
 
