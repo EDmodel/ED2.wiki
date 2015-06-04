@@ -59,6 +59,8 @@ In addition to the current development code, which is here in Github, past relea
 
 * [[User Scripts]]
 
+* [PEcAn: The Predictive Ecosystem Analyzer](https://www.pecanproject.org)
+
 == Technical Manuals ==
 
 Hybrid Integration:  [http://web.mit.edu/~rknox/Public/TechMan_ED21_Hybrid.pdf TechMan_ED21_Hybrid.pdf]
