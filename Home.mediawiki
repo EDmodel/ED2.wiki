@@ -59,7 +59,7 @@ In addition to the current development code, which is here in Github, past relea
 
 * [[User Scripts]]
 
-* [PEcAn: The Predictive Ecosystem Analyzer](https://www.pecanproject.org)
+* [https://www.pecanproject.org PEcAn: The Predictive Ecosystem Analyzer]
 
 == Technical Manuals ==
 
