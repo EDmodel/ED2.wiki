@@ -54,7 +54,7 @@ Since XML can be easily read/written by a large number of programs/languages, th
 
 === PFT Parameters <pft> ===
 
-This large table was moved to it's own page
+This large table was moved to it's own page: [[PFT Parameters]]
 
 === MISC SETTINGS <misc> ===
 
