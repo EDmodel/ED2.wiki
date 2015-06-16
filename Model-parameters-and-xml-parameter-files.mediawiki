@@ -52,6 +52,10 @@ Configuration files are encoded in XML format using the above tags.  The parser 
 
 Since XML can be easily read/written by a large number of programs/languages, the use of XML config files makes it easy to generate “batch jobs” or “ensembles” of runs where parameters can be sampled from.  The use of this functionality for this purpose, as well as for optimization and Bayesian forecasting, is discussed in the STATISTICS section.  A set of R functions exist for writing config files that are bundled in a R package called ed2, which is also described in the STATISTICS section .
 
+=== PFT Parameters <pft> ===
+
+This large table was moved to it's own page
+
 === MISC SETTINGS <misc> ===
 
 Allows the user to reset some of the ED2IN values necessary to do batch jobs.
