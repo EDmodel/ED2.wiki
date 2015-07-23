@@ -2,7 +2,7 @@
 
 ### Before any work is done:
 
-1. First fork pecan on github into your own github space ([github help: "fork a repo"](https://help.github.com/articles/fork-a-repo)) 
+1. First fork ED on github into your own github space ([github help: "fork a repo"](https://help.github.com/articles/fork-a-repo)) 
 
 2. Introduce yourself to GIT
 
