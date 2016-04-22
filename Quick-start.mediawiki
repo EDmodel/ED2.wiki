@@ -47,6 +47,39 @@ ED currently requires that the code be run through MPI even for serial runs, thu
 ==Compilation==
 * Check out most recent code using git following instructions [https://github.com/EDmodel/ED2/wiki/Using-Github-with-ED2]
 
+===Ubuntu===
+To compile the model on an Ubuntu machine, execute the following commands
+
+```
+sudo apt-get update            # Updates application information
+sudo apt-get install git       # Skip if you have Git already
+sudo apt-get install gcc       # You probably want the latest GCC either way
+sudo apt-get install gfortran  # Dito for gfortran
+
+sudo apt-get libopenmpi-dev    # This should always get the latest version of openmpi, a requirement
+sudo apt-get openmpi-doc       # Documentation
+sudo apt-get openmpi-bin       # Standalone binaries
+
+sudo apt-get install libhdf5-openmpi-dev    # If fails try 'sudo apt-cache hdf5' to see what's available
+sudo apt-get install libhdf5-tools          # Ditto. Installs e.g. h5dump, which you probably want.
+```
+
+Move to the directory in which you'd like to install ED and cone the main repo:
+```git clone https://github.com/EDmodel/ED2.git```
+
+The ED installation will require the following library files:
+- libhdf5.a
+- libhdf5_fortran.a
+- libhdf5_hl.a
+which should all be found in the same directory, probably ```/usr/lib/x86_64-linux-gnu/``` if you've got a 64-bit machine.
+
+Once you've cloned ED, navigating to 'ED2/ED/build/' and type 'install.sh'.
+
+If the installation fails, you can use e.g. 'find / -name libhdf5.a' to locate various dependencies.
+You may also need to change the paths specified in the HDF5_LIBS variable found in the include.mk.[opt].[platform] file being used for your installation, and your HDF5_HOME variable to properly reflect the location of hdf5.mod. One way of finding hdf5.mod, if the compilation does not, is to type ```which h5dump``` the HDF5_HOME environment variable should be set to whatever the path preceeding ```/bin/h5dump``` is.
+
+===Other Compilation Notes===
+
 * Make sure that ED_ROOT is properly set at .../ED/build/bin/paths.mk.  The default option is
 <pre>
 ED_ROOT=../..
