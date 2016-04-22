@@ -53,8 +53,8 @@ To compile the model on an Ubuntu machine, execute the following commands
 ```
 sudo apt-get update            # Updates application information
 sudo apt-get install git       # Skip if you have Git already
-sudo apt-get install gcc       # You probably want the latest GCC either way
-sudo apt-get install gfortran  # Dito for gfortran
+sudo apt-get install gcc       # You probably want the latest GCC
+sudo apt-get install gfortran  # Dito for gfortran (unless it's after 4.8 and doesn't support -fno-whole-file)
 
 sudo apt-get libopenmpi-dev    # This should always get the latest version of openmpi, a requirement
 sudo apt-get openmpi-doc       # Documentation
