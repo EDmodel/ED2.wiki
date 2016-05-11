@@ -47,7 +47,7 @@ ED currently requires that the code be run through MPI even for serial runs, thu
 ==Compilation==
 * Check out most recent code using git following instructions [https://github.com/EDmodel/ED2/wiki/Using-Github-with-ED2]
 
-===Ubuntu===
+===Installation of Pre-Reqs on Ubuntu Using Gfortran===
 To compile the model on an Ubuntu machine, execute the following commands
 
 ```
@@ -64,49 +64,34 @@ sudo apt-get install libhdf5-openmpi-dev    # If fails try 'sudo apt-cache hdf5'
 sudo apt-get install libhdf5-tools          # Ditto. Installs e.g. h5dump, which you probably want.
 ```
 
-Move to the directory in which you'd like to install ED and cone the main repo:
-```git clone https://github.com/EDmodel/ED2.git```
+Next, move to the directory in which you'd like to install ED and clone the main repo:
+
+<code> git clone https://github.com/EDmodel/ED2.git </code>
 
 The ED installation will require the following library files:
-- libhdf5.a
-- libhdf5_fortran.a
-- libhdf5_hl.a
-which should all be found in the same directory, probably ```/usr/lib/x86_64-linux-gnu/``` if you've got a 64-bit machine.
+* libhdf5.a
+* libhdf5_fortran.a
+* libhdf5_hl.a
 
-Once you've cloned ED, navigating to 'ED2/ED/build/' and type 'install.sh'.
+which should all be found in the same directory, probably <code>/usr/lib/x86_64-linux-gnu/</code> if you've got a 64-bit machine.
 
-If the installation fails, you can use e.g. 'find / -name libhdf5.a' to locate various dependencies.
-You may also need to change the paths specified in the HDF5_LIBS variable found in the include.mk.[opt].[platform] file being used for your installation, and your HDF5_HOME variable to properly reflect the location of hdf5.mod. One way of finding hdf5.mod, if the compilation does not, is to type ```which h5dump``` the HDF5_HOME environment variable should be set to whatever the path preceeding ```/bin/h5dump``` is.
+=== Compiling ED ===
+Once you've cloned the mainline and set up HDF5, OpenMPI, and a compiler, navigate to <code>ED2/ED/build/</code> and type <code>install.sh</code>.
 
-===Other Compilation Notes===
+If the installation fails as a result of missing dependencies, you can use e.g. <code>find / -name libhdf5.a</code> to try to locate them. You may also need to change the paths specified in the HDF5_LIBS variable found in the <code>include.mk.[opt].[platform]</code> file being used for your installation, and your HDF5_HOME variable to properly reflect the location of hdf5.mod. One way of finding hdf5.mod, if the compilation does not, is to type <code>which h5dump</code> the HDF5_HOME environment variable should be set to whatever the path preceeding <code>/bin/h5dump</code> is.
 
-* Make sure that ED_ROOT is properly set at .../ED/build/bin/paths.mk.  The default option is
-<pre>
-ED_ROOT=../..
-</pre>
-Alternatively, you can set the full path, like the example below:
-<pre>
-ED_ROOT=/home/john.smith/ED2/ED
-</pre>
+=== Creating a New Platform File ===
+If none of the <code>include.mk.[opt].[platform]</code> files found in <code>ED/build/make/</code> are tagged with your computing platform (e.g. <code>bnl</code> for Berkeley National Labs, <code>odyssey</code> for Harvard, <code>gfortran</code> for generic *nix machines such as ubuntu or potentially Macs, or <code>macosx</code> for, obviously OSX) you can create a new one.
 
-* Create or edit an include.mk file for your project (e.g. myincludefile.mk.opt).  There are a number of examples in the .../ED/build/bin directory for different architectures and compilers.  A key set of variables to specify are the HDF5 paths and flags (USE_HDF5, HDF5_INCS, HDF5_LIBS). Once your include file is ready, create a link to include.mk.opt .
+These files are used to specify the following:
+* compiler and loader names
+* compiler and loader flags
+* to-be-linked library information necessary to build ED
+* the locations of directories/files to be <code>include</code>ed via compiler <code>-I</code> flags
 
-<pre>
-> ln -s myincludefile.mk.opt include.mk.opt
-</pre>
+If you make a new platform file, please title it <code>include.mk.opt.[platform]</code> and create a softlink to it (in the same folder) with the name <code>include.mk.dbg.[platform]</code>. By convention, this file should take a make variable <code>KIND_COMP</code> of type <code>A</code> through <code>E</code> to choose between sets of flags, <code>A</code> for maximal debugging and <code>E</code> for maximal optimization. If you are using gfortran, you may need to change the CMACH compiling flag in <code>include.mk.opt.[platform]</code> file from <code>CMACH=PC_LINUX1</code> to <code>CMACH=PC_GFORTRAN</code>.
 
-Note that if you are using gfortran, you need to change the CMACH compiling flag in include.mk.opt file from CMACH=PC_LINUX1 to CMACH=PC_GFORTRAN.
-
-* From the .../ED/build/bin/ directory generate dependencies and create the executable by typing
-
-<pre>
-> ./generate_deps.sh
-> ./install.sh
-</pre>
-
-This will create the executable in the .../ED/build directory (usually ed_2.1-opt).
-
-* You can also set multiple working versions.  Additional details at [https://github.com/EDmodel/ED2/wiki/Using-Github-with-ED2]
+Also, note that you can also set multiple working versions.  Additional details at [https://github.com/EDmodel/ED2/wiki/Using-Github-with-ED2]
 
 ==Running ==
 
