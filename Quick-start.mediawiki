@@ -81,7 +81,7 @@ Once you've cloned the mainline and set up HDF5, OpenMPI, and a compiler, naviga
 If the installation fails as a result of missing dependencies, you can use e.g. <code>find / -name libhdf5.a</code> to try to locate them. You may also need to change the paths specified in the HDF5_LIBS variable found in the <code>include.mk.[opt].[platform]</code> file being used for your installation, and your HDF5_HOME variable to properly reflect the location of hdf5.mod. One way of finding hdf5.mod, if the compilation does not, is to type <code>which h5dump</code> the HDF5_HOME environment variable should be set to whatever the path preceeding <code>/bin/h5dump</code> is.
 
 === Creating a New Platform File ===
-If none of the <code>include.mk.[opt].[platform]</code> files found in <code>ED/build/make/</code> are tagged with your computing platform (e.g. <code>bnl</code> for Berkeley National Labs, <code>odyssey</code> for Harvard, <code>gfortran</code> for generic *nix machines such as ubuntu or potentially Macs, or <code>macosx</code> for, obviously OSX) you can create a new one.
+If none of the <code>include.mk.[opt].[platform]</code> files found in <code>ED/build/make/</code> are tagged with your computing platform (e.g. <code>bnl</code> for Brookhaven National Labs, <code>odyssey</code> for Harvard, <code>gfortran</code> for generic *nix machines such as ubuntu or potentially Macs, or <code>macosx</code> for, obviously OSX) you can create a new one.
 
 These files are used to specify the following:
 * compiler and loader names
