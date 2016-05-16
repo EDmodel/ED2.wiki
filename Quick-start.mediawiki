@@ -78,6 +78,8 @@ which should all be found in the same directory, probably <code>/usr/lib/x86_64-
 === Compiling ED ===
 Once you've cloned the mainline and set up HDF5, OpenMPI, and a compiler, navigate to <code>ED2/ED/build/</code> and type <code>install.sh</code>.
 
+<code>install.sh</code> supports key-word options such as: install.sh --kind A --platform odyssey or install.sh --clean. install.sh defaults to install.sh --kind E --platform gfortran
+
 If the installation fails as a result of missing dependencies, you can use e.g. <code>find / -name libhdf5.a</code> to try to locate them. You may also need to change the paths specified in the HDF5_LIBS variable found in the <code>include.mk.[opt].[platform]</code> file being used for your installation, and your HDF5_HOME variable to properly reflect the location of hdf5.mod. One way of finding hdf5.mod, if the compilation does not, is to type <code>which h5dump</code> the HDF5_HOME environment variable should be set to whatever the path preceeding <code>/bin/h5dump</code> is.
 
 === Creating a New Platform File ===
