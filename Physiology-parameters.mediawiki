@@ -1,0 +1,15 @@
+=== PHYSIOLOGY <physiology> ===
+
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|istoma_scheme
+|0/1
+|Set to 0 to solve the full stomatal conductance-photosynthesis equations.  Set to 1 to use an approximate but faster form of the equations.
+|-
+|n_plant_lim
+|0/1
+|If this is set to 1, nitrogen limitation will applied to plants.  In this case, you will also need to be sure to initialize nitrogen correctly.  
+|}
