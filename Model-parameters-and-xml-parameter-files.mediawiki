@@ -56,221 +56,13 @@ Since XML can be easily read/written by a large number of programs/languages, th
 
 This large table was moved to it's own page: [[PFT Parameters]]
 
-=== MISC SETTINGS <misc> ===
+[[Misc Parameters]]
 
-Allows the user to reset some of the ED2IN values necessary to do batch jobs.
+[[Lapse rate parameters]]
 
-{| border='1'
-|+ <misc>
-!TAG
-!Values
-!Description
-|-
-|restart_mode
-|Integer
-|IED_INIT_MODE
-|-
-|output_filepath
-|file path and prefix
-|AFILOUT
-|-
-|input_filepath
-|file path and prefix
-|ED_INPUTS_DIR
-|-
-|history_filepath
-|file path and prefix
-|HFILIN
-|-
-|integration_scheme
-|int
-|integration_scheme
-|}
+[[Hydrology parameters]]
 
 
-{| border="1"
-|+ <ed_misc>
-!TAG
-!Values
-!Description
-|-
-|restart_target_year
-|Year
-|If reading a vegetation “restart” file that included multiple years worth of data, which year should be read (if not set, all years are read)
-|-
-|burnin
-|years
-|number of years vegetation is held constant while other pools burnin (default = off)
-|-
-|outputMonth
-|integer month
-|month to do annual output (default = 6)
-|}
-
-
-=== HYDROLOGY <hydro> ===
-
-Parameters controlling TOPMODEL lateral soil moisture flow and surface runoff model.
-
-{| border="1"
-!Variable
-!Units
-!Description
-|-
-|useTOPMODEL
-|boolean
-|Use the among site TOPMODEL subsurface hydrology routine
-|-
-|useRUNOFF
-|boolean
-|Use the among site surface runoff routine
-|-
-|outputPeriod
-|integer
-|How often hydrology status is written to file
-|-
-|MoistRateTuning
-|
-|Constant multiplier to soil conductivity decay (f)
-|-
-|MoistSatThresh
-|
-|
-|-
-|MoistdWT
-|
-|Maximum rate of change in water table
-|-
-|FracLiqRunoff
-|
-|Threshold fraction of frozen surface water for runoff to occur
-|-
-|runoff_vmax
-|
-|maximum runoff velocity
-|-
-|GrassLAImax
-|
-|Grass LAI at which maximum surface resistance to runoff occurs
-|}
-
-===LAPSE RATES <lapse>===
-
-Rate of change in meteorological variables with change in elevation
-
-{| border="1"
-!Variable
-!Units
-!Description
-|-
-|geoht
-|m/m
-|Change in geopotential height with elevation
-|-
-|vels
-|m/s/m
-|Change in wind velocity with elevation
-|-
-|atm_temp
-|C/m
-|Change in air temperature with elevation
-|-
-|rv
-|(kg H2O)/(kg air)/m
-|Change in humidity with elevation
-|-
-|prss
-|Pa/m
-|Change in pressure with elevation
-|-
-|pcpg
-|mm/m
-|Change in precipitation with elevation
-|-
-|atm_co2
-|ppm/m
-|Change in CO2 with elevation
-|-
-|rlong
-|(W/m2)/m
-|Change in long-wave radiation with elevation
-|-
-|par_diffuse
-|(W/m2)/m
-|Change in diffuse PAR with elevation
-|-
-|par_beam
-|(W/m2)/m
-|Change in direct beam PAR with elevation
-|-
-|nir_diffuse
-|(W/m2)/m
-|Change in diffuse near IR with elevation
-|-
-|nir_beam
-|(W/m2)/m
-|Change in direct beam near IR with elevation
-|}
-
-=== Canopy Radiation <radiation> ===
-
-{| border="1"
-!Variable
-!Units
-!Description
-|-
-|mubar
-|dimensionless
-|Parameter derived from the distribution of leaf orientation angles.  Currently, we assume that leaf angles are distributed isotropically. 
-|-
-|lai_min
-| (m2 leaf)/(m2 ground)
-|Integrator will ignore cohorts with LAI below this threshold
-|-
-|visible_fraction
-|dimensionless
-|If given total solar radiation, this is the fraction assumed to lie in the visible.
-|-
-|visible_fraction_dir
-|dimensionless
-|If given direct beam solar radiation, this is the fraction assumed to lie in the visible.
-|-
-|visible_fraction_dif
-|dimensionless
-|If given diffuse solar radiation, this is the fraction assumed to lie in the visible.
-|-
-|leaf_scatter_vis
-|dimensionless
-|scattering parameter for visible
-|-
-|leaf_scatter_nir
-|dimensionless
-|scattering parameter for near infrared
-|-
-|leaf_reflect_vis
-|dimensionless
-|reflectivity for visible
-|-
-|leaf_reflect_nir
-|dimensionless
-|reflectivity for near infrared
-|-
-|leaf_trans_vis
-|dimensionless
-|transmittivity for visible
-|-
-|leaf_trans_nir
-|dimensionless
-|transmittivity for near infrared
-|-
-|diffuse_backscatter_vis
-|dimensionless
-|backscatter fraction for visible
-|-
-|diffuse_backscatter_nir
-|dimensionless
-|backscatter fraction for near infrared
-|}
 
 ===SOILS <soil>===
 
@@ -327,22 +119,13 @@ Rate of change in meteorological variables with change in elevation
 
 [[Disturbance parameters]]
 
-=== PHYSIOLOGY <physiology> ===
+[[Radiation parameters]]
 
-{| border="1"
-!Variable
-!Units
-!Description
-|-
-|istoma_scheme
-|0/1
-|Set to 0 to solve the full stomatal conductance-photosynthesis equations.  Set to 1 to use an approximate but faster form of the equations.
-|-
-|n_plant_lim
-|0/1
-|If this is set to 1, nitrogen limitation will applied to plants.  In this case, you will also need to be sure to initialize nitrogen correctly.  
-|}
+[[Lapse rate parameters]]
 
+[[Hydrology parameters]]
+
+[[Physiology parameters]]
  
 [[Phenology parameters]]
 
