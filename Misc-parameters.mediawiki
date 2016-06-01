@@ -1,0 +1,50 @@
+=== MISC SETTINGS <misc> ===
+
+Allows the user to reset some of the ED2IN values necessary to do batch jobs.
+
+{| border='1'
+|+ <misc>
+!TAG
+!Values
+!Description
+|-
+|restart_mode
+|Integer
+|IED_INIT_MODE
+|-
+|output_filepath
+|file path and prefix
+|AFILOUT
+|-
+|input_filepath
+|file path and prefix
+|ED_INPUTS_DIR
+|-
+|history_filepath
+|file path and prefix
+|HFILIN
+|-
+|integration_scheme
+|int
+|integration_scheme
+|}
+
+
+{| border="1"
+|+ <ed_misc>
+!TAG
+!Values
+!Description
+|-
+|restart_target_year
+|Year
+|If reading a vegetation “restart” file that included multiple years worth of data, which year should be read (if not set, all years are read)
+|-
+|burnin
+|years
+|number of years vegetation is held constant while other pools burnin (default = off)
+|-
+|outputMonth
+|integer month
+|month to do annual output (default = 6)
+|}
