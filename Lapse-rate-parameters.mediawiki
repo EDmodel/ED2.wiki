@@ -1,45 +1,58 @@
-=== HYDROLOGY <hydro> ===
+===LAPSE RATES <lapse>===
 
-Parameters controlling TOPMODEL lateral soil moisture flow and surface runoff model.
+Rate of change in meteorological variables with change in elevation
 
 {| border="1"
 !Variable
 !Units
 !Description
 |-
-|useTOPMODEL
-|boolean
-|Use the among site TOPMODEL subsurface hydrology routine
+|geoht
+|m/m
+|Change in geopotential height with elevation
 |-
-|useRUNOFF
-|boolean
-|Use the among site surface runoff routine
+|vels
+|m/s/m
+|Change in wind velocity with elevation
 |-
-|outputPeriod
-|integer
-|How often hydrology status is written to file
+|atm_temp
+|C/m
+|Change in air temperature with elevation
 |-
-|MoistRateTuning
-|
-|Constant multiplier to soil conductivity decay (f)
+|rv
+|(kg H2O)/(kg air)/m
+|Change in humidity with elevation
 |-
-|MoistSatThresh
-|
-|
+|prss
+|Pa/m
+|Change in pressure with elevation
 |-
-|MoistdWT
-|
-|Maximum rate of change in water table
+|pcpg
+|mm/m
+|Change in precipitation with elevation
 |-
-|FracLiqRunoff
-|
-|Threshold fraction of frozen surface water for runoff to occur
+|atm_co2
+|ppm/m
+|Change in CO2 with elevation
 |-
-|runoff_vmax
-|
-|maximum runoff velocity
+|rlong
+|(W/m2)/m
+|Change in long-wave radiation with elevation
 |-
-|GrassLAImax
-|
-|Grass LAI at which maximum surface resistance to runoff occurs
+|par_diffuse
+|(W/m2)/m
+|Change in diffuse PAR with elevation
+|-
+|par_beam
+|(W/m2)/m
+|Change in direct beam PAR with elevation
+|-
+|nir_diffuse
+|(W/m2)/m
+|Change in diffuse near IR with elevation
+|-
+|nir_beam
+|(W/m2)/m
+|Change in direct beam near IR with elevation
 |}
+
