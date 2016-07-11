@@ -124,10 +124,6 @@ Defines a plant functional type. Generally there a multiple repeats of pft with 
 |1/cm
 |Height allometry coefficient
 |-
-|max_dbh
-|cm
-|DBH at which trees stop gaining height
-|-
 |rho
 |kg/m3
 |wood density (note, if > 0 code will use tropical allometries by default)
