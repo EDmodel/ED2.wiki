@@ -49,3 +49,22 @@ The location of the events.xml file is set in the ED2IN file as NL%EVENT_FILE. E
 |fraction of each component removed 
 |-
 |}
+
+Simple example event file:
+
+```
+<?xml version="1.0"?>
+<!DOCTYPE config SYSTEM "ed_event.dtd">
+<eventlist>
+
+<!---  Planting event  --->
+<event>
+  <year> 2001 </year>
+  <doy>  275  </doy>
+  <plant>
+    <pft>     13       </pft>
+    <density> 7.54  </density>
+  </plant>
+</event>
+</eventlist>
+```
