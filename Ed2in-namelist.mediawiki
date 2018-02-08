@@ -53,7 +53,7 @@ the biomass information as a simple initial condition, and assume thermal equili
 |For 2-dimensional regions, this determines the grid projection.  A value of 0 sets up a rectangular latitude/longitude grid; a value of 1 sets up a polar-stereographic grid.  
 |-
 | NL%GRID_RES 
-|For latitude/longitude grids, this is the spacing (in degrees) of the grid mesh.  Not used if [[#GRID_TYPE|GRID_TYPE]]=1.
+|For latitude/longitude grids, this is the spacing (in degrees) of the grid mesh.  Not used if [[#GRID_TYPE| TYPE]] =1.
 |-
 |NL%ED_REG_LATMIN
 |List of length [[#N_ED_REGION|N_ED_REGION]].  On a latitude/longitude grid, this specifies the minimum latitude of each region.  Allowed values of -90 to 90.  Not used if [[#GRID_TYPE|GRID_TYPE]]=1.
