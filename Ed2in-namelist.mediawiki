@@ -49,7 +49,7 @@ the biomass information as a simple initial condition, and assume thermal equili
 |NL%<span id="N_ED_REGION">N_ED_REGION</span>
 |The model may be run over 2-dimensional regions, at point locations, or both.  N_ED_REGION refers to the number of (typically disjoint) 2-dimensional regions to run the model. This can be set to 0 as long as N_POI (see below) is greater than 0.
 |-
-|NL%<span id="GRID_TYPE">GRID_TYPE</span>
+|NL%<div id="GRID_TYPE">GRID_TYPE</div>
 |For 2-dimensional regions, this determines the grid projection.  A value of 0 sets up a rectangular latitude/longitude grid; a value of 1 sets up a polar-stereographic grid.  
 |-
 | NL%GRID_RES 
