@@ -347,7 +347,11 @@ the biomass information as a simple initial condition, and assume thermal equili
 * 3 - Similar to 2, but recruits will only be formed if their phenology status would be "leaves fully flushed". Currently for testing purposes only.
 |-
 |NL%LAPSE_SCHEME
-|This specifies the atmospheric lapse rate scheme: 0 -- lapse rates off 1 -- phenomenological, global 2 -- phenomenological, local (not yet implemented) 2 -- mechanistic(not yet implemented).
+|This specifies the atmospheric lapse rate scheme: 
+* 0 - Lapse rates off 
+* 1 - Phenomenological, global 
+* 2 - Phenomenological, local (not yet implemented) 
+* 3 - Mechanistic(not yet implemented)
 |-
 |NL%CROWN_MOD
 |Specifies how tree crowns are represent in the canopy radiation model 0  - ED1 default (continuous horizontal) 1  - finite radius mixing model (Dietze)
