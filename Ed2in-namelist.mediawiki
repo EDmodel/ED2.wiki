@@ -506,7 +506,7 @@ the biomass information as a simple initial condition, and assume thermal equili
 |NL%INCLUDE_FIRE
 |Determines how to apply fire in the model. Options: 
 * 0 - No fires
-* 1 - ('deprecated') Fire will be triggered with enough biomass and total integrated ground water less than a threshold.
+* 1 - (''deprecated'') Fire will be triggered with enough biomass and total integrated ground water less than a threshold.
 * 2 - Fire will be triggered when there is enough biomass and the total soil moisture of the top 75 cm is less than a threshold.
 * 3 - Fire will be triggered when there is enough biomass and the accumulated water deficit exceeds the threshold defined by SM_FIRE. This method does not directly depend on soil texture.
 |-
@@ -650,7 +650,7 @@ the biomass information as a simple initial condition, and assume thermal equili
 |The last polygon index to print
 |-
 |NL%IMETTYPE
-|Flag specifying the format of your meteorological driver files. 0 = ASCII ('deprecated'), 1 = HDF5.
+|Flag specifying the format of your meteorological driver files. 0 = ASCII (''deprecated''), 1 = HDF5.
 |-
 |NL%ISHUFFLE
 |Flag specifying what to do if the model is trying to simulate a time for which you do not have a meteorological driver file.  Setting this to 0 will cause the model to sequentially cycle over years for which files do exist.  Setting this to 1 will cause the model to randomly pick a year. The sequence of randomly picked years will be the same every time the simulation is re-run (this apparently works only with gfortran). 2. Randomly pick the years, choosing a different sequence each time the model is run.
