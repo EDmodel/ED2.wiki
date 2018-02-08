@@ -559,7 +559,7 @@ the biomass information as a simple initial condition, and assume thermal equili
 |-
 |NL%IPERCOL
 |Control for percolation and infiltration. Options:
-* 0 - Default method. This assumes soil conductivity is constant. For the temporary surface water, it sheds liquid in excess of a 1:9 liquid--to-ice ratio through percolation. Temporary surface water exists only if the top soil layer is at saturation.
+* 0 - Default method. This assumes soil conductivity is constant. For the temporary surface water, it sheds liquid in excess of a 1:9 liquid-to-ice ratio through percolation. Temporary surface water exists only if the top soil layer is at saturation.
 * 1 - This assumes soil conductivity is constant. It uses the percolation model as in Anderson (1976) NOAA technical report NWS 19. Temporary surface water may exist after a heavy rain event, even if the soil doesn't saturate.  Recommended value.
 * 2 - Same as 1, but soil conductivity decreases with depth even for constant soil moisture.
 |-
