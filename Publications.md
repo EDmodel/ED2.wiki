@@ -111,7 +111,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Schwalm CR, Williams CA, Schaefer K, Anderson R, Arain MA, Baker I, Barr A, Black TA, Chen G, Chen JM, _et al._ 2010.** A model-data intercomparison of CO<sub>2</sub> exchange across North America: Results from the North American Carbon Program site synthesis. _J. Geophys. Res.-Biogeosci._ **115**:G00H05. doi:[10.1029/2009JG001229](https://dx.doi.org/10.1073/10.1029/2009JG001229).
 
 ## 2009
-**Medvigy DM, Wofsy SC, Munger JW, Hollinger DY, Moorcroft PR. 2009.** Mechanistic scaling of ecosystem function and dynamics in space and time: Ecosystem demography model version 2. _Journal of Geophysical Research-Biogeosciences **114**:G01002. doi:[10.1029/2008JG000812](https://dx.doi.org/10.1029/2008JG000812).
+**Medvigy DM, Wofsy SC, Munger JW, Hollinger DY, Moorcroft PR. 2009.** Mechanistic scaling of ecosystem function and dynamics in space and time: Ecosystem demography model version 2. _J. Geophys. Res.-Biogeosci._ **114**:G01002. doi:[10.1029/2008JG000812](https://dx.doi.org/10.1029/2008JG000812).
 
 ## 2008
 
@@ -138,7 +138,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Hurtt GC, Pacala SW, Moorcroft PR, Caspersen J, Shevliakova E, Houghton RA, Moore B. 2002.** Projecting the future of the U.S. carbon sink. _Proc. Natl. Acad. Sci. U. S. A._ **99**:1389–1394. doi:[10.1073/pnas.012249999](https://dx.doi.org/10.1073/pnas.012249999).
 
 ## 2001
-**Moorcroft PR, Hurtt GC, Pacala SW. 2001.** A method for scaling vegetation dynamics: The Ecosystem Demography model (ED). _Ecological Monographs_ **71**(4):557–586. doi:[10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2](https://dx.doi.org/10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2). 
+**Moorcroft PR, Hurtt GC, Pacala SW. 2001.** A method for scaling vegetation dynamics: The Ecosystem Demography model (ED). _Ecol. Monogr._ **71**(4):557–586. doi:[10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2](https://dx.doi.org/10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2). 
 
 ## 1998
 
