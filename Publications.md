@@ -1,48 +1,145 @@
+**Note**: the following is an incomplete list of publications that use the Ecosystem Demography model.
+
 See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078631/ecosystem-demography-model/)
 
-Note: the following is an incomplete list of publications that use the Ecosystem Demography model
 
-Antonarakis, A.S., S.S. Saatchi, R.L. Chazdon, P.R. Moorcroft (2010). Using Lidar and Radar measurements to constrain predictions of forest ecosystem structure and function.
-Ecolological Applications. In Press. 
+***
 
-Albani, Marco; Moorcroft, Paul; Ellison, Aaron; Orwig, David; Foster, David (2010)
-Predicting the impact of hemlock woolly adelgid on carbon dynamics of Eastern U.S. Forests
-Canadian Journal of Forest Research 40:119-133.
 
-Hurtt, G.C., J. Fisk, R.Q. Thomas, R.O. Dubayah, P.R. Moorcroft, and H.H. Shugart (2010)
-Linking Models and Data on Vegetation Structure
-Journal of Geophysical Research- Biogeosciences 115:G00E10.
 
-﻿Medvigy, D., Wofsy, S.C., Munger, J.W. & Moorcroft, P.R. (2010) Responses of terrestrial ecosystems and carbon budgets to current and future environmental variability. Proceedings of the National Academy of Sciences of the United States of America, 107.
+## 2018
 
-Schwalm, C et al. 2010. A model-data intercomparison of CO2 exchange across North America: Results from the North American Carbon Program Site Synthesis. Journal of Geophysical Research Biogeosciences VOL. 115, G00H0 doi:10.1029/2009JG001229
+**Arias ME, Lee E, Farinosi F, Pereira FF, Moorcroft PR. 2018.** Decoupling the effects of deforestation and climate variability in the Tapaj&oacute;s river basin in the Brazilian Amazon. _Hydrol. Process._ **32**: 1648–1663. doi:[10.1002/hyp.11517](https://dx.doi.org/10.1002/hyp.11517).
 
-[Medvigy, D., S. C. Wofsy, J. W. Munger, D. Y. Hollinger, and P. R. Moorcroft (2009), Mechanistic scaling of ecosystem function and dynamics in space and time: Ecosystem Demography model version 2, J. Geophys. Res., 114, G01002, doi:10.1029/2008JG00081] (http://www.agu.org/pubs/crossref/2009/2008JG000812.shtml)
+**Fer I, Kelly R, Moorcroft PR, Richardson AD, Cowdery EM, Dietze MC. 2018.** Linking big models to big data: efficient ecosystem model calibration through Bayesian model emulation. _Biogeosciences_ **15**:5801–5830. doi:[10.5194/bg-15-5801-2018](https://dx.doi.org/10.5194/bg-15-5801-2018).
 
-Ise, T, Dunn, A, Wofsy, S, and Moorcroft, P (2008).
-High sensitivity of peat decomposition to climate change through water-table feedback
-Nature Geoscience 1:763-766.
+**Fisher RA, Koven CD, Anderegg WRL, Christoffersen BO, Dietze MC, Farrior C, Holm JA, Hurtt G, Knox RG, Lawrence PJ, et al. 2018.** Vegetation demographics in earth system models: a review of progress and priorities. _Glob. Change Biol._ **24**:35–54. doi:[10.1111/gcb.13910](https://dx.doi.org/10.1111/gcb.13910).
 
-Desai, A, Moorcroft, PR, Bolstad, PV, and Davis, KJ (2007).
-Regional carbon fluxes from an observationally constrained dynamic ecosystem model: Impacts of disturbance, CO2 fertilization, and heterogeneous land cover
-J. Geophys. Res. 112(G01017).
+**Lee E, Livino A, Han SC, Zhang K, Briscoe J, Kelman J, Moorcroft PR. 2018.** Land cover change explains the increasing discharge of the Paran&aacute; River. _Reg. Environ. Change_ **18**:1871–1881. doi:[10.1007/s10113-018-1321-y](https://dx.doi.org/10.1007/s10113-018-1321-y).
 
-﻿Albani, M., Medvigy, D., Hurtt, G.C. & Moorcroft, P.R. (2006) The contributions of land-use change, CO 2 fertilization, and climate variability to the Eastern US carbon sink. Global Change Biology, 12, 2370-2390.
+**Longo M, Knox RG, Levine NM, Alves LF, Bonal D, Camargo PB, Fitzjarrald DR, Hayek MN, Restrepo-Coupe R, Saleska SR, _et al._ 2018.** Ecosystem heterogeneity and diversity mitigate Amazon forest resilience to frequent extreme droughts. _New Phytol._ **219**: 914–931. doi:[10.1111/nph.15185](https://dx.doi.org/10.1111/nph.15185).
 
-Ise, T and Moorcroft, PR (2006).
-The global-scale temperature and moisture dependencies of soil organic carbon decomposition: an analysis using a mechanistic decomposition model
-Biogeochemistry 80:217--231.
+**Pandit K, Dashti H, Glenn NF, Flores AN, Maguire KC, Shinneman DJ, Flerchinger GN, Fellows AW. 2018.** Optimizing shrub parameters to estimate gross primary production of the sage-brush ecosystem using the ecosystem demography (EDv2.2) model. _Geosci. Model Dev. Discuss._ doi:[10.5194/gmd-2018-264](https://dx.doi.org/10.5194/gmd-2018-264). _In review_.
 
-﻿Medvigy, D.M. (2006) The state of the regional carbon cycle: Results from a coupled constrained ecosystem-atmosphere model. D. thesis, Harvard Univ., Cambridge, Mass.
+**Powell TL, Koven CD, Johnson DJ, Faybishenko B, Fisher RA, Knox RG, McDowell NG, Condit R, Hubbell SP, Wright SJ, _et al._ 2018.** Variation in hydroclimate sustains tropical forest biomass and promotes functional diversity. _New Phytol._ **219**:932–946. doi:[10.1111/nph.15271](https://dx.doi.org/10.1111/nph.15271).
 
-Hurtt, GC, Dubayah, R, Drake, J, Moorcroft, PR, and Fearon, M (2004).
-Beyond potential vegetation: Combining Lidar remote sensing and a height-structured ecosystem model for improved carbon stock and flux estimates
-Ecological Applications 14(3):873-883. 
+**Trugman AT, Medvigy D, Hoffmann WA, and Pellegrini AFA. 2018.** Sensitivity of woody carbon stocks to bark investment strategy in Neotropical savannas and forests. _Biogeosciences_ **15**:233–243. doi:[10.5194/bg-15-233-2018](https://dx.doi.org/10.5194/bg-15-233-2018).
 
-Moorcroft, PR, Hurtt, GC, and Pacala, SW (2001).
-A method for scaling vegetation dynamics: the ecosystem demography model (ED)
-Ecological Monographs 71(4):557-586. 
+## 2017
 
-Hurtt, GC, Moorcroft, PR, Pacala, SW, and Levin, SA (1998).
-Terrestrial models and global change: challenges for the future
-Global Change Biology 4(5):581-590.
+**Pereira FF, Farinosi F, Arias ME, Lee E, Briscoe J, Moorcroft PR. 2017.** Technical note: A hydrological routing scheme for the ecosystem demography model (ED2+R) tested in the Tapaj&oacute;s River basin in the Brazilian Amazon. _Hydrol. Earth Syst. Sci._ **21**:4629–4648, Sep 2017. doi:[10.5194/hess-21-4629-2017](https://dx.doi.org/10.5194/hess-21-4629-2017).
+
+**Restrepo-Coupe N, Levine NM, Christoffersen BO, Albert LP, Wu J, Costa MH, Galbraith D, Imbuzeiro H, Martins G, de Ara&uacute;jo AC, _et al._ 2017.** Do dynamic global vegetation models capture the seasonality of carbon fluxes in the Amazon basin? A data-model intercomparison. _Glob. Change Biol._ **23**:191–208. doi:[10.1111/gcb.13442](https://dx.doi.org/10.1111/gcb.13442).
+
+**Rogers A, Medlyn BE, Dukes JS, Bonan G, von Caemmerer S, Dietze MC, Kattge J, Leakey ADB, Mercado LM,  Niinemets U, _et al._ 2017.** A roadmap for improving the representation of photosynthesis in earth system models. _New Phytol._ **213**: 22–42. doi:[10.1111/nph.14283](https://dx.doi.org/10.1111/nph.14283).
+
+## 2016
+
+**Hurtt GC, Thomas RQ, Fisk JP, Dubayah RO, Sheldon SL. 2016.** The impact of fine-scale disturbances on the predictability of vegetation dynamics and carbon flux. _PLoS ONE_ **11**:1–11. doi:[10.1371/journal.pone.0152883](https://dx.doi.org/10.1371/journal.pone.0152883).
+
+**Levine NM, Zhang K, Longo M, Baccini A, Phillips OL, Lewis SL, Alvarez E, de Andrade ACS, Brienen R, Erwin T, et al. 2016.** Ecosystem heterogeneity determines the resilience of the Amazon to climate change. _Proc. Natl. Acad. Sci. U. S. A._ **113**:793–797. doi:[10.1073/pnas.1511344112](https://dx.doi.org/10.1073/pnas.1511344112).
+
+**Miller AD, Dietze MC, DeLucia EH, Anderson-Teixeira KJ. 2016.** Alteration of forest succession and carbon cycling under elevated CO<sub>2</sub>. _Glob. Change Biol._ **22**:351–363. doi:[10.1111/gcb.13077](https://dx.doi.org/10.1111/gcb.13077).
+
+**Morton DC, Rubio J, Cook BD, Gastellu-Etchegorry JP, Longo M, Choi H, Hunter MO, Keller M. 2016.** Amazon forest structure generates diurnal and seasonal variability in light utilization. _Biogeosciences_ **12**:2195–2206. doi:[10.5194/bg-13-2195-2016](https://dx.doi.org/10.5194/bg-13-2195-2016).
+
+**Xu X, Medvigy D, Powers JS, Becknell JM, Guan K. 2016.** Diversity in plant hydraulic traits explains seasonal and inter-annual variations of vegetation dynamics in seasonally dry tropical forests. _New Phytol._ **212**:80–95. doi:[10.1111/nph.14009](https://dx.doi.org/10.1111/nph.14009).
+
+## 2015
+
+**Frasson RPdM, Bohrer G, Medvigy D, Matheny AM, Morin TH, Vogel CS, Gough CM, Maurer KD, Curtis PS. 2015.** Modeling forest carbon cycle response to tree mortality: Effects of plant functional type and disturbance intensity. _J. Geophys. Res.-Biogeosci._ **120**:2178–2193. doi:[10.1002/2015JG003035](https://dx.doi.org/10.1002/2015JG003035).
+
+**Knox RG, Longo M, Swann ALS, Zhang K, Levine NM, Moorcroft PR, Bras RL. 2015.** Hydrometeorological effects of historical land-conversion in an ecosystem-atmosphere model of Northern South America. _Hydrol. Earth Syst. Sci._ **19**:241–273. doi:[10.5194/hess-19-241-2015](https://dx.doi.org/10.5194/hess-19-241-2015).
+
+**Swann ALS, Longo M, Knox RG, Lee E, Moorcroft PR. 2015.** Future deforestation in the Amazon and consequences for South American climate. _Agric. For. Meteorol._ **214–215**:12–24. doi:[10.1016/j.agrformet.2015.07.006](https://dx.doi.org/10.1016/j.agrformet.2015.07.006).
+
+**Rowland L, Harper A, Christoffersen BO, Galbraith DR, Imbuzeiro HMA, Powell TL, Doughty C, Levine NM, Malhi Y, Saleska SR, _et al._ 2015.** Modelling climate change responses in tropical forests: similar productivity estimates across five models, but different mechanisms and responses. Geosci. Model Dev. 8(4):1097–1110. doi:[10.5194/gmd-8-1097-2015](https://dx.doi.org/10.5194/gmd-8-1097-2015).
+
+**Zhang K, Castanho ADdA, Galbraith DR, Moghim S, Levine N, Bras RL, Coe M, Costa MH, Malhi Y, Longo M, et al. 2015.** The fate of Amazonian ecosystems over the coming century arising from changes in climate, atmospheric CO2 and land-use. _Glob. Change Biol._ **21**:2569–2587. doi:[10.1111/gcb.12903](https://dx.doi.org/10.1016/j.agrformet.2015.07.006).
+
+## 2014
+
+**Antonarakis AS. 2014.** Uncertainty in initial forest structure and composition when predicting carbon dynamics in a temperate forest. _Ecol. Model._ **291**:134–141. doi:[10.1016/j.ecolmodel.2014.07.030](https://dx.doi.org/10.1016/j.ecolmodel.2014.07.030).
+
+**Antonarakis AS, Munger JW, Moorcroft PR. 2014.** Imaging spectroscopy- and lidar-derived estimates of canopy composition and structure to improve predictions of forest carbon fluxes and ecosystem dynamics. _Geophys. Res. Lett._ **41**:2535–2542. doi:[10.1002/2013GL058373](https://dx.doi.org/10.1002/2013GL058373).
+
+**Dietze MC, Serbin SP, Davidson C, Desai AR, Feng X, Kelly R, Kooper R, LeBauer D, Mantooth J, McHenry K, Wang D. 2014.** A quantitative assessment of a terrestrial biosphere model’s data needs across North American biomes. _J. Geophys. Res.-Biogeosci._ **119**:286–300. doi:[10.1002/2013JG002392](https://dx.doi.org/10.1002/2013JG002392).
+
+**Longo M. 2014.** _Amazon forest response to changes in rainfall regime: results from an individual-based dynamic vegetation model_. PhD dissertation, Harvard University, Cambridge, MA. [Link to PDF](http://nrs.harvard.edu/urn-3:HUL.InstRepos:11744438).
+
+**Matheny AM, Bohrer G, Stoy PC, Baker I, Black A, Desai AR, Dietze M, Gough C, Ivanov V, Jassal P, _et al._ 2014.** Characterizing the diurnal patterns of errors in the prediction of evapotranspiration by several land-surface models: an nacp analysis. _J. Geophys. Res.- Biogeosci._ **119**:1458–1473. doi:[10.1002/2014JG002623](https://dx.doi.org/10.1002/2014JG002623).
+
+**Zaehle S, Medlyn BE, De Kauwe MG, Walker AP, Dietze MC, Hickler T, Luo Y, Wang YP, El-Masri B, Thornton P, _et al._ 2014.** Evaluation of 11 terrestrial carbon–nitrogen cycle models against observations from two temperate free-air CO2 enrichment studies. _New Phytol._ **202**:803–822. doi:[10.1111/nph.12697](https://dx.doi.org/10.1111/nph.12697).
+
+## 2013
+
+**LeBauer DS, Wang D, Richter KT, Davidson CC, Dietze MC. 2013.** Facilitating feedbacks between field measurements and ecosystem models. _Ecol. Monogr._ **83**:133–154. doi:[10.1890/12-0137.1](https://dx.doi.org/10.1890/12-0137.1).
+
+**Medvigy D, Jeong SJ, Clark KL, Skowronski NS, Sch&auml;fer KVR. 2013.** Effects of seasonal variation of photosynthetic capacity on the carbon fluxes of a temperate deciduous forest. _J. Geophys. Res.-Biogeosci._ **118**:1703–1714. doi:[10.1002/2013JG002421](https://dx.doi.org/10.1002/2013JG002421).
+
+**Powell TL, Galbraith DR, Christoffersen BO, Harper A, Imbuzeiro HMA, Rowland L, Almeida S, Brando PM, da Costa ACL, Costa MH, _et al._ 2013.** Confronting model predictions of carbon fluxes with measurements of Amazon forests subjected to experimental drought. _New Phytol._ **200**:350–365. doi:[10.1111/nph.12390](https://dx.doi.org/10.1111/nph.12390).
+
+## 2012
+
+**Kim Y, Knox RG, Longo M, Medvigy DM, Hutyra LR, Pyle EH, Wofsy SC, Bras RL, Moorcroft PR. 2012.** Seasonal carbon dynamics and water fluxes in an Amazon rainforest. _Glob. Change Biol._ **18**:1322–1334. doi:[10.1111/j.1365-2486.2011.02629.x](https://dx.doi.org/10.1111/j.1365-2486.2011.02629.x).
+
+**Knox RG. 2012.** _Land conversion in Amazonia and Northern South America; influences on regional hydrology and ecosystem response_. PhD dissertation, Massachusetts Institute of Technology, Cambridge, MA.
+
+**Medvigy D, Moorcroft PR. 2012.** Predicting ecosystem dynamics at regional scales: an evaluation of a terrestrial biosphere model for the forests of northeastern North America. _Philos. Trans. R. Soc. B-Biol. Sci._ **367**:222–235. doi:[10.1098/rstb.2011.0253](https://dx.doi.org/10.1098/rstb.2011.0253).
+
+**Schaefer K, Schwalm CR, Williams C, Arain MA, Barr A, Chen JM, Davis KJ, Dimitrov D, Hilton TW, Hollinger DY, et al. 2012.** A model-data comparison of gross primary productivity: Results from the North American Carbon Program site synthesis. _J. Geophys. Res.-Biogeosci._ **117**:G03010. doi:[10.1029/2012JG001960](https://dx.doi.org/10.1029/2012JG001960).
+
+## 2011
+
+**Antonarakis AS, Saatchi SS, Chazdon RL, Moorcroft PR. 2011.** Using lidar and radar measurements to constrain predictions of forest ecosystem structure and function. _Ecol. Appl._ **21**:1120–1137. doi:[10.1890/10-0274.1](https://dx.doi.org/10.1890/10-0274.1).
+
+**Dietze MC, Vargas R, Richardson AD, Stoy PC, Barr AG, Anderson RS, Arain MA, Baker IT, Black TA, Chen JM, et al. 2011.** Characterizing the performance of ecosystem models across time scales: A spectral analysis of the north american carbon program site-level synthesis. _J. Geophys. Res.-Biogeosci._ **116**:G04029, Dec 2011. doi:[10.1029/2011JG001661](https://dx.doi.org/10.1029/2011JG001661).
+
+
+## 2010
+
+**Albani M, Moorcroft PR, Ellison AM, Orwig DA, Foster DR. 2010.** Predicting the impact of hemlock woolly adelgid on carbon dynamics of eastern United States forests. _Can. J. Forest Res._ **40**:119–133. doi:[10.1139/X09-167](https://dx.doi.org/10.1139/X09-167).
+
+**Fisher R, McDowell N, Purves D, Moorcroft P, Sitch S, Cox P, Huntingford C, Meir P, and Woodward FI. 2010.** Assessing uncertainties in a second-generation dynamic vegetation model caused by ecological scale limitations. _New Phytol._ **187**:666–681. doi:[10.1111/j.1469-8137.2010.03340.x](https://dx.doi.org/10.1111/j.1469-8137.2010.03340.x).
+
+**Hurtt GC, Fisk J, Thomas RQ, Dubayah R, Moorcroft PR, Shugart HH. 2010.** Linking models and data on vegetation structure. _J. Geophys. Res.-Biogeosci._ **115**:G00E10. doi:[10.1029/2009JG000937](https://dx.doi.org/10.1029/2009JG000937).
+
+**Ise T, Moorcroft PR. 2010.** Simulating boreal forest dynamics from perspectives of ecophysiology, resource availability, and climate change. _Ecol. Res._ **25**:501–511. doi:[10.1007/s11284-009-0680-8](https://dx.doi.org/10.1007/s11284-009-0680-8).
+
+**Medvigy D, Wofsy SC, Munger JW, Moorcroft PR. 2010.** Responses of terrestrial ecosystems and carbon budgets to current and future environmental variability. _Proc. Natl. Acad. Sci. U. S. A._ **107**: 8275–8280. doi:[10.1073/pnas.0912032107](https://dx.doi.org/10.1073/pnas.0912032107).
+
+**Schwalm CR, Williams CA, Schaefer K, Anderson R, Arain MA, Baker I, Barr A, Black TA, Chen G, Chen JM, _et al._ 2010.** A model-data intercomparison of CO<sub>2</sub> exchange across North America: Results from the North American Carbon Program site synthesis. _J. Geophys. Res.-Biogeosci._ **115**:G00H05. doi:[10.1029/2009JG001229](https://dx.doi.org/10.1073/10.1029/2009JG001229).
+
+## 2009
+**Medvigy DM, Wofsy SC, Munger JW, Hollinger DY, Moorcroft PR. 2009.** Mechanistic scaling of ecosystem function and dynamics in space and time: Ecosystem demography model version 2. _Journal of Geophysical Research-Biogeosciences **114**:G01002. doi:[10.1029/2008JG000812](https://dx.doi.org/10.1029/2008JG000812).
+
+## 2008
+
+**Ise T, Dunn AL, Wofsy SC, Moorcroft PR. 2008.** High sensitivity of peat decomposition to climate change through water-table feedback. _Nature Geosci._ **1**:763–766. doi:[10.1038/ngeo331](https://dx.doi.org/10.1038/ngeo331).
+
+## 2007
+
+**Desai AR, Moorcroft PR, Bolstad PV, Davis KJ. 2007.** Regional carbon fluxes from an ob- servationally constrained dynamic ecosystem model: Impacts of disturbance, CO<sub>2</sub> fertilization, and heterogeneous land cover. _J. Geophys. Res.-Biogeosci._ **112**:G01017. doi:[10.1029/2006JG000264] (https://dx.doi.org/10.1029/2006JG000264).
+
+## 2006
+
+**Albani M, Medvigy D, Hurtt GC, Moorcroft PR. 2006.** The contributions of land-use change, CO2 fertilization, and climate variability to the eastern US carbon sink. _Glob. Change Biol._ **12**:2370–2390. doi:[10.1111/j.1365-2486.2006.01254.x](https://dx.doi.org/10.1890/10.1111/j.1365-2486.2006.01254.x).
+
+**Ise T, Moorcroft PR. 2006.** The global-scale temperature and moisture dependencies of soil organic carbon decomposition: an analysis using a mechanistic decomposition model. _Biogeochemistry_ **80**:217–231. doi:[10.1007/s10533-006-9019-5](https://dx.doi.org/10.1007/s10533-006-9019-5).
+
+**Medvigy DM. 2006.** _The state of the regional carbon cycle: results from a constrained coupled ecosystem- atmosphere model_. PhD dissertation, Harvard University, Cambridge, MA.
+
+## 2004
+
+**Hurtt GC, Dubayah R, Drake J, Moorcroft PR, Pacala SW, Blair JB, Fearon MG. 2004.** Beyond potential vegetation: combining lidar data and a height-structured model for carbon studies. _Ecol. Appl._ **14**:873–883. doi:[10.1890/02-5317](https://dx.doi.org/10.1890/02-5317).
+
+## 2002
+
+**Hurtt GC, Pacala SW, Moorcroft PR, Caspersen J, Shevliakova E, Houghton RA, Moore B. 2002.** Projecting the future of the U.S. carbon sink. _Proc. Natl. Acad. Sci. U. S. A._ **99**:1389–1394. doi:[10.1073/pnas.012249999](https://dx.doi.org/10.1073/pnas.012249999).
+
+## 2001
+**Moorcroft PR, Hurtt GC, Pacala SW. 2001.** A method for scaling vegetation dynamics: The Ecosystem Demography model (ED). _Ecological Monographs_ **71**(4):557–586. doi:[10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2](https://dx.doi.org/10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2). 
+
+## 1998
+
+**Hurtt GC, Moorcroft PR, Pacala SW, Levin SA. 1998.** Terrestrial models and global change: challenges for the future. _Glob. Change Biol._ **4**:581–590. doi:[10.1046/j.1365-2486.1998.t01-1-00203.x](https://dx.doi.org/10.1046/j.1365-2486.1998.t01-1-00203.x).
