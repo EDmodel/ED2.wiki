@@ -83,7 +83,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Kim Y, Knox RG, Longo M, Medvigy DM, Hutyra LR, Pyle EH, Wofsy SC, Bras RL, Moorcroft PR. 2012.** Seasonal carbon dynamics and water fluxes in an Amazon rainforest. _Glob. Change Biol._ **18**:1322–1334. doi:[10.1111/j.1365-2486.2011.02629.x](https://dx.doi.org/10.1111/j.1365-2486.2011.02629.x).
 
-**Knox RG. 2012.** _Land conversion in Amazonia and Northern South America; influences on regional hydrology and ecosystem response_. PhD dissertation, Massachusetts Institute of Technology, Cambridge, MA.
+**Knox RG. 2012.** _Land conversion in Amazonia and Northern South America; influences on regional hydrology and ecosystem response_. PhD dissertation, Massachusetts Institute of Technology, Cambridge, MA. [Link to PDF](https://dspace.mit.edu/handle/1721.1/79489).
 
 **Medvigy D, Moorcroft PR. 2012.** Predicting ecosystem dynamics at regional scales: an evaluation of a terrestrial biosphere model for the forests of northeastern North America. _Philos. Trans. R. Soc. B-Biol. Sci._ **367**:222–235. doi:[10.1098/rstb.2011.0253](https://dx.doi.org/10.1098/rstb.2011.0253).
 
