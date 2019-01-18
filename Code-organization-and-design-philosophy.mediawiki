@@ -35,12 +35,7 @@ The build directory has the following sub-folders and the <b><i>install.sh</i></
 **<b> sfmakedepend.pl </b>: The perl script that actually creates the dependency list.  Normally this file should not be changed.
 **<b> 2ndcomp.sh </b>: This partially cleans the compilation when checking interfaces. Unless you are adding code that is in a new file, this should not be changed. 
 
-The <b><i>install.sh</i></b> calls the Makefile as well as any script needed for compilation.  The script accepts the following options.
-* <i> -p [PLATFORM]</i> or <i> --platform [PLATFORM] </i>. This selects with platform (system) to use.  There must be an include.mk.[PLATFORM] file in the <b><i>make</i></b> directory.  In case no platform is provided, the script assumes PLATFORM=gfortran.
-* <i> -c </i> or <i> --clean </i>.  This removes the compilation defined by the platform.
-* <i> -k </i> or <i> --kind </i>.  For some platforms, there are multiple pre-defined options to compile more strict checks (useful for debugging) or less strict checks (useful for production).  Typically KIND = A is the most strict option, and KIND = E is the least strict (fastest) option.  Default option if KIND = E.
-* <i> -g </i> or <i> --gitoff </i>.  Use this option in case you do not want the git commit label attached to the executable name.
-* <i> -s </i> or <i> --step </i>.  This option is used only when the code is being compiled with interface check settings (normally ifort compiler).  To thoroughly check interfaces, you must compile the code in 3 steps. 1. Generate interfaces; 2. Clean compilation except for the interface modules; 3. Re-compile, this time checking interfaces.
+The <b><i>install.sh</i></b> calls the Makefile as well as any script needed for compilation.  Make sure to visit the [[Quick-start|compilation instructions]] page before running this script. 
 
 =<div id="good-code">Good coding practices</div>=
 
@@ -55,3 +50,4 @@ We appreciate new contributions on model development, but we ask you to follow a
 ** Code that must be compiled in case of coupled ED-BRAMS code. Example: ED/src/init/ed_init_atm.F90 
 ** System-dependent libraries. Example: ED/src/utils/rsys.F90
 * <b>Debug</b>.  Always compile the code with strict compilation settings, and make sure that the code runs for at least a few years under these settings.  The code is going to run a lot slower, but it will catch common code mistakes.
+* <b>Clean the clutter</b>.  Once you are happy with your new code, make sure to remove any declared variable or module variable that is no longer used.  This helps with code readability.
