@@ -1,4 +1,4 @@
-=Data Requirements for any ED2 simulation=
+==Data Requirements for any ED2 simulation==
 
 The following data is the minimum necessary to start a simulation with near bare ground, for a single polygon. 
 
@@ -6,23 +6,23 @@ The following data is the minimum necessary to start a simulation with near bare
 * Radiation data, with sub-daily resolution (recommended between 15 min to 1hr)
 * [[ED2IN Namelist]] with the appropriate configuration.
 
-==Additional data required for a regional ED2 simulation.==
+===Additional data required for a regional ED2 simulation.===
 
 * Land/sea fraction (only land points are solved by ED2)
 * Soil texture map (homogeneous soil type is an option, but not recommended).
 
-==Additional data required for a simulation with initial conditions other than near bare ground.== 
+===Additional data required for a simulation with initial conditions other than near bare ground.=== 
 
 * Tree-level inventory data (minimum: species, DBH)
 * Soil Carbon stocks
 
-==Optional data (the model will use default values if these are not provided)==
+===Optional data (the model will use default values if these are not provided)===
 * Soil texture profile (assumed homogeneous if not provided).
 * Leaf phenology data 
 * Model & PFT parameters
 * Land use change data (assumed inexistent if not provided).
 
-==File Requirements==
+===File Requirements===
 
 From the data above you then need to build:
 
@@ -34,18 +34,18 @@ From the data above you then need to build:
 * Phenology boundary conditions (optional)
 * Land Use boundary conditions (optional)
 
-=Computer Requirements=
+==Computer Requirements==
 
 * <b>Fortran compiler</b>.  We recommend <i>ifort</i> or <i>gfortran</I>.
 * <b>C compiler</b>.  We recommend <i>icc</i> or <i>gcc</i>.  Make sure that the C compiler is consistent with the Fortran compiler
 * <b>HDF5</b>.  The HDF5 libraries must be compatible with the Fortran and C compilers.
 * <b>MPI </b>(<i>optional</i>).  MPI libraries are only used in regional (multi-polygon) simulations.  If this is your case, make sure that MPI libraries are compatible with the Fortran and C compilers you are using.
 
-==Code version==
+===Code version===
 * Check out most recent code using git following instructions available in [[Using-Github-with-ED2|this link]].
 
 
-==Installing required programs and libraries on Ubuntu==
+===Installing required programs and libraries on Ubuntu===
 To compile the model on an Ubuntu machine, execute the following commands
 
 ```
@@ -77,9 +77,9 @@ To install ED2, you must have the following library files:
 
 which should all be found in the same directory, probably <code>/usr/lib/x86_64-linux-gnu/</code> if you've got a 64-bit machine.
 
-=Installing ED2=
+==Installing ED2==
 
-==Preparing the compiler instructions==
+===Preparing the compiler instructions===
 
 Once you've cloned the mainline and set up the compilers, HDF5 libraries, and optionally the MPI libraries, navigate to <code>ED2/ED/build/make</code>.  In case you are part of a group that already uses ED2, the correct configuration file may be already included in the ED2 distribution:
 * <i>include.mk.bnl</i>.  Brookhaven National Labs.
@@ -113,7 +113,7 @@ Also, make sure that the <code>CMACH</code> configuration flag is correctly set.
 * <code>CMACH=PC_GFORTRAN</code>. Alternative to above in case you are using gfortran and the option above doesn't work (typically when compiling file rsys.F90).
 * <code>CMACH=MAC_OS_X</code>.  In case you are using Mac OS and compiling with gfortran.  Previous users indicated issues compiling ED2 on Mac systems, so you may need additional changes.
 
-==Compiling ED2==
+===Compiling ED2===
 To compile ED2, navigate to <code>ED2/ED/build/make</code>, where you should find the <code>install.sh</code> script. 
 
 The <b><i>install.sh</i></b> calls the Makefile as well as any script needed for compilation.  The script accepts the following options.
@@ -136,10 +136,10 @@ Finished building === ed_2.2-opt-master-e6xy61a9
 
 Also, note that you can also set multiple working versions.  Additional details at [[Using Github with ED2|Using-Github-with-ED2]]
 
-=Running ED-2=
+==Running ED-2==
 
 
-== Serial run ==
+===Serial run===
 Single polygon runs must be run in serial mode. To run this, simply copy or link the executable (for example, <code>ed_2.2-opt-master-e6xy61a9</code> to the same directory where the ED2IN file you modified is located, then type:
 <pre>
 > ./ed_2.2-opt-master-e6xy61a9
@@ -150,7 +150,7 @@ In case your namelist is called anything other than ED2IN, you must provide the 
 > ./ed_2.2-opt-master-e6xy61a9 -f my-ED2IN
 </pre>
 
-== Parallel run ==
+===Parallel run===
 Regional runs can be run using MPI. In this case, you must submit the job with the mpirun command:
 <pre>
 > mpirun -np [n] ./ed_2.2-opt-master-e6xy61a9
@@ -158,7 +158,7 @@ Regional runs can be run using MPI. In this case, you must submit the job with t
 
 where <b>[n]</b> is the number of processors to use. The -f option also works in parallel simulations.
 
-= Additional information about running on specific systems =
+==Additional information about running on specific systems==
 
 * [[University of Illinois (EBI Cluster)|http://help.igb.illinois.edu/EBI_Cluster_Guide]]
 
