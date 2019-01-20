@@ -1,27 +1,8 @@
-'''THIS PAGE HAS OUTDATED INFORMATION'''
-
-== INPUT METEOROLOGY ==
+==Input Meteorology==
 
 The header file for the meteorological files are specified by the ED_MET_DRIVER_DB setting in the ED2IN file.  The header file, which is in ASCII, then summarizes the content and frequency of various HDF5 met files.  The component met files are set up so that different variables can be stored at different frequencies.
 
-The NACP model-data intercomparison met files can be converted to the old ASCII format using the [[Media:NACP2DRIVER.txt]] script
-
-The old ascii files can be converted to HDF5 using:
-<pre>
-> cd EDBRAMS/ED/src/preproc/ascii2hdf
-> make
-> ./convert_ascii <first_year> <last_year> <findir> <foutdir> <frqin> <frqin_rad>
-
-VARIABLES:
-   first_year --- first year to process
-   last_year  --- last year to process
-   findir     --- directory of the input data
-   foutdir    --- directory of the output data
-   frqin ---  Frequency at which input (non-radiation) data was written out [seconds].
-   frqin_rad --- Frequency at which the input radiation data was written out [seconds].
-</pre>
-
-=== Meteorology Header File ===
+===Meteorology Header File===
 
 The organization of the meteorological data header file
 
@@ -35,47 +16,40 @@ The organization of the meteorological data header file
 {<list of variable flags>                                             }
 </pre>
 
-nlon - Number of longitude grid cells
+*<b>nlon</b> — Number of longitude grid cells
+*<b>nlat</b> — Number of latitude grid cells
+*<b>dx</b> — Size of longitude grid cell (degrees)
+*<b>dy</b> — Size of latitude grid cell (degrees)
+*<b>xmin</b> — Minimum longitude (ignored if gridded longitude is provided)
+*<b>ymin</b> — Minimum latitude (ignored if gridded longitude is provided)
 
-nlat - Number of latitude grid cells
+*<b>Variable flags</b>:
+**<b>0</b> — read gridded data - no time interpolation
+**<b>1</b> — read gridded data - with time interpolatation
+**<b>2</b> — read gridded data - constant in time, not changing (if this is lat/lon, will overwrite line 3 information)
+**<b>3</b> — read one value representing the whole grid - no time interpolation
+**<b>4</b> — specify a constant for all polygons, constant in time (most likely reference height)
+**<b>5</b> — specify a space-independent variable with time interpolation (most likely CO<sub>2</sub>)
 
-dx - Size of longitude grid cell (degrees)
-
-dy - Size of latitude grid cell (degrees)
-
-xmin - Minimum longitude 
-
-ymin - Minimum latitude
-
-
-'''VARIABLE FLAGS'''
-        (0) read gridded data - no time interpolation
-        (1) read gridded data - with time interpolatation
-        (2) read gridded data - constant in time, not changing (if this is lat/lon, will overwrite line 3 information)
-        (3) read one value representing the whole grid - no time interpolation
-        (4) specify a constant for all polygons, constant in time (most likely reference height)
-
-'''VARIABLE NAMES FOLLOW NCEP NAMING CONVENTIONS:'''
- nbdsf:  near IR beam downward solar radiation [W/m2]
- nddsf:  near IR diffuse downward solar radiation [W/m2]
- vbdsf:  visible beam downward solar radiation [W/m2]
- vddsf:  visible diffuse downward solar radiation [W/m2]
- prate:  precipitation rate [kg_H2O/m2/s]
- dlwrf:  downward long wave radiation [W/m2]
- pres: pressure [Pa]
- hgt: geopotential height [m]
- ugrd: zonal wind [m/s]
- vgrd: meridional wind [m/s]
- sh: specific humidity [kg_H2O/kg_air]
- tmp: temperature [K]
- co2: surface co2 concentration [ppm]
- lat: grid of latitude coordinates, if this variable is present line 3 is ignored
- lon: grid of longitude coordinates, if this variable is present line 3 is ignored
-
-see Meterorological Variables below for further information on each variable
+*<b>Variable names</b> (this mostly follows NCEP naming conventions):
+**<b>lat</b> — grid of latitude coordinates, if this variable is present line 3 is ignored
+**<b>lon</b> — grid of longitude coordinates, if this variable is present line 3 is ignored
+**<b>land</b> (optional) — land/sea mask.  Values are 0 (water) and 1 (land).  Values over water are ignored by ED-2. When not provided, ED-2 assumes all land.
+**<b>co2</b> (optional) — surface CO<sub>2</sub> mixing ratio (&mu;mol<sub>CO<sub>2</sub></sub> mol<sub>Air</sub><sup>-1</sup>).  When not provided, ED-2 uses the value set in [[ED2IN-namelist|ED2IN]] (variable NL%INITIAL_CO2)
+**<b>dlwrf</b> — downward long wave radiation (W m<sup>-2</sup>)
+**<b>nbdsf</b> — near infrared beam downward solar radiation (W m<sup>-2</sup>)
+**<b>nddsf</b> — near IR diffuse downward solar radiation (W m<sup>-2</sup>)
+**<b>vbdsf</b> — visible beam downward solar radiation (W m<sup>-2</sup>)
+**<b>vddsf</b> — visible diffuse downward solar radiation (W m<sup>-2</sup>)
+**<b>prate</b> — precipitation rate (kg<sub>H<sub>2</sub>O</sub> m<sup>-2</sup> s<sup>-1</sup>)
+**<b>pres</b> — atmospheric pressure (Pa)
+**<b>hgt</b> — geopotential height (m)
+**<b>ugrd</b> — zonal wind (m s<sup>-1</sup>)
+**<b>vgrd</b> — meridional wind (m s<sup>-1</sup>)
+**<b>sh</b> — specific humidity (kg<sub>H<sub>2</sub>O</sub> kg<sub>Air</sub><sup>-1</sup>)
+**<b>tmp</b> — air temperature (K)
 
 An example met header file for a single flux tower site:
-
 <pre>
 1
 /home/mdietze/inputs/fluxnet/blodgett/met/ED_OL_
@@ -90,142 +64,89 @@ mp'     'hgt'    'co2'    'nbdsf'   'nddsf'
 </pre>
 
 
-The following is a description of the old ASCII met files, but most of the same variables are still used
 
-{| border="1"
-|+ DAT file
-!Variable
-!Units
-!Description
-|-
-|geoht
-|m
-|Geopotential height 1000mb
-|-
-|up
-|m/s
-|U velocity 
-|-
-|vp
-|m/s
-|V velocity
-|-
-|theta
-|Degrees K
-|Potential temperature
-|-
-|rv
-|
-|Humidity
-|-
-|pi0
-|
-|Exner function
-|-
-|dn0
-|
-|Density of air
-|-
-|conprr
-|Kg/m2/s
-|Convective precipitation rate
-|-
-|pcpg
-|
-|Resolved precipitation rate
-|-
-|sclp
-|ppm
-|CO2 concentration
-|-
-|rlong
-|W/m2
-|Downward longwave radiation
-|-
-|rshort
-|W/m2
-|Downward shortwave radiation
-|}
-A *.dat is written with time as the outer loop, N->S as the intermediate loop, and E->W as the inner loop.    The file contains a two line header that specifies:
-month	year	#_of_latitude_bins	#_of_longitude_bins
-lat_resolution	lon_resolution	ll_lat	ll_lon
+===Generating drivers from single site measurements===
 
--rad.dat file
+Some general <code>R</code> scripts that convert meteorological measurements to HDF5 can be found [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/tower_processing]].  You must download the three R scripts and place them in the same directory.  In addition you will need to install packages <code>chron</code> and <code>rhdf5</code>.  To install <code>chron</code>, simply use the regular command in <code>R</code>:
+```
+install.packages("chron")
+```
+For <code>rhdf5</code>, follow instructions from [[Bioconductor|https://www.bioconductor.org/packages/release/bioc/html/rhdf5.html]].
 
-Same header as *.dat, two columns of direct and diffuse incident radiation (W/m2), loop is same as *.dat?
+The meteorological data must be a CSV file, and must be placed in the same directory as the <code>R</code> scripts.  The CSV file must contain the following variables, in these units.  The variable names (case sensitive) must be provided in the header.  The order does not matter:
+*<b>year</b> — Year
+*<b>month</b> — Month
+*<b>day</b> — Day
+*<b>hour</b> — Hour
+*<b>min</b> — Minute
+*<b>sec</b> — Second
+*<b>atm.tmp</b> — Air temperature (K)
+*<b>atm.prss</b> — Atmospheric pressure (Pa)
+*<b>atm.shv</b> — Specific humidity (kg<sub>H<sub>2</sub>O</sub> kg<sub>Air</sub><sup>-1</sup>
+*<b>atm.vels</b> — Wind speed (m s<sup>-1</sup>)
+*<b>atm.vdir</b> — Wind direction (°).  This is not needed by ED-2.  In case you do not have wind direction, add a dummy column with zeroes.
+*<b>rain</b> — Precipitation rate (kg m<sup>-2</sup> s<sup>-1</sup>)
+*<b>rlong.in</b> — Incoming longwave radiation (W m<sup>-2</sup>)
+*<b>rshort.in</b> — Incoming shortwave radiation (W m<sup>-2</sup>)
 
-NCEP REANALYSIS
+Important notes on the CSV file:
+*File name must follow the convention <i>filled_<b>name</b>.txt</i>, where <i>name</i> can be any name 
+*The data must contain full calendar years of meteorological measurements.
+*The time series of all variables must be complete, i.e. <b>no measurement gaps<b>.  In case your data set has gaps, use must fill the gaps before running this <code>R</code> script.
+*Time stamps must be in <b>UTC</b>, no daylight saving time. You must also know whether the time stamp corresponds to the beginning, middle, or end of the averaging period. 
+*ED-2 needs subdaily data. Ideally use hourly data or more frequent.
 
-NCEP reanalysis can be converted to ED format. Check the [[RAPP]] page for further information.
+You will also need to make adjustments to the script before running:
+*<i>Line 15</i>.  This is the directory where files will be written.
+*<i>Lines 23-30</i>. These are the settings for each site:
+**<b>name</b> Site name.  This is the <i>name</i> wildcard mentioned above. 
+**<b>longname</b> Long name for site. Used only for standard output on screen.
+**<b>lon</b> Longitude. Make sure this variable is correctly set for your site.  This is used for radiation calculation.
+**<b>lat</b> Latitude. Make sure this variable is correctly set for your site.  This is used for radiation calculation.
+**<b>h5pref</b> Prefix of the hdf5 files.
+**<b>height</b> Height of the measurements (metres).  Make sure this value is at least 10 m higher than the maximum possible height of the tallest PFT you are going to simulate.
+**<b>dtdat</b> Time resolution (seconds) 
+**<b>imetavg</b> Flag to describe the averaging window:
+***<b>1</b> — Averages ending at the time stamp (e.g. hourly data from 19 Jan 2019 20 UTC are averages between 19 and 20 UTC).
+***<b>2</b> — Averages starting at the time stamp (e.g. hourly data from 19 Jan 2019 20 UTC are averages between 20 and 21 UTC).
+***<b>3</b> — Averages starting at the time stamp (e.g. hourly data from 19 Jan 2019 20 UTC are averages between 1930 and 2030 UTC).
 
-ECMWF
+Additional adjustments may be needed.  Note that the script estimates the fraction of incoming shortwave radiation that is direct vs. diffuse and from PAR and NIR bands.  You may adjust your script to skip the radiation decomposition and use field measurements.
 
-Check with David for code
+===Reanalyses===
 
-Eddy Flux Tower
+Below is a list of reanalysis and gridded data sets for which we have R preprocessors (check with @mpaiao for scripts) :
+* [[ERA-Interim|https://dx.doi.org/10.1002/qj.828]]
+* [[Princeton Global Meteorological Forcing|https://dx.doi.org/10.1175/JCLI3790.1]] 
+* [[MERRA-2|https://dx.doi.org/10.1175/JCLI-D-16-0758.1]]
+* [[WFDEI|https://dx.doi.org/10.1002/2014WR015638]]
 
-David has code for Harvard Forest ESM tower and Howland Forest tower.  Harvard code is located on malthus  scratch/dmm2/hf-data/tower.  Fills in missing data using the ECMWF.
-Mike has code for Bartlett, Harvard Forest Hemlock, Harvard Forest met station, and Duke Forest Hardwood tower (new sites added continually).  Fills in missing from NCEP reanalysis OR from specified directory of ED input met files (e.g. A local met station already converted into this format).  Code is in /home/mcd/inputs/fluxnet as flux2lsm
-Mike also has code to convert the AMERIFLUX level 3 post-processed flux files to ASCII met drivers, that can then be converted to HDF5
+Also, the ED-2 distribution comes with [[RAPP]], which pre-processes and converts NCEP reanalyses to ED-2 format; however we no longer update or maintain this feature.
 
-===Meteorological Variables===
+===Routines for updating old-format drivers===
 
-Unless otherwise noted, meteorological variables are taken to be values ABOVE the canopy, since the model estimates conditions IN the canopy and soil.  Definitions of input meteorological parameters, flux measurements, and useful conversions to get from flux tower data to the specified inputs are as follows.
+The NACP model-data intercomparison met files can be converted to the old ASCII format using the [[Media:NACP2DRIVER.txt]] script
 
+The old ascii files can be converted to HDF5 using:
 <pre>
-Geopotential height – 1000mb (geoht):
-
-	Height above “gravity adjusted” mean sea level where the air pressure is 1000mb.  General defaults to 30m.
-
-Wind speed (u,v):
-
-	Horizontal velocity of wind (m/s) in east (u) and north (v) vector components.  Easily calculated from horizontal wind speed and direction.
-
-Potential temperature (theta):
-
-(from Wikipedia) The potential temperature of a parcel of air at pressure P is the temperature that the parcel would acquire if adiabatically brought to a standard reference pressure P0, usually 1 bar. The special temperature is denoted θ and is often given by
- , 
-where T is the current temperature of the parcel, R is the gas constant of air, and cp is the specific heat capacity at a constant pressure.
-
-Humidity (rv):
-
-
-where rh is relative humidity (proportion) and T is air temperature (Kelvin)
-
-Relative humidity is also related to vapor pressure deficit, a common variable in ecosystem models and thus often reported with flux data, as rh = 1-vpd/svp where svp is saturated vapor pressure, which can be estimated based on air temperature (T).
-
-Exner function (pi0):
-
-
-
-where p is pressure (Pascals) and p00 is the reference pressure (1 bar)
-
-Air Density (dn0):
-
-
-
-where p is pressure (Pascals), T is temperature (Kelvin) and rv is humidity (see above)
-
-Precipitation (conprr and pcpg):
-
-convective (conprr) and resolved (pcpg) precipitation rates (kg/m2/s)
-
-Atmospheric CO2 (sclp):
-
-Atmospheric carbon dioxide concentration (ppm).  Defaults to 370.
-
-Radiation (rlong and rshort):
-
-Downward solar (rshort) and long-wave (rlong) radiation (W/m2).
-
-rshort can be estimated from PAR as:  rshort = PAR/(0.45*4.6).
-
-Latent heat flux:
-
-heat flux from evaporating water (reminder: I need to summarize how is LE mathematically related to evaporation + transpiration)
+> cd EDBRAMS/ED/src/preproc/ascii2hdf
+> make
+> ./convert_ascii <first_year> <last_year> <findir> <foutdir> <frqin> <frqin_rad>
 </pre>
 
-== PHENOLOGY ==
+Variables:
+* <b>first_year</b>. First year to process
+* <b>last_year</b>. Last year to process
+* <b>findir</b>. Directory of the input data
+* <b>foutdir</b>. Directory of the output data
+* <b>frqin</b>. Frequency at which input (non-radiation) data was written out [seconds].
+* <b>frqin_rad</b>. Frequency at which the input radiation data was written out [seconds].
+
+Mike has code for Bartlett, Harvard Forest Hemlock, Harvard Forest met station, and Duke Forest Hardwood tower (new sites added continually).  Fills in missing from NCEP reanalysis OR from specified directory of ED input met files (e.g. A local met station already converted into this format).  Code is in /home/mcd/inputs/fluxnet as flux2lsm
+
+Mike also has code to convert the AMERIFLUX level 3 post-processed flux files to ASCII met drivers, that can then be converted to HDF5
+
+==Phenology==
 
 There are three options to prescribe the phenology in ED:
 
@@ -233,11 +154,11 @@ There are three options to prescribe the phenology in ED:
 * 1 – User prescribed
 * 2 – MODIS derived
 
-For the first of these cases (0), phenology is not a direct boundary condition, but it based on the phenological model of ((CITE)) based on meteorology.  The second case (1) represents a hard-wired phenological timing for the Harvard Forest and Howland Forest flux towers, and thus should only be used for these sites.  You'd have to contact David Medvigy to learn what years are covered.  The third case represents phenology driven by MODIS satellite data.  Phenology data is assumed to be in the “phenology” folder of the directory given by IOPTINPT (i.e. Optimizer inputs) and assumes that files are names <year>.dat where year is hardwired to cover 2001-2004.  MODIS phenology is driven by the function “modis_phenology”.
+For the first of these cases (0), phenology is not a direct boundary condition, but it based on the phenological model of [[Botta et al. (2000)|https://dx.doi.org.10.1046/j.1365-2486.2000.00362.x]] (cold-deciduous), [[Longo (2014)|http://nrs.harvard.edu/urn-3:HUL.InstRepos:11744438]] (drought-deciduous) or [[Kim et al. (2012)|https://dx.doi.org/10.1111/j.1365-2486.2011.02629.x]] (light-driven).  The second case (1) represents a hard-wired phenological timing based on observations.  Contact David Medvigy or Alexander Antonarakis for additional information on how to prepare the files.  The third case represents phenology driven by MODIS satellite data.  Phenology data is assumed to be in the “phenology” folder of the directory given by IOPTINPT (i.e. Optimizer inputs) and assumes that files are names <year>.dat where year is hardwired to cover 2001-2004.  MODIS phenology is driven by the function “modis_phenology”.
 
 Clearly there is work to be done on phenology and at a minimum we need to work to generalize cases 1 and 2.
 
-== LAND USE ==
+==Land use==
 
 Land use change is driven by a number of files related to rates of land cover change and forestry.  All files are assumed to reside within directories referenced from the directory specified by the IOPTINPT setting.  Land cover, is driven by 1x1 degree *.lu files in the “lu” directory.  The current data is annual and covers 1700-1999 and comes from Hurtt et al 2006 GCB.  File format is tab delimited ASCII:
 
