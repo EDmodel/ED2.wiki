@@ -1,12 +1,14 @@
-==Input Meteorology==
+=Input Meteorology=
 
 The header file for the meteorological files are specified by the ED_MET_DRIVER_DB setting in the ED2IN file.  The header file, which is in ASCII, then summarizes the content and frequency of various HDF5 met files.  The component met files are set up so that different variables can be stored at different frequencies.
 
-===Meteorology Header File===
+==Meteorology Header File==
 
 The organization of the meteorological data header file
 
-<pre>
+===Preamble===
+
+```
 <number of file formats>
 {<path and prefix of files>                                           }  Repeat n blocks
 {<nlon>, <nlat>, <dx>, <dy>, <xmin>, <ymin>                           }
@@ -14,7 +16,7 @@ The organization of the meteorological data header file
 {<list of variable names>                                             }
 {<list of update frequencies (seconds) or scalar values if flag=4>    }
 {<list of variable flags>                                             }
-</pre>
+```
 
 *<b>nlon</b> — Number of longitude grid cells
 *<b>nlat</b> — Number of latitude grid cells
@@ -23,34 +25,35 @@ The organization of the meteorological data header file
 *<b>xmin</b> — Minimum longitude (ignored if gridded longitude is provided)
 *<b>ymin</b> — Minimum latitude (ignored if gridded longitude is provided)
 
-*<b>Variable flags</b>:
-**<b>0</b> — read gridded data - no time interpolation
-**<b>1</b> — read gridded data - with time interpolatation
-**<b>2</b> — read gridded data - constant in time, not changing (if this is lat/lon, will overwrite line 3 information)
-**<b>3</b> — read one value representing the whole grid - no time interpolation
-**<b>4</b> — specify a constant for all polygons, constant in time (most likely reference height)
-**<b>5</b> — specify a space-independent variable with time interpolation (most likely CO<sub>2</sub>)
+===Instructions for variable interpolation===
+*<b>0</b> — read gridded data - no time interpolation
+*<b>1</b> — read gridded data - with time interpolatation
+*<b>2</b> — read gridded data - constant in time, not changing (if this is lat/lon, will overwrite line 3 information)
+*<b>3</b> — read one value representing the whole grid - no time interpolation
+*<b>4</b> — specify a constant for all polygons, constant in time (most likely reference height)
+*<b>5</b> — specify a space-independent variable with time interpolation (most likely CO<sub>2</sub>)
 
-*<b>Variable names</b> (this mostly follows NCEP naming conventions):
-**<b>lat</b> — grid of latitude coordinates, if this variable is present line 3 is ignored
-**<b>lon</b> — grid of longitude coordinates, if this variable is present line 3 is ignored
-**<b>land</b> (optional) — land/sea mask.  Values are 0 (water) and 1 (land).  Values over water are ignored by ED-2. When not provided, ED-2 assumes all land.
-**<b>co2</b> (optional) — surface CO<sub>2</sub> mixing ratio (&mu;mol<sub>CO<sub>2</sub></sub> mol<sub>Air</sub><sup>-1</sup>).  When not provided, ED-2 uses the value set in [[ED2IN-namelist|ED2IN]] (variable NL%INITIAL_CO2)
-**<b>dlwrf</b> — downward long wave radiation (W m<sup>-2</sup>)
-**<b>nbdsf</b> — near infrared beam downward solar radiation (W m<sup>-2</sup>)
-**<b>nddsf</b> — near IR diffuse downward solar radiation (W m<sup>-2</sup>)
-**<b>vbdsf</b> — visible beam downward solar radiation (W m<sup>-2</sup>)
-**<b>vddsf</b> — visible diffuse downward solar radiation (W m<sup>-2</sup>)
-**<b>prate</b> — precipitation rate (kg<sub>H<sub>2</sub>O</sub> m<sup>-2</sup> s<sup>-1</sup>)
-**<b>pres</b> — atmospheric pressure (Pa)
-**<b>hgt</b> — geopotential height (m)
-**<b>ugrd</b> — zonal wind (m s<sup>-1</sup>)
-**<b>vgrd</b> — meridional wind (m s<sup>-1</sup>)
-**<b>sh</b> — specific humidity (kg<sub>H<sub>2</sub>O</sub> kg<sub>Air</sub><sup>-1</sup>)
-**<b>tmp</b> — air temperature (K)
+===Variable names===
+
+Names are similar to NCEP reanalyses:
+*<b>lat</b> — grid of latitude coordinates, if this variable is present line 3 is ignored
+*<b>lon</b> — grid of longitude coordinates, if this variable is present line 3 is ignored
+*<b>co2</b> (optional) — surface CO<sub>2</sub> mixing ratio (&mu;mol<sub>CO<sub>2</sub></sub> mol<sub>Air</sub><sup>-1</sup>).  When not provided, ED-2 uses the value set in [[ED2IN-namelist|ED2IN]] (variable NL%INITIAL_CO2)
+*<b>dlwrf</b> — downward long wave radiation (W m<sup>-2</sup>)
+*<b>nbdsf</b> — near infrared beam downward solar radiation (W m<sup>-2</sup>)
+*<b>nddsf</b> — near IR diffuse downward solar radiation (W m<sup>-2</sup>)
+*<b>vbdsf</b> — visible beam downward solar radiation (W m<sup>-2</sup>)
+*<b>vddsf</b> — visible diffuse downward solar radiation (W m<sup>-2</sup>)
+*<b>prate</b> — precipitation rate (kg<sub>H<sub>2</sub>O</sub> m<sup>-2</sup> s<sup>-1</sup>)
+*<b>pres</b> — atmospheric pressure (Pa)
+*<b>hgt</b> — geopotential height (m)
+*<b>ugrd</b> — zonal wind (m s<sup>-1</sup>)
+*<b>vgrd</b> — meridional wind (m s<sup>-1</sup>)
+*<b>sh</b> — specific humidity (kg<sub>H<sub>2</sub>O</sub> kg<sub>Air</sub><sup>-1</sup>)
+*<b>tmp</b> — air temperature (K)
 
 An example met header file for a single flux tower site:
-<pre>
+```
 1
 /home/mdietze/inputs/fluxnet/blodgett/met/ED_OL_
 1 1 1. 1. -121.0 38.0
@@ -61,19 +64,25 @@ mp'     'hgt'    'co2'    'nbdsf'   'nddsf'
 0.0    1800.0  1800.0   1800.0
 1        1         1        1         1         0          0        1         1 
         4       3        1         1
-</pre>
+```
 
 
+==Instructions to generate drivers from single site data==
 
-===Generating drivers from single site measurements===
+Some general <code>R</code> scripts that convert meteorological measurements to HDF5 are available [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/tower_processing]].  You must download the three R scripts and place them in the same directory:
+*<code>radutils.r</code> — Script with functions to decompose shortwave radiation.
+*<code>timeutils.r</code> — Script with functions to help with time calculation.
+*<code>make_ed_driver.r</code> — The main script to generate drivers.  This is the only script that needs to be edited. 
 
-Some general <code>R</code> scripts that convert meteorological measurements to HDF5 can be found [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/tower_processing]].  You must download the three R scripts and place them in the same directory.  In addition you will need to install packages <code>chron</code> and <code>rhdf5</code>.  To install <code>chron</code>, simply use the regular command in <code>R</code>:
+In addition you will need to install packages <code>chron</code> and <code>rhdf5</code>.  To install <code>chron</code>, simply use the regular command in <code>R</code>:
 ```
 install.packages("chron")
 ```
-For <code>rhdf5</code>, follow instructions from [[Bioconductor|https://www.bioconductor.org/packages/release/bioc/html/rhdf5.html]].
+For <code>rhdf5</code>, follow instructions from the [[Bioconductor|https://www.bioconductor.org/packages/release/bioc/html/rhdf5.html]] website.
 
-The meteorological data must be a CSV file, and must be placed in the same directory as the <code>R</code> scripts.  The CSV file must contain the following variables, in these units.  The variable names (case sensitive) must be provided in the header.  The order does not matter:
+The meteorological data must be a CSV file, and must be placed in the same directory as the <code>R</code> scripts.  The CSV file must contain the following variables, in these units.  
+
+The variable names (case sensitive) must be provided in the first line of the CSV.  The order does not matter, but you must provide all of them, in the units shown below:
 *<b>year</b> — Year
 *<b>month</b> — Month
 *<b>day</b> — Day
@@ -89,31 +98,32 @@ The meteorological data must be a CSV file, and must be placed in the same direc
 *<b>rlong.in</b> — Incoming longwave radiation (W m<sup>-2</sup>)
 *<b>rshort.in</b> — Incoming shortwave radiation (W m<sup>-2</sup>)
 
-Important notes on the CSV file:
-*File name must follow the convention <i>filled_<b>name</b>.txt</i>, where <i>name</i> can be any name 
+Additional notes on the CSV file:
+*File name must follow the convention <i>filled_<b>name</b>.txt</i>, where <i>name</i> can be any simple name (no spaces or non-standard characters, underscores can be used). 
 *The data must contain full calendar years of meteorological measurements.
-*The time series of all variables must be complete, i.e. <b>no measurement gaps<b>.  In case your data set has gaps, use must fill the gaps before running this <code>R</code> script.
+*The time series of all variables must be complete, i.e. <b>no measurement gaps<b>.  In case your data set has gaps, use must fill the gaps before running these <code>R</code> scripts.
 *Time stamps must be in <b>UTC</b>, no daylight saving time. You must also know whether the time stamp corresponds to the beginning, middle, or end of the averaging period. 
 *ED-2 needs subdaily data. Ideally use hourly data or more frequent.
 
-You will also need to make adjustments to the script before running:
+
+You will also need to make adjustments to the main script (<code>make_ed_driver.r</code>) before running:
 *<i>Line 15</i>.  This is the directory where files will be written.
 *<i>Lines 23-30</i>. These are the settings for each site:
-**<b>name</b> Site name.  This is the <i>name</i> wildcard mentioned above. 
-**<b>longname</b> Long name for site. Used only for standard output on screen.
-**<b>lon</b> Longitude. Make sure this variable is correctly set for your site.  This is used for radiation calculation.
-**<b>lat</b> Latitude. Make sure this variable is correctly set for your site.  This is used for radiation calculation.
-**<b>h5pref</b> Prefix of the hdf5 files.
-**<b>height</b> Height of the measurements (metres).  Make sure this value is at least 10 m higher than the maximum possible height of the tallest PFT you are going to simulate.
-**<b>dtdat</b> Time resolution (seconds) 
-**<b>imetavg</b> Flag to describe the averaging window:
-***<b>1</b> — Averages ending at the time stamp (e.g. hourly data from 19 Jan 2019 20 UTC are averages between 19 and 20 UTC).
-***<b>2</b> — Averages starting at the time stamp (e.g. hourly data from 19 Jan 2019 20 UTC are averages between 20 and 21 UTC).
-***<b>3</b> — Averages starting at the time stamp (e.g. hourly data from 19 Jan 2019 20 UTC are averages between 1930 and 2030 UTC).
+**<b>name</b> — Site name.  This is the <i>name</i> wildcard mentioned above. 
+**<b>longname</b> — Long name for site. Used only for standard output on screen.
+**<b>lon</b> — Longitude in decimal scale (range from -180 to 180). Make sure this variable is correctly set for your site.  This is used for radiation calculation.
+**<b>lat</b> — Latitude in decimal scale. Make sure this variable is correctly set for your site.  This is used for radiation calculation.
+**<b>h5pref</b> — Prefix of the hdf5 files.
+**<b>height</b> — Height of the measurements (metres).  Make sure this value is at least 10 m higher than the maximum possible height of the tallest PFT you are going to simulate.
+**<b>dtdat</b> — Time resolution (seconds) 
+**<b>imetavg</b> — Flag to describe the averaging window:
+***<b>1</b> — Averages ending at the time stamp (e.g. hourly data from 19 Jan 2019 2000 UTC are averages between 1900 and 2000 UTC).
+***<b>2</b> — Averages starting at the time stamp (e.g. hourly data from 19 Jan 2019 2000 UTC are averages between 2000 and 2100 UTC).
+***<b>3</b> — Averages starting at the time stamp (e.g. hourly data from 19 Jan 2019 2000 UTC are averages between 1930 and 2030 UTC).
 
-Additional adjustments may be needed.  Note that the script estimates the fraction of incoming shortwave radiation that is direct vs. diffuse and from PAR and NIR bands.  You may adjust your script to skip the radiation decomposition and use field measurements.
+Note that the script estimates the fraction of incoming shortwave radiation that is direct vs. diffuse and from PAR and NIR bands.  You may adjust your script to skip the radiation decomposition and use field measurements instead.  
 
-===Reanalyses===
+==Reanalyses==
 
 Below is a list of reanalysis and gridded data sets for which we have R preprocessors (check with @mpaiao for scripts) :
 * [[ERA-Interim|https://dx.doi.org/10.1002/qj.828]]
@@ -123,16 +133,16 @@ Below is a list of reanalysis and gridded data sets for which we have R preproce
 
 Also, the ED-2 distribution comes with [[RAPP]], which pre-processes and converts NCEP reanalyses to ED-2 format; however we no longer update or maintain this feature.
 
-===Routines for updating old-format drivers===
+==Routines for updating old-format drivers==
 
 The NACP model-data intercomparison met files can be converted to the old ASCII format using the [[Media:NACP2DRIVER.txt]] script
 
 The old ascii files can be converted to HDF5 using:
-<pre>
+```
 > cd EDBRAMS/ED/src/preproc/ascii2hdf
 > make
 > ./convert_ascii <first_year> <last_year> <findir> <foutdir> <frqin> <frqin_rad>
-</pre>
+```
 
 Variables:
 * <b>first_year</b>. First year to process
@@ -146,7 +156,7 @@ Mike has code for Bartlett, Harvard Forest Hemlock, Harvard Forest met station, 
 
 Mike also has code to convert the AMERIFLUX level 3 post-processed flux files to ASCII met drivers, that can then be converted to HDF5
 
-==Phenology==
+=Phenology=
 
 There are three options to prescribe the phenology in ED:
 
@@ -156,14 +166,81 @@ There are three options to prescribe the phenology in ED:
 
 For the first of these cases (0), phenology is not a direct boundary condition, but it based on the phenological model of [[Botta et al. (2000)|https://dx.doi.org.10.1046/j.1365-2486.2000.00362.x]] (cold-deciduous), [[Longo (2014)|http://nrs.harvard.edu/urn-3:HUL.InstRepos:11744438]] (drought-deciduous) or [[Kim et al. (2012)|https://dx.doi.org/10.1111/j.1365-2486.2011.02629.x]] (light-driven).  The second case (1) represents a hard-wired phenological timing based on observations.  Contact David Medvigy or Alexander Antonarakis for additional information on how to prepare the files.  The third case represents phenology driven by MODIS satellite data.  Phenology data is assumed to be in the “phenology” folder of the directory given by IOPTINPT (i.e. Optimizer inputs) and assumes that files are names <year>.dat where year is hardwired to cover 2001-2004.  MODIS phenology is driven by the function “modis_phenology”.
 
-Clearly there is work to be done on phenology and at a minimum we need to work to generalize cases 1 and 2.
 
-==Land use==
+=Land use and plantation rotation=
 
-Land use change is driven by a number of files related to rates of land cover change and forestry.  All files are assumed to reside within directories referenced from the directory specified by the IOPTINPT setting.  Land cover, is driven by 1x1 degree *.lu files in the “lu” directory.  The current data is annual and covers 1700-1999 and comes from Hurtt et al 2006 GCB.  File format is tab delimited ASCII:
+==Land use transition matrix==
 
-year cp pc pv vp vc cv sc cs sp ps vs shb f_sbh vbh sbh2 f_sbh2 vbh2 f_vbh2
+To impose anthropogenic land use change in ED-2, you must provide ASCII files with instructions on the transition rates.  The format and rationale follow [[Hurtt et al. (2006)|https://dx.doi.org/10.1111/j.1365-2486.2006.01150.x]].  All land use drivers must be placed in the same path, and the path must be provided in [[ED2IN-namelist|ED2IN]] (variable <code>NL%LU_DATABASE</code>).  Disturbances are applied on yearly basis.
 
+The land use transition file should look like the following:
+```
+WEST.LONGITUDE = -52.500
+EAST.LONGITUDE = -52.000
+SOUTH.LATITUDE = -1.000
+NORTH.LATITUDE = -0.500
+BLOCK.AREA     = 3090800389.4662
+FIRST.LUYEAR   = 1500
+LAST.LUYEAR    = 2099
+N.PFT.HARVEST  = 13
+HARVEST.PFT    = 2 3 4 6 7 8 9 10 11 12 13 14 15
+MINDBH.SLOG    = 50 50 50 0 0 0 0 0 0 50 50 50 50
+HARVPROB.SLOG  = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
+MINDBH.FPLT    = 50 50 50 0 0 0 0 0 0 50 50 50 50
+HARVPROB.FPLT  = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
+year cp pc pv vp vc cv sc cs sp ps vs sbh f_sbh vbh f_vbh sbh2 f_sbh2 vbh2 f_vbh2
+2019 0.000411 0.000000 0 0.009455 0.000030 0 0 0.000030 0 0.004355 0.000000 1.787300e+07 0.000794        0.0 0.000000 0 0 0 0
+2020 0.000000 0.001769 0 0.004306 0.000030 0 0 0.000030 0 0.008779 0.000000 1.811700e+07 0.000804        0.0 0.000000 0 0 0 0
+2021 0.000000 0.001769 0 0.003890 0.000148 0 0 0.000148 0 0.008363 0.000000 1.818400e+07 0.000807        0.0 0.000000 0 0 0 0
+2022 0.000000 0.001769 0 0.003474 0.000266 0 0 0.000266 0 0.007947 0.000000 1.825100e+07 0.000824        0.0 0.000000 0 0 0 0
+```
+
+<b>Header</b>:
+* <b>WEST.LONGITUDE</b> – Western edge of the area.
+* <b>EAST.LONGITUDE</b> – Eastern edge of the area.
+* <b>SOUTH.LATITUDE</b> – Southern edge of the area.
+* <b>NORTH.LATITUDE</b> – Northern edge of the area.
+* <b>BLOCK.AREA</b> – Total area of the grid cell (m<sup>2</sup>).  This should be found using solid angle (see below).
+* <b>FIRST.LUYEAR</b> – First year in the land use data set.
+* <b>LAST.LUYEAR</b> – Last year in the land use data set.
+* <b>N.PFT.HARVEST</b> – Number of PFTs that may be harvested.
+* <b>HARVEST.PFT</b> – List of PFTs that may be harvested in selective logging.
+* <b>MINDBH.SLOG</b> – Minimum DBH that can be harvested in selective logging.  For clear-cut logging, set the DBH to zero.
+* <b>HARVPROB.SLOG</b> – Probability of tree of being selectively logged when no biomass demand is provided.  For clear-cut logging, set it to 1.0.
+* <b>MINDBH.FPLT</b> – Minimum DBH that can be harvested in forest plantation.  For clear-cut logging, set the DBH to zero.
+* <b>HARVPROB.FPLT</b> – Probability of tree of being harvested in forest plantation when no biomass demand is provided.  For clear-cut logging, set it to 1.0.
+
+Transition table:
+*<b>year</b> – Simulation year to apply the disturbances.
+*<b>cp</b> – Transition rate: cropland to pasture (yr<sup>-1</sup>).
+*<b>pc</b> – Transition rate: pasture to cropland (yr<sup>-1</sup>).
+*<b>pv</b> – Pasture to primary forest (in ED-2 this goes to abandonment) (yr<sup>-1</sup>).
+*<b>vp</b> – Primary forest to pasture (yr<sup>-1</sup>).
+*<b>vc</b> – Primary forest to cropland (yr<sup>-1</sup>).
+*<b>cv</b> – Cropland to primary forest (in ED-2 this goes to abandonment) (yr<sup>-1</sup>).
+*<b>sc</b> – Secondary forest to cropland (yr<sup>-1</sup>).
+*<b>cs</b> – Cropland to secondary forest (in ED-2 this goes to abandonment) (yr<sup>-1</sup>).
+*<b>sp</b> – Secondary forest to pasture (yr<sup>-1</sup>).
+*<b>ps</b> – Pasture to secondary forest (in ED-2 this goes to abandonment) (yr<sup>-1</sup>).
+*<b>ps</b> – Primary forest to secondary forest (assumed logging in ED-2) (yr<sup>-1</sup>).
+*<b>sbh</b> – Timber demand on mature secondary forest (kgC).
+*<b>f_sbh</b> – Timber demand on mature secondary forest (grid fraction). This is currently ignored in ED-2.
+*<b>vbh</b> – Timber demand on mature primary forest (kgC).  This is combined with <i>vbh2</i> (see below).
+*<b>f_vbh</b> – Timber demand on mature primary forest (grid fraction). This is currently ignored in ED-2.
+*<b>sbh</b> – Timber demand on young secondary forest (kgC).
+*<b>f_sbh2</b> – Timber demand on young secondary forest (grid fraction). This is currently ignored in ED-2.
+*<b>vbh2</b> – Timber demand on primary vegetation other than forest (kgC).  This is combined with <i>vbh</i> (see above).
+*<b>f_vbh2</b> – Timber demand on primary vegetation other than forest (grid fraction). This is currently ignored in ED-2.
+
+The transition rates (&lambda;) for an area (A<sub>0</sub>) are defined based on the area of the grid cell area that was disturbed (&Delta;A) using the following equation: &Delta;A = A<sub>0</sub> exp(-&lambda;)
+
+The definition of primary and secondary forests can be quite confusing.  For ED-2 purposes, we assume that patches previously disturbed by tree fall are primary, whereas patches previously generated by fire, abandonment, and logging are considered secondary.  This may be revisited in the future because fires may be ambiguous: in tropical forests fires are almost exclusively anthropogenic, but they can be mostly natural in boreal forests, for example.
+
+Scripts to convert the Land Use Harmonisation data set ([[LUH-1.1|https://dx.doi.org/10.1007/s10584-011-0153-2]], for CMIP5) to ED-2 format are available [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/land_use_processing]]:
+* <code>solid_angle.r</code> – Support script that computes the solid angle given the longitude and latitude edges.
+* <code>make_lu_files_ed22.r</code> – The main script to convert the files. Follow instructions in the first few lines of the script.
+
+==Forest plantation rotation==
 Forestry is driven by 1x1 degree *.fhr files in the “forestrybyage” directory and covers 1700-2050 at a 10 year time step.  File format is tab-delimited ASCII:
 
 year harvest_rate secondary_base_f
