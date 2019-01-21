@@ -1,15 +1,20 @@
-== Vegetation Initialization ==
+=Vegetation Initialization=
 
-The initialization of vegetation in the ED2 model requires that the user define, for each polygon, the attributes of the hierarchy of sites, patches, and cohorts.  It is usually relatively easy to convert plot census information into vegetation files by assuming each plot corresponds to a patch and each tree in a patch corresponds to a cohort.  It may be necessary to break large plots or mapped stands into subplots. The following sections explain the structure on how to build these files.  In order to use these files to initialize the model, the user must set IED_INIT_MODE to 3 (in case site level information is available) or 6 (in case it is not).
+The initialization of vegetation structure in the ED-2.2 model requires that the user define, for each polygon, the attributes of the hierarchy of sites, patches, and cohorts.  It is usually relatively easy to convert plot census information into vegetation files by assuming each plot corresponds to a patch and each tree in a patch corresponds to a cohort.  It may be necessary to break large plots or mapped stands into subplots. The following sections explain the structure on how to build these files.  In order to use these files to initialize the model, the user must set NL%IED_INIT_MODE to 3 (in case site level information is available) or 6 (in case it is not) in [[ED2IN-namelist|ED2IN]].
 
-To restart ED-2.1 from a previous ED-2.1 simulation, the user should set IED_INIT_MODE to either 4 or 5, and the full explanation can be found on the namelist description of IED_INIT_MODE.
+In case you would like to retrieve the forest structure from a previous ED-2.1 or ED-2.2 simulation, the user may set NL%IED_INIT_MODE=5 in [[ED2IN-namelist|ED2IN]]. <b>Important</b>: this will only set the forest structure from the previous simulation, but otherwise it will start a new simulation (e.g. soil moisture, vegetation temperature will use the typical initial conditions).  
 
-== ''Site'' file format (*.site) ==
+In case you would like to resume a previous simulation, use <code>NL%RUNTYPE='HISTORY'</code> in [[ED2IN-namelist|ED2IN]].  This will read every variable in the history file, and continue the simulation.  <b>Important</b>: this option is intended to be used within the same version of the code (i.e. same Github commit): for example, you may want to use this option to resume a simulation interrupted due to a power outage.  We strongly discourage setting <code>NL%RUNTYPE='HISTORY'</code> with a new commit and providing history files from an older commit.  
 
-The site file is only used when running with IED_INIT_MODE = 3.  This file comes in two formats and file format is specified in the file header:
+The files described below are used by options NL%IED_INIT_MODE=3 or NL%IED_INIT_MODE=6.
 
+==''Site'' file format (*.site)==
+
+The site file is only used when running with NL%IED_INIT_MODE = 3.  This file comes in two formats and file format is specified in the file header:
+
+```
 nsites  <num> file_format <ff>
-
+```
 Both file formats then contain a site attribute header line and then the following site attributes
 
 {| border="1"
@@ -27,7 +32,7 @@ Both file formats then contain a site attribute header line and then the followi
 |-
 |TCI
 |float
-|Topography convergence index (Bevin and Kirby 1979)
+|Topography convergence index ([[Bevin and Kirkby, 1979|https://www.tandfonline.com/doi/abs/10.1080/02626667909491834]])
 |-
 |elev
 |meters
@@ -42,7 +47,7 @@ Both file formats then contain a site attribute header line and then the followi
 |Aspect
 |-
 |Soil
-|{1-13}
+|{1-17}
 |Soil class (see NSLCON in in [[ED2IN Namelist]])
 |}
 
@@ -50,6 +55,9 @@ For file format #2 there is then an N x (N+1) adjacency matrix that is used in t
 
 == ''Patch'' file format (*.pss) ==
 
+The patch file is a space delimited ASCII file, that describe patch-level properties such are the are and the soil carbon and nitrogen stocks.  The format of the pss file depends on the NL%IED_INIT_MODE.  
+
+*<code>NL%IED_INIT_MODE=3</code>. The file should contain the following elements:
 {| border="1"
 !Variable
 !Units
@@ -57,62 +65,147 @@ For file format #2 there is then an N x (N+1) adjacency matrix that is used in t
 |-
 |time
 |years
-|Year
+|Year (dummy variable)
 |-
 |Site
 |integer
-|Site number (only included in where [[ED2IN Namelist#IED_INIT_MODE|IED_INIT_MODE]]=3, )
+|Site number (arbitrary, but it must be consistent with the site file)
 |-
 |patch
 |String
-|Patch identifier (arbitrary, on output the hex memory address of the patch)
+|Unique patch identifier (arbitrary, but it must be consistent with the css file)
 |-
 |trk
-|0 – non-forest
-1 – secondary
-2 - primary
-|Vegetation type/history
+|0 – pasture; 
+1 – forest plantation; 
+2 – tree fall; 
+3 – burned; 
+4 – abandonment;
+5 — selective logging (felling);
+6 — selective logging (skid trails);
+7 — cropland
+|Disturbance type
 |-
 |age
 |years
-|Patch age since disturbance
+|Patch age since last disturbance
 |-
 |area
 |proportion
-|Fractional area represented by patch.  For format 1 is area in m2
+|Fractional area represented by patch.  The sum of the areas of all patches within the same site must be 1.
 |-
 |water
-|m3/m3 ??
-|Not actually read
+|m<sup>3</sup> m<sup>-3</sup>
+|Soil moisture (dummy variable)
 |-
 |fsc
-|Kg/m2
+|Kg<sub>C</sub> m<sup>-2</sup>
 |Fast soil carbon
 |-
 |stsc
-|Kg/m2
+|Kg<sub>C</sub> m<sup>-2</sup>
 |Structural soil carbon
 |-
 |stsl
-|Kg/m2
+|Kg<sub>C</sub> m<sup>-2</sup>
 |Structural soil lignin
 |-
 |ssc
-|Kg/m2
+|Kg<sub>C</sub> m<sup>-2</sup>
 |Slow soil carbon
 |-
 |psc
-|Kg/m2
+|Kg<sub>C</sub> m<sup>-2</sup>
 |Passive soil carbon (not actually read)
 |-
 |msn
-|Kg/m2
+|Kg<sub>N</sub> m<sup>-2</sup>
 |Mineralized soil N
 |-
 |fsn
-|Kg/m2
+|Kg<sub>C</sub> m<sup>-2</sup>
 |Fast soil N
 |}
+
+*<code>NL%IED_INIT_MODE=6</code>. The file should contain the following elements:
+{| border="1"
+!Variable
+!Units
+!Description
+|-
+|time
+|years
+|Year (dummy variable)
+|-
+|patch
+|String
+|Patch identifier (arbitrary, but it must be consistent with the css file)
+|-
+|trk
+|0 – pasture; 
+1 – forest plantation; 
+2 – tree fall; 
+3 – burned; 
+4 – abandonment;
+5 — selective logging (felling);
+6 — selective logging (skid trails);
+7 — cropland
+|Disturbance type
+|-
+|age
+|years
+|Patch age since last disturbance.
+|-
+|area
+|proportion
+|Fractional area represented by patch. The sum of the areas of all patches within the same site must be 1.
+|-
+|water
+|m<sup>3</sup> m<sup>-3</sup>
+|Not actually read
+|-
+|fsc
+|Kg<sub>C</sub> m<sup>-2</sup>
+|Fast soil carbon
+|-
+|stsc
+|Kg<sub>C</sub> m<sup>-2</sup>
+|Structural soil carbon
+|-
+|stsl
+|Kg<sub>C</sub> m<sup>-2</sup>
+|Structural soil lignin
+|-
+|ssc
+|Kg<sub>C</sub> m<sup>-2</sup>
+|Slow soil carbon
+|-
+|lai
+|m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup>
+|Leaf area index (dummy variable)
+|-
+|msn
+|Kg<sub>N</sub> m<sup>-2</sup>
+|Mineralized soil N
+|-
+|fsn
+|Kg<sub>C</sub> m<sup>-2</sup>
+|Fast soil N
+|-
+|nep
+|Kg<sub>C</sub> m<sup>-2</sup> yr<sup>-1</sup>
+|Net ecosystem productivity (dummy variable)
+|-
+|gpp
+|Kg<sub>C</sub> m<sup>-2</sup> yr<sup>-1</sup>
+|Gross primary productivity (dummy variable)
+|-
+|rh
+|Kg<sub>C</sub> m<sup>-2</sup> yr<sup>-1</sup>
+|Heterotrophic respiration (dummy variable)
+|}
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You can set them to zero, for example.
 
 == ''Cohort'' file format (*.css) ==
 {| border="1"
@@ -120,48 +213,90 @@ For file format #2 there is then an N x (N+1) adjacency matrix that is used in t
 ! Unit
 ! Description
 |-
-| time
-| year
-| year
+|time
+|years
+|Year (dummy variable)
 |-
 | patch
 | string
-| Unique identifier
+|Patch identifier (arbitrary, but it must be consistent with the pss file)
 |-
 |cohort
 |string
-|Unique identifier
+|Cohort identifier (arbitrary, it must be unique within the same patch)
 |-
 |dbh
 |cm
-|Stem diameter breast height
+|Stem diameter at breast height
 |-
 |hite
 |m
-|Tree height
+|Tree height (dummy variable)
 |-
 |pft
 |integer
-|Plant Functional Type
+|Plant Functional Type, consistent with [[Plant-functional-types|the default numbers]] or [[Model-parameters-and-xml-parameter-files|the XML-defined PFTs]]
 |-
 |n
-|Stem/m2
-|Stem density
+|Plant (stem) m<sup>-2</sup>
+|Local (within-patch) stem density. 
 |-
 |bdead
-|KgC/plant
-|Structural carbon
+|KgC plant<sup>-1</sup>
+|Biomass of structural carbon (dummy variable)
 |-
 |balive
-|KgC/plant
-|“Live” carbon (leaf, fine root, sapwood) 
+|KgC plant<sup>-1</sup>
+|Biomass of living tissues — leaf, fine root, sapwood, bark (dummy variable)
 |-
-|Avgrg
-|
-|No longer used (was average radial growth)
+|lai
+|m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup>
+|Leaf area index (dummy variable)
 |}
 
-== Soil temperature and soil moisture ==
+Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
+
+==Converting forest inventory data to pss/css==
+
+A sample set of scripts to convert forest inventory plots to pss/css files (NL%IED_INIT_MODE=6) is available [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/pss%2Bcss_processing]].  Currently this script works only for tropical forest PFTs.
+
+To use it, you must download all the three files, and place them in the same directory.
+* <code>allometry.r</code>.  This subroutine computes the dummy variables in the css files, so they are consistent.
+* <code>pft_allom_table.csv</code>. List of default parameters by allometry (consistent as of Jan 2019).
+* <code>make_bioinit.r</code>.  The main script, which calls/reads the other files.
+
+You must also provide a standardised forest inventory plot file in CSV format.  The script expects the following variables (names are case sensitive and must appear in the first line of the CSV file, the order does not matter).
+* <b>plots</b> — Unique plot identification. Refrain from using very large plots.  The definition of "gap" in ED-2 is typically associated with the crown area of a large tree (about 175 m<sup>2</sup> in the tropics).  In case the plot is much larger than this, split the original plots and provide the smaller plots in the CSV file.
+* <b>tag</b> — Unique ID for tree.  Do not repeat tags for trees in the same plot.
+* <b>scientific</b> — Scientific name.  Currently not used by the script, but it could be useful for non-tropical PFTs.
+* <b>wood.dens</b> — Wood density (g cm<sup>-3</sup>).  In case the wood density is not known, use some wood density data base (e.g. [[Chave et al.,2009|https://dx.doi.org/10.1111/j.1461-0248.2009.01285.x]]) and the scientific names to provide estimates.
+* <b>dbh</b> — Stem diameter at breat height (cm).
+
+You must also edit the first few lines of the <code>make_bioinit.r</code> script, specifically, set the following variables:
+* <b>place</b> —  Name of the site, for output directory.
+* <b>census.csv</b> — Name of the CSV file with the forest inventory data (no paths).
+* <b>iata</b> – Short code used to identify the site.
+* <b>identity</b> – Tag for forest inventory data (it may be useful for multiple data sets in the same site).
+* <b>lon</b> – Site longitude.  Longitude goes from -180 to 180.  Make sure to use the correct coordinates, because ED-2 reads this information.
+* <b>lat</b> – Site latitude.  Make sure to use the correct coordinates, because ED-2 reads this information.
+* <b>year</b> – Year of measurements, used to populate dummy variable <i>year</i>.
+* <b>subplot.area</b> – Area of sub-plots (m<sup>2</sup>), in case of differential sampling efforts.  Put the full size in case all trees the same sampling effort was used for all measured trees.
+* <b>allplot.area</b> – Total plot area (m<sup>2</sup>).
+* <b>nplots</b> — Number of plots.
+* <b>min.dbh.subplot</b> — Minimum DBH (cm) for trees to be measured in the sub-plot.  In case the same sampling effort was used for all measured trees, set this to the minimum DBH measured in the plot.
+* <b>min.dbh.allplot</b> — Minimum DBH (cm) for trees to be measured in the entire plot.
+* <b>fast.soil.c</b> — Carbon stocks in the fast (metabolic litter + microbial) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots.
+* <b>struct.soil.c</b> — Carbon stocks in the structural (woody debris) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots.
+* <b>struct.soil.l</b> — Lignin stocks in the structural (woody debris) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots.
+* <b>fast.soil.c</b> — Carbon stocks in the slow (humified + passive) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots.
+* <b>min.soil.n</b> — Nitrogen stocks in the mineralised pool (kg<sub>N</sub> m<sup>-2</sup>).  Currently the same value is used for all plots.
+* <b>fast.soil.c</b> — Nitrogen stocks in the fast (metabolic litter + microbial) soil pool (kg<sub>N</sub> m<sup>-2</sup>).  Currently the same value is used for all plots.
+* <b>iallom</b> — Allometric setting to fill in the dummy variables in the css files.  This is consistent with NL%IALLOM% in [[ED2IN-namelist|ED2IN]].
+* <b>pft.idx</b> — List of PFTs to use.  Currently the script works only for tropical forest PFTs (2,3,4).
+
+
+
+=Soil temperature and soil moisture=
 
 There are a number of ways for the user to prescribe the initial soil temperature, and soil moisture content.  These are controlled by the ED2IN setting ISTWFLG:
 
@@ -171,7 +306,7 @@ There are a number of ways for the user to prescribe the initial soil temperatur
 
 For case 1, refer to the function “ecmwf_soil” for the exact file format.  For case 2, soil moisture is set based on the values given in the ED2IN setting SLMSTR.  Soil temperature, on the other hand, is based on subtracting the values in STGOFF from the air temperature.  In all cases, soil heat is set based on soil temperature and moisture.
 
-== Land cover ==
+=Land cover=
 
 Land cover setting is specified by the ED2IN setting IVEGTFLG. This setting is used only for regional runs, and the idea is to eliminate polygons that would fall over a water body (ocean, lakes, rivers).  In case of regional run, the first grid should always have IVEGTFLG set to 1.  The standard land cover setting comes from the Olson Global Ecosystem data with roughly 1 km resolution.  Even though the data itself contains information on which type of vegetation (or water) exists at each point, all that ED2 uses is the information on whether the point has land or water.
 
