@@ -23,6 +23,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Powell TL, Koven CD, Johnson DJ, Faybishenko B, Fisher RA, Knox RG, McDowell NG, Condit R, Hubbell SP, Wright SJ, _et al._ 2018.** Variation in hydroclimate sustains tropical forest biomass and promotes functional diversity. _New Phytol._ **219**:932–946. doi:[10.1111/nph.15271](https://dx.doi.org/10.1111/nph.15271).
 
+**Raczka B, Dietze MC, Serbin SP , Davis KJ. 2018.** What limits predictive certainty of long-term carbon uptake? _J. Geophys. Res.-Biogeosci._ **123**: 3570–3588. doi:[10.1029/2018JG004504](https://dx.doi.org/10.1029/2018JG004504).
+
 **Trugman AT, Medvigy D, Hoffmann WA, and Pellegrini AFA. 2018.** Sensitivity of woody carbon stocks to bark investment strategy in Neotropical savannas and forests. _Biogeosciences_ **15**:233–243. doi:[10.5194/bg-15-233-2018](https://dx.doi.org/10.5194/bg-15-233-2018).
 
 ## 2017
@@ -78,6 +80,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Medvigy D, Jeong SJ, Clark KL, Skowronski NS, Sch&auml;fer KVR. 2013.** Effects of seasonal variation of photosynthetic capacity on the carbon fluxes of a temperate deciduous forest. _J. Geophys. Res.-Biogeosci._ **118**:1703–1714. doi:[10.1002/2013JG002421](https://dx.doi.org/10.1002/2013JG002421).
 
 **Powell TL, Galbraith DR, Christoffersen BO, Harper A, Imbuzeiro HMA, Rowland L, Almeida S, Brando PM, da Costa ACL, Costa MH, _et al._ 2013.** Confronting model predictions of carbon fluxes with measurements of Amazon forests subjected to experimental drought. _New Phytol._ **200**:350–365. doi:[10.1111/nph.12390](https://dx.doi.org/10.1111/nph.12390).
+
+**Wang D, LeBauer D , Dietze M. 2013.** Predicting yields of short-rotation hybrid poplar (Populus spp.) for the United States through model–data synthesis. _Ecol. Appl._ **23**: 944–958. doi:[10.1890/12-0854.1](https://dx.doi.org/10.1890/12-0854.1).
 
 ## 2012
 
