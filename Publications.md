@@ -35,6 +35,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Rogers A, Medlyn BE, Dukes JS, Bonan G, von Caemmerer S, Dietze MC, Kattge J, Leakey ADB, Mercado LM,  Niinemets U, _et al._ 2017.** A roadmap for improving the representation of photosynthesis in earth system models. _New Phytol._ **213**: 22–42. doi:[10.1111/nph.14283](https://dx.doi.org/10.1111/nph.14283).
 
+**Rollinson CR, Liu Y, Raiho A, Moore DJP, McLachlan J, Bishop DA, Dye A, Matthes JH, Hessl A, Hickler T et al. 2017.** Emergent climate and CO<sub>2</sub> sensitivities of net primary productivity in ecosystem models do not agree with empirical data in temperate forests of eastern North America. _Glob. Change Biol._ **23**: 2755–2767. doi:[10.1111/gcb.13626](https://dx.doi.org/10.1111/gcb.13626).
+
 ## 2016
 
 **Hurtt GC, Thomas RQ, Fisk JP, Dubayah RO, Sheldon SL. 2016.** The impact of fine-scale disturbances on the predictability of vegetation dynamics and carbon flux. _PLoS ONE_ **11**:1–11. doi:[10.1371/journal.pone.0152883](https://dx.doi.org/10.1371/journal.pone.0152883).
