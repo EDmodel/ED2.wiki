@@ -13,7 +13,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Fer I, Kelly R, Moorcroft PR, Richardson AD, Cowdery EM, Dietze MC. 2018.** Linking big models to big data: efficient ecosystem model calibration through Bayesian model emulation. _Biogeosciences_ **15**:5801–5830. doi:[10.5194/bg-15-5801-2018](https://dx.doi.org/10.5194/bg-15-5801-2018).
 
-**Fisher RA, Koven CD, Anderegg WRL, Christoffersen BO, Dietze MC, Farrior C, Holm JA, Hurtt G, Knox RG, Lawrence PJ, et al. 2018.** Vegetation demographics in earth system models: a review of progress and priorities. _Glob. Change Biol._ **24**:35–54. doi:[10.1111/gcb.13910](https://dx.doi.org/10.1111/gcb.13910).
+**Fisher RA, Koven CD, Anderegg WRL, Christoffersen BO, Dietze MC, Farrior C, Holm JA, Hurtt G, Knox RG, Lawrence PJ, _et al._ 2018.** Vegetation demographics in earth system models: a review of progress and priorities. _Glob. Change Biol._ **24**:35–54. doi:[10.1111/gcb.13910](https://dx.doi.org/10.1111/gcb.13910).
 
 **Lee E, Livino A, Han SC, Zhang K, Briscoe J, Kelman J, Moorcroft PR. 2018.** Land cover change explains the increasing discharge of the Paran&aacute; River. _Reg. Environ. Change_ **18**:1871–1881. doi:[10.1007/s10113-018-1321-y](https://dx.doi.org/10.1007/s10113-018-1321-y).
 
@@ -25,7 +25,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Raczka B, Dietze MC, Serbin SP , Davis KJ. 2018.** What limits predictive certainty of long-term carbon uptake? _J. Geophys. Res.-Biogeosci._ **123**: 3570–3588. doi:[10.1029/2018JG004504](https://dx.doi.org/10.1029/2018JG004504).
 
-**Trugman AT, Medvigy D, Hoffmann WA, and Pellegrini AFA. 2018.** Sensitivity of woody carbon stocks to bark investment strategy in Neotropical savannas and forests. _Biogeosciences_ **15**:233–243. doi:[10.5194/bg-15-233-2018](https://dx.doi.org/10.5194/bg-15-233-2018).
+**Trugman AT, Medvigy D, Hoffmann WA, Pellegrini AFA. 2018.** Sensitivity of woody carbon stocks to bark investment strategy in Neotropical savannas and forests. _Biogeosciences_ **15**:233–243. doi:[10.5194/bg-15-233-2018](https://dx.doi.org/10.5194/bg-15-233-2018).
 
 ## 2017
 
@@ -35,13 +35,13 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Rogers A, Medlyn BE, Dukes JS, Bonan G, von Caemmerer S, Dietze MC, Kattge J, Leakey ADB, Mercado LM,  Niinemets U, _et al._ 2017.** A roadmap for improving the representation of photosynthesis in earth system models. _New Phytol._ **213**: 22–42. doi:[10.1111/nph.14283](https://dx.doi.org/10.1111/nph.14283).
 
-**Rollinson CR, Liu Y, Raiho A, Moore DJP, McLachlan J, Bishop DA, Dye A, Matthes JH, Hessl A, Hickler T et al. 2017.** Emergent climate and CO<sub>2</sub> sensitivities of net primary productivity in ecosystem models do not agree with empirical data in temperate forests of eastern North America. _Glob. Change Biol._ **23**: 2755–2767. doi:[10.1111/gcb.13626](https://dx.doi.org/10.1111/gcb.13626).
+**Rollinson CR, Liu Y, Raiho A, Moore DJP, McLachlan J, Bishop DA, Dye A, Matthes JH, Hessl A, Hickler T _et al._ 2017.** Emergent climate and CO<sub>2</sub> sensitivities of net primary productivity in ecosystem models do not agree with empirical data in temperate forests of eastern North America. _Glob. Change Biol._ **23**: 2755–2767. doi:[10.1111/gcb.13626](https://dx.doi.org/10.1111/gcb.13626).
 
 ## 2016
 
 **Hurtt GC, Thomas RQ, Fisk JP, Dubayah RO, Sheldon SL. 2016.** The impact of fine-scale disturbances on the predictability of vegetation dynamics and carbon flux. _PLoS ONE_ **11**:1–11. doi:[10.1371/journal.pone.0152883](https://dx.doi.org/10.1371/journal.pone.0152883).
 
-**Levine NM, Zhang K, Longo M, Baccini A, Phillips OL, Lewis SL, Alvarez E, de Andrade ACS, Brienen R, Erwin T, et al. 2016.** Ecosystem heterogeneity determines the resilience of the Amazon to climate change. _Proc. Natl. Acad. Sci. U. S. A._ **113**:793–797. doi:[10.1073/pnas.1511344112](https://dx.doi.org/10.1073/pnas.1511344112).
+**Levine NM, Zhang K, Longo M, Baccini A, Phillips OL, Lewis SL, Alvarez E, de Andrade ACS, Brienen R, Erwin T, _et al._ 2016.** Ecosystem heterogeneity determines the resilience of the Amazon to climate change. _Proc. Natl. Acad. Sci. U. S. A._ **113**:793–797. doi:[10.1073/pnas.1511344112](https://dx.doi.org/10.1073/pnas.1511344112).
 
 **Miller AD, Dietze MC, DeLucia EH, Anderson-Teixeira KJ. 2016.** Alteration of forest succession and carbon cycling under elevated CO<sub>2</sub>. _Glob. Change Biol._ **22**:351–363. doi:[10.1111/gcb.13077](https://dx.doi.org/10.1111/gcb.13077).
 
@@ -59,7 +59,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Rowland L, Harper A, Christoffersen BO, Galbraith DR, Imbuzeiro HMA, Powell TL, Doughty C, Levine NM, Malhi Y, Saleska SR, _et al._ 2015.** Modelling climate change responses in tropical forests: similar productivity estimates across five models, but different mechanisms and responses. Geosci. Model Dev. 8(4):1097–1110. doi:[10.5194/gmd-8-1097-2015](https://dx.doi.org/10.5194/gmd-8-1097-2015).
 
-**Zhang K, Castanho ADdA, Galbraith DR, Moghim S, Levine N, Bras RL, Coe M, Costa MH, Malhi Y, Longo M, et al. 2015.** The fate of Amazonian ecosystems over the coming century arising from changes in climate, atmospheric CO2 and land-use. _Glob. Change Biol._ **21**:2569–2587. doi:[10.1111/gcb.12903](https://dx.doi.org/10.1016/j.agrformet.2015.07.006).
+**Zhang K, Castanho ADdA, Galbraith DR, Moghim S, Levine N, Bras RL, Coe M, Costa MH, Malhi Y, Longo M, _et al._ 2015.** The fate of Amazonian ecosystems over the coming century arising from changes in climate, atmospheric CO<sub>2</sub> and land-use. _Glob. Change Biol._ **21**:2569–2587. doi:[10.1111/gcb.12903](https://dx.doi.org/10.1016/j.agrformet.2015.07.006).
 
 ## 2014
 
@@ -67,15 +67,21 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Antonarakis AS, Munger JW, Moorcroft PR. 2014.** Imaging spectroscopy- and lidar-derived estimates of canopy composition and structure to improve predictions of forest carbon fluxes and ecosystem dynamics. _Geophys. Res. Lett._ **41**:2535–2542. doi:[10.1002/2013GL058373](https://dx.doi.org/10.1002/2013GL058373).
 
+**De Kauwe MG, Medlyn BE, Zaehle S, Walker AP, Dietze MC, Wang YP, Luo Y, Jain AK, El-Masri B, Hickler T _et al._ 2014.** Where does the carbon go? A model-data intercomparison of vegetation carbon allocation and turnover processes at two temperate forest free-air CO<sub>2</sub> enrichment sites. _New Phytol._ **203**: 883–899. doi:[10.1111/nph.12847](https://dx.doi.org/10.1111/nph.12847).
+
 **Dietze MC, Serbin SP, Davidson C, Desai AR, Feng X, Kelly R, Kooper R, LeBauer D, Mantooth J, McHenry K, Wang D. 2014.** A quantitative assessment of a terrestrial biosphere model’s data needs across North American biomes. _J. Geophys. Res.-Biogeosci._ **119**:286–300. doi:[10.1002/2013JG002392](https://dx.doi.org/10.1002/2013JG002392).
 
 **Longo M. 2014.** _Amazon forest response to changes in rainfall regime: results from an individual-based dynamic vegetation model_. PhD dissertation, Harvard University, Cambridge, MA. [Link to PDF](http://nrs.harvard.edu/urn-3:HUL.InstRepos:11744438).
 
 **Matheny AM, Bohrer G, Stoy PC, Baker I, Black A, Desai AR, Dietze M, Gough C, Ivanov V, Jassal P, _et al._ 2014.** Characterizing the diurnal patterns of errors in the prediction of evapotranspiration by several land-surface models: an nacp analysis. _J. Geophys. Res.- Biogeosci._ **119**:1458–1473. doi:[10.1002/2014JG002623](https://dx.doi.org/10.1002/2014JG002623).
 
-**Zaehle S, Medlyn BE, De Kauwe MG, Walker AP, Dietze MC, Hickler T, Luo Y, Wang YP, El-Masri B, Thornton P, _et al._ 2014.** Evaluation of 11 terrestrial carbon–nitrogen cycle models against observations from two temperate free-air CO2 enrichment studies. _New Phytol._ **202**:803–822. doi:[10.1111/nph.12697](https://dx.doi.org/10.1111/nph.12697).
+**Walker AP, Hanson PJ, De Kauwe MG, Medlyn BE, Zaehle S, Asao S, Dietze M, Hickler T, Huntingford C, Iversen CM _et al._ 2014.** Comprehensive ecosystem model-data synthesis using multiple data sets at two temperate forest free-air CO<sub>2</sub> enrichment experiments: Model performance at ambient CO<sub>2</sub> concentration. _J. Geophys. Res.-Biogeosci._ **119**: 937–964. doi:[10.1002/2013JG002553](https://dx.doi.org/10.1002/2013JG002553).
+
+**Zaehle S, Medlyn BE, De Kauwe MG, Walker AP, Dietze MC, Hickler T, Luo Y, Wang YP, El-Masri B, Thornton P, _et al._ 2014.** Evaluation of 11 terrestrial carbon–nitrogen cycle models against observations from two temperate free-air CO<sub>2</sub> enrichment studies. _New Phytol._ **202**:803–822. doi:[10.1111/nph.12697](https://dx.doi.org/10.1111/nph.12697).
 
 ## 2013
+
+**De Kauwe MG, Medlyn BE, Zaehle S, Walker AP, Dietze MC, Hickler T, Jain AK, Luo Y, Parton WJ, Prentice IC _et al._ 2013.** Forest water use and water use efficiency at elevated CO<sub>2</sub>: a model-data intercomparison at two contrasting temperate forest FACE sites. _Glob. Change Biol._ **19**: 1759–1779. doi:[10.1111/gcb.12164](https://dx.doi.org/10.1111/gcb.12164).
 
 **LeBauer DS, Wang D, Richter KT, Davidson CC, Dietze MC. 2013.** Facilitating feedbacks between field measurements and ecosystem models. _Ecol. Monogr._ **83**:133–154. doi:[10.1890/12-0137.1](https://dx.doi.org/10.1890/12-0137.1).
 
@@ -93,13 +99,13 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Medvigy D, Moorcroft PR. 2012.** Predicting ecosystem dynamics at regional scales: an evaluation of a terrestrial biosphere model for the forests of northeastern North America. _Philos. Trans. R. Soc. B-Biol. Sci._ **367**:222–235. doi:[10.1098/rstb.2011.0253](https://dx.doi.org/10.1098/rstb.2011.0253).
 
-**Schaefer K, Schwalm CR, Williams C, Arain MA, Barr A, Chen JM, Davis KJ, Dimitrov D, Hilton TW, Hollinger DY, et al. 2012.** A model-data comparison of gross primary productivity: Results from the North American Carbon Program site synthesis. _J. Geophys. Res.-Biogeosci._ **117**:G03010. doi:[10.1029/2012JG001960](https://dx.doi.org/10.1029/2012JG001960).
+**Schaefer K, Schwalm CR, Williams C, Arain MA, Barr A, Chen JM, Davis KJ, Dimitrov D, Hilton TW, Hollinger DY, _et al._ 2012.** A model-data comparison of gross primary productivity: Results from the North American Carbon Program site synthesis. _J. Geophys. Res.-Biogeosci._ **117**:G03010. doi:[10.1029/2012JG001960](https://dx.doi.org/10.1029/2012JG001960).
 
 ## 2011
 
 **Antonarakis AS, Saatchi SS, Chazdon RL, Moorcroft PR. 2011.** Using lidar and radar measurements to constrain predictions of forest ecosystem structure and function. _Ecol. Appl._ **21**:1120–1137. doi:[10.1890/10-0274.1](https://dx.doi.org/10.1890/10-0274.1).
 
-**Dietze MC, Vargas R, Richardson AD, Stoy PC, Barr AG, Anderson RS, Arain MA, Baker IT, Black TA, Chen JM, et al. 2011.** Characterizing the performance of ecosystem models across time scales: A spectral analysis of the north american carbon program site-level synthesis. _J. Geophys. Res.-Biogeosci._ **116**:G04029, Dec 2011. doi:[10.1029/2011JG001661](https://dx.doi.org/10.1029/2011JG001661).
+**Dietze MC, Vargas R, Richardson AD, Stoy PC, Barr AG, Anderson RS, Arain MA, Baker IT, Black TA, Chen JM, _et al._ 2011.** Characterizing the performance of ecosystem models across time scales: A spectral analysis of the north american carbon program site-level synthesis. _J. Geophys. Res.-Biogeosci._ **116**:G04029, Dec 2011. doi:[10.1029/2011JG001661](https://dx.doi.org/10.1029/2011JG001661).
 
 
 ## 2010
@@ -129,7 +135,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2006
 
-**Albani M, Medvigy D, Hurtt GC, Moorcroft PR. 2006.** The contributions of land-use change, CO2 fertilization, and climate variability to the eastern US carbon sink. _Glob. Change Biol._ **12**:2370–2390. doi:[10.1111/j.1365-2486.2006.01254.x](https://dx.doi.org/10.1890/10.1111/j.1365-2486.2006.01254.x).
+**Albani M, Medvigy D, Hurtt GC, Moorcroft PR. 2006.** The contributions of land-use change, CO<sub>2</sub> fertilization, and climate variability to the eastern US carbon sink. _Glob. Change Biol._ **12**:2370–2390. doi:[10.1111/j.1365-2486.2006.01254.x](https://dx.doi.org/10.1890/10.1111/j.1365-2486.2006.01254.x).
 
 **Ise T, Moorcroft PR. 2006.** The global-scale temperature and moisture dependencies of soil organic carbon decomposition: an analysis using a mechanistic decomposition model. _Biogeochemistry_ **80**:217–231. doi:[10.1007/s10533-006-9019-5](https://dx.doi.org/10.1007/s10533-006-9019-5).
 
