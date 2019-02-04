@@ -59,6 +59,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Rowland L, Harper A, Christoffersen BO, Galbraith DR, Imbuzeiro HMA, Powell TL, Doughty C, Levine NM, Malhi Y, Saleska SR, _et al._ 2015.** Modelling climate change responses in tropical forests: similar productivity estimates across five models, but different mechanisms and responses. Geosci. Model Dev. 8(4):1097–1110. doi:[10.5194/gmd-8-1097-2015](https://dx.doi.org/10.5194/gmd-8-1097-2015).
 
+**Viskari T, Hardiman B, Desai AR , Dietze MC. 2015.** Model-data assimilation of multiple phenologi- cal observations to constrain and predict leaf area index. _Ecol. Appl._ **25**: 546–558. doi:[10.1890/14-0497.1](https://dx.doi.org/10.1890/14-0497.1).
+
 **Zhang K, Castanho ADdA, Galbraith DR, Moghim S, Levine N, Bras RL, Coe M, Costa MH, Malhi Y, Longo M, _et al._ 2015.** The fate of Amazonian ecosystems over the coming century arising from changes in climate, atmospheric CO<sub>2</sub> and land-use. _Glob. Change Biol._ **21**:2569–2587. doi:[10.1111/gcb.12903](https://dx.doi.org/10.1016/j.agrformet.2015.07.006).
 
 ## 2014
@@ -93,11 +95,15 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2012
 
+**Keenan T, Baker I, Barr A, Ciais P, Davis K, Dietze M, Dragoni D, Gough CM, Grant R, Hollinger D _et al._ 2012.** Terrestrial biosphere model performance for inter-annual variability of land- atmosphere CO<sub>2</sub> exchange. _Glob. Change Biol._ **18**: 1971–1987. doi:[10.1111/j.1365-2486.2012.02678.x](https://dx.doi.org/10.1111/j.1365-2486.2012.02678.x).
+
 **Kim Y, Knox RG, Longo M, Medvigy DM, Hutyra LR, Pyle EH, Wofsy SC, Bras RL, Moorcroft PR. 2012.** Seasonal carbon dynamics and water fluxes in an Amazon rainforest. _Glob. Change Biol._ **18**:1322–1334. doi:[10.1111/j.1365-2486.2011.02629.x](https://dx.doi.org/10.1111/j.1365-2486.2011.02629.x).
 
 **Knox RG. 2012.** _Land conversion in Amazonia and Northern South America; influences on regional hydrology and ecosystem response_. PhD dissertation, Massachusetts Institute of Technology, Cambridge, MA. [Link to PDF](https://dspace.mit.edu/handle/1721.1/79489).
 
 **Medvigy D, Moorcroft PR. 2012.** Predicting ecosystem dynamics at regional scales: an evaluation of a terrestrial biosphere model for the forests of northeastern North America. _Philos. Trans. R. Soc. B-Biol. Sci._ **367**:222–235. doi:[10.1098/rstb.2011.0253](https://dx.doi.org/10.1098/rstb.2011.0253).
+
+**Richardson AD, Anderson RS, Arain MA, Barr AG, Bohrer G, Chen G, Chen JM, Ciais P, Davis KJ, Desai AR _et al._ 2012.** Terrestrial biosphere models need better representation of vegetation phenology: results from the North American Carbon Program site synthesis. _Glob. Change Biol._ **18**: 566–584. doi:[10.1111/j.1365-2486.2011.02562.x](https://dx.doi.org/10.1111/j.1365-2486.2011.02562.x).
 
 **Schaefer K, Schwalm CR, Williams C, Arain MA, Barr A, Chen JM, Davis KJ, Dimitrov D, Hilton TW, Hollinger DY, _et al._ 2012.** A model-data comparison of gross primary productivity: Results from the North American Carbon Program site synthesis. _J. Geophys. Res.-Biogeosci._ **117**:G03010. doi:[10.1029/2012JG001960](https://dx.doi.org/10.1029/2012JG001960).
 
