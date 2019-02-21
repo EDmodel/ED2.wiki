@@ -151,6 +151,11 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Hurtt GC, Dubayah R, Drake J, Moorcroft PR, Pacala SW, Blair JB, Fearon MG. 2004.** Beyond potential vegetation: combining lidar data and a height-structured model for carbon studies. _Ecol. Appl._ **14**:873–883. doi:[10.1890/02-5317](https://dx.doi.org/10.1890/02-5317).
 
+## 2003
+
+**Baidya Roy S, Hurtt GC, Weaver CP , Pacala SW. 2003.** Impact of historical land cover change on the July climate of the United States. _J. Geophys. Res.-Atmos._ **108**: 4793. doi:[10.1029/2003JD003565](https://dx.doi.org/10.1029/2003JD003565).
+
+
 ## 2002
 
 **Hurtt GC, Pacala SW, Moorcroft PR, Caspersen J, Shevliakova E, Houghton RA, Moore B. 2002.** Projecting the future of the U.S. carbon sink. _Proc. Natl. Acad. Sci. U. S. A._ **99**:1389–1394. doi:[10.1073/pnas.012249999](https://dx.doi.org/10.1073/pnas.012249999).
