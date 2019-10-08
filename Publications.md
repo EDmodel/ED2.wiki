@@ -18,7 +18,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Farinosi F, Arias ME, Lee E, Longo M, Pereira FF, Livino A, Moorcroft PR , Briscoe J. 2019.** Future climate and land use change impacts on river flows in the Tapaj&oacute;s basin in the Brazilian Amazon. _Earth's Future_ **7**: 993–1017. doi:[10.1029/2019EF001198](https://dx.doi.org/10.1029/2019EF001198).
 
-**Longo M, Knox RG, Medvigy DM, Levine NM, Dietze MC, Kim Y, Swann ALS, Zhang K, Rollinson CR, Bras RL _et al._ 2019** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 1: Model description. _Geosci. Model Dev_, doi:[10.5194/gmd-2019-45](https://dx.doi.org/10.5194/gmd-2019-45). _In press_.
+**Longo M, Knox RG, Medvigy DM, Levine NM, Dietze MC, Kim Y, Swann ALS, Zhang K, Rollinson CR, Bras RL _et al._ 2019.** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 1: Model description. _Geosci. Model Dev_, doi:[10.5194/gmd-2019-45](https://dx.doi.org/10.5194/gmd-2019-45). _In press_.
 
 **Longo M, Knox RG, Levine NM, Swann ALS, Medvigy DM, Dietze MC, Kim Y, Zhang K, Bonal D, Burban B _et al._ 2019.** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 2: Model evaluation for tropical South America. _Geosci. Model Dev._ doi:[10.5194/gmd-2019-71](https://dx.doi.org/10.5194/gmd-2019-71). _In press_.
 
