@@ -6,6 +6,25 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 ***
 
 
+## 2020
+
+**Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. _In press_.
+
+## 2019
+
+**Berzaghi F, Longo M, Ciais P, Blake S, Bretagnolle F, Vieira S, Scaranello M, Scarascia- Mugnozza G , Doughty CE. 2019.** Carbon stocks in central African forests enhanced by elephant disturbance. _Nature Geosci._ **12**: 725–729. doi:[10.1038/s41561-019-0395-6](https://dx.doi.org/10.1038/s41561-019-0395-6).
+
+**di Porcia e Brugnera M, Meunier F, Longo M, Moorthy S, De Deurwaerder H, Schnitzer SA, Bonal D, Faybishenko B , Verbeeck H. 2019.** Modelling the impact of liana infestation on the demography and carbon cycle of tropical forests. _Glob. Change Biol._, doi:[10.1111/gcb.14769](https://dx.doi.org/10.1111/gcb.14769). _Advance online publication_.
+
+**Farinosi F, Arias ME, Lee E, Longo M, Pereira FF, Livino A, Moorcroft PR , Briscoe J. 2019.** Future climate and land use change impacts on river flows in the Tapaj&oacute;s basin in the Brazilian Amazon. _Earth's Future_ **7**: 993–1017. doi:[10.1029/2019EF001198](https://dx.doi.org/10.1029/2019EF001198).
+
+**Longo M, Knox RG, Medvigy DM, Levine NM, Dietze MC, Kim Y, Swann ALS, Zhang K, Rollinson CR, Bras RL _et al._ 2019** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 1: Model description. _Geosci. Model Dev_, doi:[10.5194/gmd-2019-45](https://dx.doi.org/10.5194/gmd-2019-45). _In press_.
+
+**Longo M, Knox RG, Levine NM, Swann ALS, Medvigy DM, Dietze MC, Kim Y, Zhang K, Bonal D, Burban B _et al._ 2019.** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 2: Model evaluation for tropical South America. _Geosci. Model Dev._ doi:[10.5194/gmd-2019-71](https://dx.doi.org/10.5194/gmd-2019-71). _In press_.
+
+**Medvigy D, Wang G, Zhu Q, Riley WJ, Trierweiler AM, Waring BG, Xu X, Powers JS. 2019.** Observed variation in soil properties can drive large variation in modeled forest functioning and composition during tropical forest secondary succession. _New Phytol._ **223**: 1820–1833. doi:[10.1111/nph.15848](https://dx.doi.org/10.1111/nph.15848).
+
+**Pandit K, Dashti H, Glenn NF, Flores AN, Maguire KC, Shinneman DJ, Flerchinger GN, Fellows AW. 2018.** Optimizing shrub parameters to estimate gross primary production of the sage-brush ecosystem using the ecosystem demography (EDv2.2) model. _Geosci. Model Dev._ doi:[10.5194/gmd-2018-264](https://dx.doi.org/10.5194/gmd-2018-264). _In press_.
 
 ## 2018
 
@@ -18,8 +37,6 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Lee E, Livino A, Han SC, Zhang K, Briscoe J, Kelman J, Moorcroft PR. 2018.** Land cover change explains the increasing discharge of the Paran&aacute; River. _Reg. Environ. Change_ **18**:1871–1881. doi:[10.1007/s10113-018-1321-y](https://dx.doi.org/10.1007/s10113-018-1321-y).
 
 **Longo M, Knox RG, Levine NM, Alves LF, Bonal D, Camargo PB, Fitzjarrald DR, Hayek MN, Restrepo-Coupe R, Saleska SR, _et al._ 2018.** Ecosystem heterogeneity and diversity mitigate Amazon forest resilience to frequent extreme droughts. _New Phytol._ **219**: 914–931. doi:[10.1111/nph.15185](https://dx.doi.org/10.1111/nph.15185).
-
-**Pandit K, Dashti H, Glenn NF, Flores AN, Maguire KC, Shinneman DJ, Flerchinger GN, Fellows AW. 2018.** Optimizing shrub parameters to estimate gross primary production of the sage-brush ecosystem using the ecosystem demography (EDv2.2) model. _Geosci. Model Dev. Discuss._ doi:[10.5194/gmd-2018-264](https://dx.doi.org/10.5194/gmd-2018-264). _In review_.
 
 **Powell TL, Koven CD, Johnson DJ, Faybishenko B, Fisher RA, Knox RG, McDowell NG, Condit R, Hubbell SP, Wright SJ, _et al._ 2018.** Variation in hydroclimate sustains tropical forest biomass and promotes functional diversity. _New Phytol._ **219**:932–946. doi:[10.1111/nph.15271](https://dx.doi.org/10.1111/nph.15271).
 
