@@ -14,9 +14,13 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Berzaghi F, Longo M, Ciais P, Blake S, Bretagnolle F, Vieira S, Scaranello M, Scarascia- Mugnozza G , Doughty CE. 2019.** Carbon stocks in central African forests enhanced by elephant disturbance. _Nature Geosci._ **12**: 725–729. doi:[10.1038/s41561-019-0395-6](https://dx.doi.org/10.1038/s41561-019-0395-6).
 
+**Bogan SA, Antonarakis AS , Moorcroft PR. 2019.** Imaging spectrometry-derived estimates of re- gional ecosystem composition for the Sierra Nevada, California. _Remote Sens. Environ._ **228**: 14–30. doi:[10.1016/j.rse.2019.03.031](https://dx.doi.org/10.1016/j.rse.2019.03.031).
+
 **di Porcia e Brugnera M, Meunier F, Longo M, Moorthy S, De Deurwaerder H, Schnitzer SA, Bonal D, Faybishenko B , Verbeeck H. 2019.** Modelling the impact of liana infestation on the demography and carbon cycle of tropical forests. _Glob. Change Biol._ **25**, 3767–3780. doi:[10.1111/gcb.14769](https://dx.doi.org/10.1111/gcb.14769). 
 
 **Farinosi F, Arias ME, Lee E, Longo M, Pereira FF, Livino A, Moorcroft PR , Briscoe J. 2019.** Future climate and land use change impacts on river flows in the Tapaj&oacute;s basin in the Brazilian Amazon. _Earth's Future_ **7**: 993–1017. doi:[10.1029/2019EF001198](https://dx.doi.org/10.1029/2019EF001198).
+
+**Jiang Y, Kim JB, Trugman AT, Kim Y , Still CJ. 2019.** Linking tree physiological constraints with predictions of carbon and water fluxes at an old-growth coniferous forest. _Ecosphere_ **10**: e02692. doi:[10.1002/ecs2.2692](https://dx.doi.org/10.1002/ecs2.2692).
 
 **Longo M, Knox RG, Medvigy DM, Levine NM, Dietze MC, Kim Y, Swann ALS, Zhang K, Rollinson CR, Bras RL _et al._ 2019.** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 1: Model description. _Geosci. Model Dev_, doi:[10.5194/gmd-2019-45](https://dx.doi.org/10.5194/gmd-2019-45). _In press_.
 
@@ -25,6 +29,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Medvigy D, Wang G, Zhu Q, Riley WJ, Trierweiler AM, Waring BG, Xu X, Powers JS. 2019.** Observed variation in soil properties can drive large variation in modeled forest functioning and composition during tropical forest secondary succession. _New Phytol._ **223**: 1820–1833. doi:[10.1111/nph.15848](https://dx.doi.org/10.1111/nph.15848).
 
 **Pandit K, Dashti H, Glenn NF, Flores AN, Maguire KC, Shinneman DJ, Flerchinger GN, Fellows AW. 2018.** Optimizing shrub parameters to estimate gross primary production of the sage-brush ecosystem using the ecosystem demography (EDv2.2) model. _Geosci. Model Dev._ doi:[10.5194/gmd-2018-264](https://dx.doi.org/10.5194/gmd-2018-264). _In press_.
+
+**Trugman AT, Anderegg LDL, Sperry JS, Wang Y, Venturas M , Anderegg WRL. 2019.** Leveraging plant hydraulics to yield predictive and dynamic plant leaf allocation in vegetation models with climate change. _Glob. Change Biol._, doi:[10.1111/gcb.14814](https://dx.doi.org/10.1111/gcb.14814). _In press_.
 
 ## 2018
 
