@@ -8,13 +8,13 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2020
 
-**Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. _In press_.
+**Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. doi:[10.1016/j.agrformet.2019.107786](https://dx.doi.org/10.1016/j.agrformet.2019.107786).
 
 ## 2019
 
 **Berzaghi F, Longo M, Ciais P, Blake S, Bretagnolle F, Vieira S, Scaranello M, Scarascia- Mugnozza G , Doughty CE. 2019.** Carbon stocks in central African forests enhanced by elephant disturbance. _Nature Geosci._ **12**: 725–729. doi:[10.1038/s41561-019-0395-6](https://dx.doi.org/10.1038/s41561-019-0395-6).
 
-**di Porcia e Brugnera M, Meunier F, Longo M, Moorthy S, De Deurwaerder H, Schnitzer SA, Bonal D, Faybishenko B , Verbeeck H. 2019.** Modelling the impact of liana infestation on the demography and carbon cycle of tropical forests. _Glob. Change Biol._, doi:[10.1111/gcb.14769](https://dx.doi.org/10.1111/gcb.14769). _Advance online publication_.
+**di Porcia e Brugnera M, Meunier F, Longo M, Moorthy S, De Deurwaerder H, Schnitzer SA, Bonal D, Faybishenko B , Verbeeck H. 2019.** Modelling the impact of liana infestation on the demography and carbon cycle of tropical forests. _Glob. Change Biol._ **25**, 3767–3780. doi:[10.1111/gcb.14769](https://dx.doi.org/10.1111/gcb.14769). 
 
 **Farinosi F, Arias ME, Lee E, Longo M, Pereira FF, Livino A, Moorcroft PR , Briscoe J. 2019.** Future climate and land use change impacts on river flows in the Tapaj&oacute;s basin in the Brazilian Amazon. _Earth's Future_ **7**: 993–1017. doi:[10.1029/2019EF001198](https://dx.doi.org/10.1029/2019EF001198).
 
