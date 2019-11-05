@@ -50,6 +50,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Trugman AT, Medvigy D, Hoffmann WA, Pellegrini AFA. 2018.** Sensitivity of woody carbon stocks to bark investment strategy in Neotropical savannas and forests. _Biogeosciences_ **15**:233–243. doi:[10.5194/bg-15-233-2018](https://dx.doi.org/10.5194/bg-15-233-2018).
 
+**Feng X, Uriarte M, Gonzalez G, Reed S, Thompson J, Zimmerman JK, Murphy L. 2018.** Improving predictions of tropical forest response to climate change through integration of field studies and ecosystem modeling. _Glob Change Biol._ **2018.24**:e213-e232. doi:[10.1111/gdb.13863](https://dx.doi.org/10.1111/gdb.13863).
+
 ## 2017
 
 **Pereira FF, Farinosi F, Arias ME, Lee E, Briscoe J, Moorcroft PR. 2017.** Technical note: A hydrological routing scheme for the ecosystem demography model (ED2+R) tested in the Tapaj&oacute;s River basin in the Brazilian Amazon. _Hydrol. Earth Syst. Sci._ **21**:4629–4648, Sep 2017. doi:[10.5194/hess-21-4629-2017](https://dx.doi.org/10.5194/hess-21-4629-2017).
