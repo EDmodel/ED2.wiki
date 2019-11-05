@@ -41,6 +41,8 @@ From the data above you then need to build:
 * <b>HDF5</b>.  The HDF5 libraries must be compatible with the Fortran and C compilers.
 * <b>MPI </b>(<i>optional</i>).  MPI libraries are only used in regional (multi-polygon) simulations.  If this is your case, make sure that MPI libraries are compatible with the Fortran and C compilers you are using.
 
+For most computing environments, you can download a virtual machine with ED2 installed and running from [[the PEcAn project|http://pecanproject.github.io]].
+
 ===Code version===
 * Check out most recent code using git following instructions available in [[Using-Github-with-ED2|this link]].
 
