@@ -28,7 +28,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Medvigy D, Wang G, Zhu Q, Riley WJ, Trierweiler AM, Waring BG, Xu X, Powers JS. 2019.** Observed variation in soil properties can drive large variation in modeled forest functioning and composition during tropical forest secondary succession. _New Phytol._ **223**: 1820–1833. doi:[10.1111/nph.15848](https://dx.doi.org/10.1111/nph.15848).
 
-**Pandit K, Dashti H, Glenn NF, Flores AN, Maguire KC, Shinneman DJ, Flerchinger GN, Fellows AW. 2018.** Optimizing shrub parameters to estimate gross primary production of the sage-brush ecosystem using the ecosystem demography (EDv2.2) model. _Geosci. Model Dev._ doi:[10.5194/gmd-2018-264](https://dx.doi.org/10.5194/gmd-2018-264). _In press_.
+**Pandit K, Dashti H, Glenn NF, Flores AN, Maguire KC, Shinneman DJ, Flerchinger GN, Fellows AW. 2019.** Developing and optimizing shrub parameters representing sagebrush (_Artemisia_ spp.) ecosystems in the northern Great Basin using the Ecosystem Demography (EDv2.2) model. _Geosci. Model Dev._ **12**: 4585–4601. doi:[10.5194/gmd-12-4585-2019](https://dx.doi.org/10.5194/gmd-12-4585-2019).
 
 **Trugman AT, Anderegg LDL, Sperry JS, Wang Y, Venturas M , Anderegg WRL. 2019.** Leveraging plant hydraulics to yield predictive and dynamic plant leaf allocation in vegetation models with climate change. _Glob. Change Biol._, doi:[10.1111/gcb.14814](https://dx.doi.org/10.1111/gcb.14814). _In press_.
 
