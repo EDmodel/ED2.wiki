@@ -38,6 +38,7 @@ The organization of the meteorological data header file
 Names are similar to NCEP reanalyses:
 *<b>lat</b> — grid of latitude coordinates, if this variable is present line 3 is ignored
 *<b>lon</b> — grid of longitude coordinates, if this variable is present line 3 is ignored
+*<b>land</b> (optional) — land/sea mask.  Values are 0 (water) and 1 (land).  Values over water are ignored by ED-2. When not provided, ED-2 assumes all land.
 *<b>co2</b> (optional) — surface CO<sub>2</sub> mixing ratio (&mu;mol<sub>CO<sub>2</sub></sub> mol<sub>Air</sub><sup>-1</sup>).  When not provided, ED-2 uses the value set in [[ED2IN-namelist|ED2IN]] (variable NL%INITIAL_CO2)
 *<b>dlwrf</b> — downward long wave radiation (W m<sup>-2</sup>)
 *<b>nbdsf</b> — near infrared beam downward solar radiation (W m<sup>-2</sup>)
