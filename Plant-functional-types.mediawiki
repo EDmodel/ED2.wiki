@@ -1,39 +1,45 @@
+This list contains the default Plant Functional Types in ED-2.  You can replace or add new PFTs using [[Model-parameters-and-xml-parameter-files |XML initialization]].  Below is a summary of unique characteristics of each PFT.  For the complete list of default parameters, check [[ed_params.f90|https://github.com/mpaiao/ED2/blob/master/ED/src/init/ed_params.f90]].
+
 {| {{table}}
 | align="center" style="background:#f0f0f0;"|'''  PFT'''
 | align="center" style="background:#f0f0f0;"|''' Name'''
-| align="center" style="background:#f0f0f0;"|''' Grass'''
-| align="center" style="background:#f0f0f0;"|''' Tropical'''
-| align="center" style="background:#f0f0f0;"|''' agriculture?'''
+| align="center" style="background:#f0f0f0;"|''' DBH-Height allometry'''
+| align="center" style="background:#f0f0f0;"|''' Habit'''
+| align="center" style="background:#f0f0f0;"|''' Leaf phenology'''
+| align="center" style="background:#f0f0f0;"|''' SLA (m<sub>Leaf</sub><sup>2</sup> kgC<sup>-1</sup>)'''
+|- 
+|  1 || C<sub>4</sub> grass                    || Weibull     || Grass || Evergreen                            || 22.7
 |-
-|     1 || C4 grass                            ||     yes ||      yes ||yes
+|  2 || Early-successional (tropical forest)   || Weibull     || Tree  || Evergreen or Drought deciduous       || 16.0
 |-
-|     2 || Early tropical                      ||      no ||      yes ||no
+|  3 || Mid-successional (tropical forest)        || Weibull     || Tree  || Evergreen or Drought deciduous       || 11.6
 |-
-|     3 || Mid tropical                        ||      no ||      yes ||no
+|  4 || Late-successional (tropical forest)       || Weibull     || Tree  || Evergreen or Drought deciduous       || 9.7
+|- 
+|  5 || C<sub>3</sub> grass (temperate)           || Exponential || Grass || Evergreen                            || 22.0
+|- 
+|  6 || Pines (Northern US)                       || Exponential || Tree  || Evergreen                            || 6.0
 |-
-|     4 || Late tropical                       ||      no ||      yes ||no
+|  7 || Pines (Southern US)                       || Exponential || Tree  || Evergreen                            || 9.0
 |-
-|     5 || C3 grass                            ||     yes ||       no ||yes
+|  8 || Late-successional conifers                || Exponential || Tree  || Evergreen                            || 10.0
 |-
-|     6 || Northern pines                      ||      no ||       no ||no
+|  9 || Early-successional (temperate broadleaf)  || Exponential || Tree  || Cold-deciduous                       || 30.0
 |-
-|     7 || Southern pines                      ||      no ||       no ||no
+|  10 || Mid-successional (temperate broadleaf)   || Exponential || Tree  || Cold-deciduous                       || 24.2
 |-
-|     8 || Late conifers                       ||      no ||       no ||no
+|  11 || Late-successional (temperate broadleaf)  || Exponential || Tree  || Cold-deciduous                       || 60.0
 |-
-|     9 || Early temperate deciduous           ||      no ||       no ||no
+|  12 || Early-successional (tropical savanna)    || Weibull     || Tree  || Evergreen or drought-deciduous       || 16.0
 |-
-|    10 || Mid temperate deciduous             ||      no ||       no ||no
+|  13 || Mid-successional (tropical savanna)      || Weibull     || Tree  || Evergreen or drought-deciduous       || 11.6
 |-
-|    11 || Late temperate deciduous            ||      no ||       no ||no
+|  14 || Late-successional (tropical savanna)     || Weibull     || Tree  || Evergreen or drought-deciduous       || 9.7
 |-
-|    12 || C3 pasture                          ||     yes ||       no ||yes
-|-
-|    13 || C3 crop (e.g.,wheat, rice, soybean) ||     yes ||       no ||yes
-|-
-|    14 || C4 pasture                          ||     yes ||      yes ||yes
-|-
-|    15 || C4 crop (e.g.,corn/maize)           ||     yes ||      yes ||yes
-|-
-| 
+|  15 || Araucaria                                || Weibull     || Tree  || Evergreen                          || 6.3
+|- 
+|  16 || C<sub>3</sub> grass (tropical)           || Weibull     || Grass || Evergreen                            || 22.7
+|- 
+|  17 || Liana                                    || Weibull     || Liana || Evergreen or drought-deciduous                            || 17.9
+|- 
 |}
