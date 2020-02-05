@@ -8,7 +8,7 @@ In addition to the current development code, which is here in Github, past relea
 
 * [[Model Overview]]
 
-* [[ED Release Notes]]
+* [[ED2 Release Notes]]
 
 * [[Code Organization and Design Philosophy]]
 
