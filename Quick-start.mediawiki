@@ -41,8 +41,6 @@ From the data above you then need to build:
 * <b>HDF5</b>.  The HDF5 libraries must be compatible with the Fortran and C compilers.
 * <b>MPI </b>(<i>optional</i>).  MPI libraries are only used in regional (multi-polygon) simulations.  If this is your case, make sure that MPI libraries are compatible with the Fortran and C compilers you are using.
 
-For most computing environments, you can download a virtual machine with ED2 installed and running from [[the PEcAn project|http://pecanproject.github.io]].
-
 ===Code version===
 * Check out most recent code using git following instructions available in [[Using-Github-with-ED2|this link]].
 
@@ -86,7 +84,7 @@ which should all be found in the same directory, probably <code>/usr/lib/x86_64-
 Once you've cloned the mainline and set up the compilers, HDF5 libraries, and optionally the MPI libraries, navigate to <code>ED2/ED/build/make</code>.  In case you are part of a group that already uses ED2, the correct configuration file may be already included in the ED2 distribution:
 * <i>include.mk.bnl</i>.  Brookhaven National Labs.
 * <i>include.mk.bu_geo</i>. Boston University.
-* <i>include.mk.odyssey</i>.  Harvard's Odyssey cluster.
+* <i>include.mk.cannon</i>.  Harvard's Cannon cluster (formerly known as Odyssey).
 * <i>include.mk.sdumont</i>. Santos Dumont Cluster (LNCC).
 * <i>include.mk.ugent</i>.  Ghent University.
 
@@ -164,4 +162,4 @@ where <b>[n]</b> is the number of processors to use. The -f option also works in
 
 * [[University of Illinois (EBI Cluster)|http://help.igb.illinois.edu/EBI_Cluster_Guide]]
 
-* [[Harvard University (Odyssey)|https://rc.fas.harvard.edu/resources/odyssey-quickstart-guide/]]
+* [[Harvard University (Cannon)|https://docs.rc.fas.harvard.edu/kb/quickstart-guide/]]
