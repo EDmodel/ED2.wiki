@@ -19,6 +19,9 @@ The goal of this document is to provide the necessary information to understand 
 ### Overview of the ED-2 model
 **Medvigy DM, Wofsy SC, Munger JW, Hollinger DY, Moorcroft PR. 2009.** Mechanistic scaling of ecosystem function and dynamics in space and time: Ecosystem demography model version 2. _J. Geophys. Res.-Biogeosci._ **114**:G01002. doi:[10.1029/2008JG000812](https://dx.doi.org/10.1029/2008JG000812).
 
+***
+### Anthropogenic disturbances
+**Albani M, Medvigy D, Hurtt GC, Moorcroft PR. 2006.** The contributions of land-use change, CO<sub>2</sub> fertilization, and climate variability to the eastern US carbon sink. _Glob. Change Biol._ **12**:2370–2390. doi:[10.1111/j.1365-2486.2006.01254.x](https://dx.doi.org/10.1890/10.1111/j.1365-2486.2006.01254.x).
 
 ***
 ### Original ED model, size-and-age structure approach
