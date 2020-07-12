@@ -7,9 +7,11 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2020
 
+**Longo M, Saatchi SS, Keller M, Bowman KW, Ferraz A, Moorcroft PR, Morton D, Bonal D, Brando P, Burban B _et al._ 2020.** Impacts of degradation on water, energy, and carbon cycling of the Amazon tropical forests. _J. Geophys. Res.-Biogeosci._, e2020JG005677. doi:[10.1029/2020JG005677](https://dx.doi.org/10.1029/2020JG005677), advance online publication.
+
 **Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. doi:[10.1016/j.agrformet.2019.107786](https://dx.doi.org/10.1016/j.agrformet.2019.107786).
 
-**Shiklomanov AN, Cowdery EM, Bahn M, Byun C, Jansen S, Kramer K, Minden V, Niinemets Ü, Onoda Y, Soudzilovskaia NA et al. 2020.** Does the leaf economic spectrum hold within plant functional types? a Bayesian multivariate trait meta-analysis. _Ecol. Appl._, e02064. doi:[10.1002/eap.2064](https://dx.doi.org/10.1002/eap.2064), _advance online publication_.
+**Shiklomanov AN, Cowdery EM, Bahn M, Byun C, Jansen S, Kramer K, Minden V, Niinemets Ü, Onoda Y, Soudzilovskaia NA _et al._ 2020.** Does the leaf economic spectrum hold within plant functional types? a Bayesian multivariate trait meta-analysis. _Ecol. Appl._ **30**: e02064. doi:[10.1002/eap.2064](https://dx.doi.org/10.1002/eap.2064).
 
 
 ## 2019
