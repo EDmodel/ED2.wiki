@@ -1,6 +1,6 @@
-=Glossary=
+# Glossary
 
-==Thermodynamic terms==
+## Thermodynamic terms
 * <b>Enthalpy</b>.  Total internal energy of thermodynamic system, plus the product of pressure and volume.  Changes in enthalpy are equivalent to heat flux in closed systems at constant pressure.  
 * <b>Potential temperature</b>. Temperature that any parcel would attain if it were adiabatically compressed or expanded to 10<sup>5</sup> Pa.
 * <b>Triple point</b>.  Temperature and pressure conditions in which a substance can coexist as solid, liquid, and gas (vapour) and satisfy thermodynamic equilibrium.  In the case of water, this occurs at 273.16 K and 6.12 Pa.
@@ -58,36 +58,37 @@
 |}
 
 
-= Useful Constants and Conversions =
+# Useful Constants and Conversions
 
-*Temperature:
-** 0°C = 273.15 K
+Temperature:
+* 0°C = 273.15 K
 
-*Pressure:
-** 1 Pa ≡ 1 N m<sup>-2</sup> 
-** 1 Pa = 10<sup>−5</sup> bar
-** 1 Pa = 9.8692×10<sup>−6</sup> atm
-** 1 Pa = 7.5006×10<sup>−3</sup> mmHG
-** 1 Pa = 145.04×10<sup>−6</sup> psi
-*Moisture:  
-** 1 mm = 1 L m<sup>-2</sup>
-** 1 mm = 1 kg m<sup>2</sup>
+Pressure:
+* 1 Pa ≡ 1 N m<sup>-2</sup> 
+* 1 Pa = 10<sup>−5</sup> bar
+* 1 Pa = 9.8692×10<sup>−6</sup> atm
+* 1 Pa = 7.5006×10<sup>−3</sup> mmHG
+* 1 Pa = 145.04×10<sup>−6</sup> psi
 
-* Latent heat:  
-** 2272 J g<sup>-1</sup> -> 1 mm day<sup>-1</sup> = 2272000 W kg<sup>-1</sup> / 86400 s day<sup>-1</sup> = 26.2963 W m<sup>-2</sup>
-** 1 kg m<sup>-2</sup> s<sup>-1</sup> = 2272000 W m<sup>-2</sup>
+Moisture:  
+* 1 mm = 1 L m<sup>-2</sup>
+* 1 mm = 1 kg m<sup>2</sup>
 
-* Carbon Flux:
-** 1 &mu;mol m<sup>-2</sup> s<sup>-1</sup> = 0.010368 tC ha<sup>-1</sup> day<sup>-1</sup> 
-** 1 &mu;mol m<sup>-2</sup> s<sup>-1</sup> = 3.786912 tC ha<sup>-1</sup> yr<sup>-1</sup>
-** 1 &mu;mol m<sup>-2</sup> s<sup>-1</sup> = 1.2×10<sup>-8</sup> kg m<sup>-2</sup> s<sup>-1</sup>
+Latent heat:  
+* 2272 J g<sup>-1</sup> -> 1 mm day<sup>-1</sup> = 2272000 W kg<sup>-1</sup> / 86400 s day<sup>-1</sup> = 26.2963 W m<sup>-2</sup>
+* 1 kg m<sup>-2</sup> s<sup>-1</sup> = 2272000 W m<sup>-2</sup>
 
-* Time:  
-** 1 day = 86400 s
-** 1 day = 1440 min
-** 1 hour = 3600 s
-** 1 year = 365.2425 day
-** 1 year = 31556952 s
+Carbon Flux:
+* 1 &mu;mol m<sup>-2</sup> s<sup>-1</sup> = 0.010368 tC ha<sup>-1</sup> day<sup>-1</sup> 
+* 1 &mu;mol m<sup>-2</sup> s<sup>-1</sup> = 3.786912 tC ha<sup>-1</sup> yr<sup>-1</sup>
+* 1 &mu;mol m<sup>-2</sup> s<sup>-1</sup> = 1.2×10<sup>-8</sup> kg m<sup>-2</sup> s<sup>-1</sup>
 
-* Biomass:
-** 1 kg m<sup>-2</sup> = 10 tC ha<sup>-1</sup>
+Time:  
+* 1 day = 86400 s
+* 1 day = 1440 min
+* 1 hour = 3600 s
+* 1 year = 365.2425 day
+* 1 year = 31556952 s
+
+Biomass:
+* 1 kg m<sup>-2</sup> = 10 tC ha<sup>-1</sup>
