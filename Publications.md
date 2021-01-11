@@ -5,17 +5,19 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ***
 
+## 2021
+
+**Meunier F, Verbeeck H, Cowdery EM, Schnitzer SA, Smith Martin CM, Powers J, Xu X, Slot M, De Deurwaerder H, Detto M _et al._ 2021.** Unraveling the relative role of light and water competition between lianas and trees in tropical forests: a vegetation model analysis. _J. Ecol._ **109**: 519–540. doi:[10.1111/1365-2745.13540](https://dx.doi.org/10.1111/1365-2745.13540).
+
 ## 2020
 
 **Longo M, Saatchi SS, Keller M, Bowman KW, Ferraz A, Moorcroft PR, Morton D, Bonal D, Brando P, Burban B _et al._ 2020.** Impacts of degradation on water, energy, and carbon cycling of the Amazon tropical forests. _J. Geophys. Res.-Biogeosci._ **125**: e2020JG005677. doi:[10.1029/2020JG005677](https://dx.doi.org/10.1029/2020JG005677).
-
-**Meunier F, Verbeeck H, Cowdery EM, Schnitzer SA, Smith Martin CM, Powers J, Xu X, Slot M, De Deurwaerder H, Detto M _et al._ 2020.** Unraveling the relative role of light and water competition between lianas and trees in tropical forests: a vegetation model analysis. _J. Ecol._ doi:[10.1111/1365-2745.13540](https://dx.doi.org/10.1111/1365-2745.13540), _in press_.
 
 **Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. doi:[10.1016/j.agrformet.2019.107786](https://dx.doi.org/10.1016/j.agrformet.2019.107786).
 
 **Shiklomanov AN, Cowdery EM, Bahn M, Byun C, Jansen S, Kramer K, Minden V, Niinemets Ü, Onoda Y, Soudzilovskaia NA _et al._ 2020.** Does the leaf economic spectrum hold within plant functional types? a Bayesian multivariate trait meta-analysis. _Ecol. Appl._ **30**: e02064. doi:[10.1002/eap.2064](https://dx.doi.org/10.1002/eap.2064).
 
-**Shiklomanov AN, Bond-Lamberty B, Atkins JW , Gough CM. 2020.** Structure and parameter uncertainty in centennial projections of forest community structure and carbon cycling. _Glob. Change Biol._ doi:[10.1111/gcb.15164](https://dx.doi.org/10.1111/gcb.15164), advance online publication.
+**Shiklomanov AN, Bond-Lamberty B, Atkins JW , Gough CM. 2020.** Structure and parameter uncertainty in centennial projections of forest community structure and carbon cycling. _Glob. Change Biol._ **26**: 6080–6096. doi:[10.1111/gcb.15164](https://dx.doi.org/10.1111/gcb.15164).
 
 
 ## 2019
