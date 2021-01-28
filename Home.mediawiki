@@ -20,6 +20,8 @@ In addition to the current development code, which is here in Github, past relea
 
 * [[Quick Start]]
 
+* [[Choosing compilers and compilation flags]]
+
 == Configuration ==
 
 * [[ED2IN Namelist]]: Used to control model settings
