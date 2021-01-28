@@ -11,13 +11,13 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2020
 
-**Shiklomanov, A. N., Dietze, M. C., Fer, I., Viskari, T., & Serbin, S. P. (2020).** Cutting out the middleman: Calibrating and validating a dynamic vegetation model (ED2-PROSPECT5) using remotely sensed surface reflectance. _Geoscientific Model Development Discussions_, 1–35. https://doi.org/10.5194/gmd-2020-324
-
 **Longo M, Saatchi SS, Keller M, Bowman KW, Ferraz A, Moorcroft PR, Morton D, Bonal D, Brando P, Burban B _et al._ 2020.** Impacts of degradation on water, energy, and carbon cycling of the Amazon tropical forests. _J. Geophys. Res.-Biogeosci._ **125**: e2020JG005677. doi:[10.1029/2020JG005677](https://dx.doi.org/10.1029/2020JG005677).
 
 **Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. doi:[10.1016/j.agrformet.2019.107786](https://dx.doi.org/10.1016/j.agrformet.2019.107786).
 
 **Shiklomanov AN, Bond-Lamberty B, Atkins JW , Gough CM. 2020.** Structure and parameter uncertainty in centennial projections of forest community structure and carbon cycling. _Glob. Change Biol._ **26**: 6080–6096. doi:[10.1111/gcb.15164](https://dx.doi.org/10.1111/gcb.15164).
+
+**Shiklomanov, A. N., Dietze, M. C., Fer, I., Viskari, T., & Serbin, S. P. (2020).** Cutting out the middleman: Calibrating and validating a dynamic vegetation model (ED2-PROSPECT5) using remotely sensed surface reflectance. _Geoscientific Model Development Discussions_, 1–35. https://doi.org/10.5194/gmd-2020-324
 
 
 ## 2019
