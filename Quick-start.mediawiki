@@ -88,30 +88,7 @@ Once you've cloned the mainline and set up the compilers, HDF5 libraries, and op
 * <i>include.mk.sdumont</i>. Santos Dumont Cluster (LNCC).
 * <i>include.mk.ugent</i>.  Ghent University.
 
-Otherwise, copy <code>include.mk.gfortran</code> or <code>include.mk.intel</code> to a unique file (e.g. <code>include.mk.mylab</code>), and make sure to edit the following lines with the correct paths to HDF5 libraries:
-```
-HDF5_INCS=-I/path_to_hdf5/include
-HDF5_LIBS=-lm -lz -L/path_to_hdf5/lib -lhdf5 -lhdf5_fortran -lhdf5_hl
-```
-(you may need to add <code>-L/path_to_zlib/lib</code> before -lz in case <b><i>zlib</i></b> is not installed in some default directory).
-
-In case you are using MPI libraries, make sure to replace the compilers with the following:
-```
-F_COMP=mpif90
-C_COMP=mpicc
-LOADER=mpif90
-PAR_DEFS=-DRAMS_MPI
-```
-
-In case you do not want MPI libraries (you don't need them if you are running single polygons), make sure the compilers are <b>not</b> <code>mpif90</code> and <code>mpicc</code>; instead set the compilers to either <code>gfortran</code> and <code>gcc</code>, or <code>ifort</code> and <code>icc</code>.  Also, make sure <code>PAR_DEFS</code> is not set:
-```
-PAR_DEFS=
-```
-
-Also, make sure that the <code>CMACH</code> configuration flag is correctly set. 
-* <code>CMACH=PC_LINUX1</code>.  Most Linux systems.
-* <code>CMACH=PC_GFORTRAN</code>. Alternative to above in case you are using gfortran and the option above doesn't work (typically when compiling file rsys.F90).
-* <code>CMACH=MAC_OS_X</code>.  In case you are using Mac OS and compiling with gfortran.  Previous users indicated issues compiling ED2 on Mac systems, so you may need additional changes.
+Otherwise, copy <code>include.mk.gfortran</code> or <code>include.mk.intel</code> to a unique file (e.g. <code>include.mk.mylab</code>), and make sure to edit it.  For more information, check the [[Compiler-instructions-(aka-the-include.mk-files) |compiler instructions]] page.
 
 ===Compiling ED2===
 To compile ED2, navigate to <code>ED2/ED/build/make</code>, where you should find the <code>install.sh</code> script. 
