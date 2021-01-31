@@ -1,4 +1,4 @@
-This list summarises the default characteristics of each PFT.  For the complete list of default parameters, check [ed_params.f90](https://github.com/mpaiao/ED2/blob/master/ED/src/init/ed_params.f90).
+This list summarises the default characteristics of each PFT.  For the complete list of default parameters, check [ed_params.f90](https://github.com/EDmodel/ED2/blob/master/ED/src/init/ed_params.f90).
 
 
 | PFT | Name                          | Tropical | Leaf phenology                 | SLA (m<sub>Leaf</sub><sup>2</sup> kgC<sup>-1</sup>) | &rho;<sub>wood</sub> (g cm<sup>-3</sup>) |
