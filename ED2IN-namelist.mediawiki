@@ -942,7 +942,7 @@ This variable is ignored in near bare ground or history runs.
 |NL%METCYCF
 |Last year for which meteorological driver files exist.  In addition, the model assumes that files exist for all years between METCYC1 and METCYCF.
 |-
-|NL%IMETAVG
+|NL%IMETAVG<a name="ed2in-imetavg"></a>
 |This controls the time stamp of meteorological driver averages. Options:
 * -1 - (<i>Deprecated</i>) Unknown; use linear interpolation
 * 0 - No averaging; values are instantaneous
