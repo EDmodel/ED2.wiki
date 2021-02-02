@@ -203,7 +203,7 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 |NL%SFILOUT
 |Character string giving the path and prefix of history files.
 |-
-|NL%IED_INIT_MODE
+|NL%IED_INIT_MODE<div name="ed2in_ied_init_mode"></div>
 |Flag specifying how the initial model state will be determined:
 * -1 - start with a true (absolute) bare ground run. Plants will never grow under this option.
 * 0 - indicates that vegetation will be initialized with a few seedlings (near-bare ground). 
@@ -942,7 +942,7 @@ This variable is ignored in near bare ground or history runs.
 |NL%METCYCF
 |Last year for which meteorological driver files exist.  In addition, the model assumes that files exist for all years between METCYC1 and METCYCF.
 |-
-|NL%IMETAVG<a name="ed2in-imetavg"></a>
+|NL%IMETAVG<div name="ed2in_imetavg"></div>
 |This controls the time stamp of meteorological driver averages. Options:
 * -1 - (<i>Deprecated</i>) Unknown; use linear interpolation
 * 0 - No averaging; values are instantaneous
