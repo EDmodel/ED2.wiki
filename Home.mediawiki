@@ -20,7 +20,7 @@ In addition to the current development code, which is here in Github, past relea
 
 * [[Quick Start]]
 
-* [[Choosing compilers and compilation flags]]
+* [[Compiler instructions (aka the include.mk files)]]
 
 == Configuration ==
 
