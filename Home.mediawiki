@@ -6,7 +6,7 @@ In addition to the current development code, which is here in Github, past relea
 
 == Research Overview ==
 
-* [[Model Overview]]
+* [[References for technical description of ED 2.2]]
 
 * [[ED2 Release Notes]]
 
