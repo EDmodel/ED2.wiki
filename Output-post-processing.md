@@ -1,15 +1,18 @@
-== Synopsis ==
+#  Synopsis
 
 
 ED2 output is formatted in Hierarchical Data Format 5 (HDF5).  For more information on this data format please see the main HDF5 web page: [http://www.hdfgroup.org/HDF5/].  The HDF5 format was chosen because it offers compression options, api's for parallel I/O, the ability to embed metadata/descriptions to the file, and self description regarding byte sizes and orders.  The current implementation of ED2 does not use compression for output files because compression both slows down file writes and complicates the parallel writing of hyper-slabs. This may change in the future.
 
-== File Types ==
+# File Types
 
-By observing the ED2IN namelist file, one will see that there are typically 6 output files that are created during run time.  These 6 files are described as the following:
+ED2 can generate multiple types of output files, which cover different time scales.  These files are described as the following:
 
-State (history) Files: They use an -S- tag denoting "state" and are written out at a frequency of the users discretion.  These are intended to contain all of the information necessary to restart the simulation at any point and produce output with binary reproducibility with an original (non-restarted) run.
+* **State (history) Files**. They use an -S- tag denoting "state" and are written out at a frequency of the users discretion (but we recommend not writing too frequently as these files are large).  These are intended to contain all of the information necessary to restart the simulation at any point and produce output with binary reproducibility with an original (non-restarted) run.  Do not use these files for analysis of results, many variables are either instantaneous or their contents are only meaningful to the model itself, in order for it to restart simulations.
+* **Fast Files**. They use an -F- tag denoting "fast" and are written at a frequency of the user's discretion, but typically at sub-daily scale.  This output is particularly useful for detailed comparison of biophysics processes (e.g., comparisons with hourly data from eddy covariance towers).  These diagnostic variables are either instantaneous, or are average quantities derived from the integration period between the fast file write outs.  The averaged quantities always have the _FMEAN_ prefix.
+** This output is mostly used in short simulations only (< 10 years).  Generating sub-daily output for very multi-decadal simulations can generate an unmanageable amount of files. 
+** Even for short runs, it is advisable to simplify the output and not store sub grid level variables (i.e., site-, patch- or cohort-level variables).  You can control the output by setting variables [NL%IADD_SITE_MEANS](ED2IN-namelist#ed2in_iadd_site_means), [NL%IADD_PATCH_MEANS](ED2IN-namelist#ed2in_iadd_site_means) and [NL%IADD_COHORT_MEANS](ED2IN-namelist#ed2in_iadd_site_means) in ED2IN.
 
-Fast Files: They use an -F- tag denoting "fast" and are written at a frequency of the user's discretion.  These are intended to contain diagnostic variables of environmental conditions, typically at the polygon level.  These diagnostic variables are either instantaneous, or are mean quantities derived from the integration period between the fast file write outs.
+* 1. 
 
 Daily Files: They use a -D- tag for obvious reasons.  These files are written at 00:00 GMT of simulation time.  The data contained in the file reference mean quantities for the day that has just passed, and therefore the time stamp on the file will read 00:00 GMT for the date of the previous day.  These are intended to contain diagnostic variables of the dynamic environmental conditions, and also ecological states.  Dynamic environmental states are reported at the polygon level, averaged over the day.  In a similar fashion, ecological states are averaged spatially within the polygon.
 
