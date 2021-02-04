@@ -159,7 +159,7 @@ The table below summarises the settings options for ED-2.2 simulations.  For man
 |Flag specifying whether history restart files are to be generated.  0 - no file; 1 - save ascii (non functional); 2 - save RAMS-vfm file (non functional); 3 - save HDF5.
 |-
 |NL%IADD_SITE_MEANS
-| This variable, along with NL%IADD_PATCH_MEANS and NL%IADD_COHORT_MEANS, determine which level of aggregation to include in the output. When enabled, the files will contain more detailed output, but they may add a lot of disk space (especially if you want the fast output to have the detailed.  NL%IADD_SITE_MEANS controls the site-level averages.  The options are additive, and the indices below represent the different types of output.
+| <div name="ed2in_iadd_site_means"></div>This variable, along with NL%IADD_PATCH_MEANS and NL%IADD_COHORT_MEANS, determine which level of aggregation to include in the output. When enabled, the files will contain more detailed output, but they may add a lot of disk space (especially if you want the fast output to have the detailed.  NL%IADD_SITE_MEANS controls the site-level averages.  The options are additive, and the indices below represent the different types of output.
 * 0 - No site-level averages in the analysis output files.
 * 1 - Include site-level averages in the monthly output (NL%IMOUTPUT and NL%IQOUTPUT).
 * 2 - Include site-level averages in the daily output (NL%IDOUTPUT).
@@ -177,13 +177,13 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 |Flag for attaching metadata to HDF datasets attaching metadata will aid new users in quickly identifying dataset descriptions but will compromise I/O performance significantly. 0 = no metadata, 1 = yes metadata
 |-
 |NL%UNITFAST
-|Flag specifying the units of FRQFAST and OUTFAST.   0 - Seconds; 1 - Days; 2 - Calendar months (variable) 3 - Calendar years  (variable) PS: If OUTFAST is set to special flags (-1 or -2), UNITFAST will be ignored.
+|Flag specifying the units of FRQFAST and OUTFAST.   0 - Seconds; 1 - Days; 2 - Calendar months (variable) 3 - Calendar years  (variable) PS: If NL%OUTFAST is set to special flags (-1 or -2), NL%UNITFAST will be ignored.
 |-
 |NL%UNITSTATE
-|Flag specifying the units of FRQSTATE and OUTSTATE.  0 - Seconds; 1 - Days; 2 - Calendar months (variable) 3 - Calendar years  (variable) PS: If OUTSTATE is set to special flags (-1 or -2), UNITSTATE will be ignored.
+|<div name="ed2in_unitstate"></div>Flag specifying the units of NL%FRQSTATE and NL%OUTSTATE.  0 - Seconds; 1 - Days; 2 - Calendar months (variable) 3 - Calendar years  (variable) PS: If NL%OUTSTATE is set to special flags (-1 or -2), NL%UNITSTATE will be ignored.
 |-
 |NL%OUTFAST
-|This specifies the time interval between new fast output files. Values are in seconds and must be <= 1 month.  Values < FRQFAST are ignored so each time will be written into a separate file. Special values are -1 = one file per day; -2 = one file per month. 
+|This specifies the time interval between new fast output files. Values are in seconds and must be <= 1 month.  Values < NL%FRQFAST are ignored so each time will be written into a separate file. Special values are -1 = one file per day; -2 = one file per month. 
 |-
 |NL%OUTSTATE
 |Similar to OUTFAST, but for full state (history) files. Please notice that this option should be avoided in case the user is intending to run a restart or history run using the state files afterwards.
@@ -192,10 +192,10 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 |Flag specifying what to do if the model is trying to create an output or history file that already exists.  If set to 0, the run will crash.  If set to 1, previously existing files will be overwritten.
 |-
 |NL%FRQFAST
-|Time interval between analysis output.  If OUTFAST is not a special value and is less than FRQFAST, this means that a new output  will be written into a different file every FRQFAST. Otherwise, files will be created every OUTFAST seconds, and each file will contain one or more times (every FRQFAST).
+|Time interval between analysis output.  If NL%OUTFAST is not a special value and is less than FRQFAST, this means that a new output  will be written into a different file every NL%FRQFAST. Otherwise, files will be created every OUTFAST seconds, and each file will contain one or more times (every NL%FRQFAST).
 |-
 |NL%FRQSTATE
-|Similar to FRQFAST, but for history output. 
+|<div name="ed2in_frqstate"></div>Similar to NL%FRQFAST, but for history output. 
 |-
 |NL%FFILOUT
 |Character string giving the path and prefix of analysis (fast, daily, monthly, yearly, yearly flux) files.
