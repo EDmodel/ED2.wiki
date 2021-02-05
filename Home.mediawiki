@@ -44,6 +44,9 @@ The ED2 code is continuously being developed.  The latest release of ED2 is avai
 ** Phenology
 ** Land use
 
+* [[Output files]]
+
+
 * [[Glossary / Unit Conversions]]
 
 == Troubleshooting ==
@@ -57,8 +60,6 @@ The ED2 code is continuously being developed.  The latest release of ED2 is avai
 == Utilities ==
 
 * [[RAPP|NCEP Re-Analysis Pre-Processor (RAPP)]]
-
-* [[Output/Post-processing]]
 
 * [[EDDI - Ecosystem Demography Display Interface]]
 
