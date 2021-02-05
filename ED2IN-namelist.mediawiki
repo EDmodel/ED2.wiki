@@ -153,7 +153,7 @@ The table below summarises the settings options for ED-2.2 simulations.  For man
 |Flag specifying whether to write out a specific file with instantaneous fluxes combined in a single file per year (site-averaged). This is used for optimization purposes only.
 |-
 |NL%IOOUTPUT
-|Observation time output. Equivalent to IFOUTPUT, except only at the times specified in NL%OBSTIME_DB (see below).
+|<div name="ed2in_iooutput"></div>Observation time output. Equivalent to IFOUTPUT, except only at the times specified in NL%OBSTIME_DB (see below).
 |-
 |NL%ISOUTPUT
 |Flag specifying whether history restart files are to be generated.  0 - no file; 1 - save ascii (non functional); 2 - save RAMS-vfm file (non functional); 3 - save HDF5.
@@ -328,7 +328,7 @@ Values can be fraction, in which case they will be linearly interpolated between
 |Full path and name of the meteorological header file. Additional information on meteorological drivers are available [[Drivers|here]].
 |-
 |NL%OBSTIME_DB
-|File containing times of desired IOOUTPUT.  Reference file: /ED/run/obstime_template.time
+| <div name="ed2in_obstime_db"></div> File containing times of desired IOOUTPUT.  Reference file: /ED/run/obstime_template.time
 |-
 |NL%SOILSTATE_DB
 |If NL%ISOILSTATEINIT is set to 1, this variable specifies the full path of the file that contains soil moisture and temperature information. For more information on the file itself, see documentation on the [[Initial-conditions#Soil_temperature_and_soil_moisture|soil state file]]
