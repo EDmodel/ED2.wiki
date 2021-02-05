@@ -192,7 +192,7 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 |Flag specifying what to do if the model is trying to create an output or history file that already exists.  If set to 0, the run will crash.  If set to 1, previously existing files will be overwritten.
 |-
 |NL%FRQFAST
-|Time interval between analysis output.  If NL%OUTFAST is not a special value and is less than FRQFAST, this means that a new output  will be written into a different file every NL%FRQFAST. Otherwise, files will be created every OUTFAST seconds, and each file will contain one or more times (every NL%FRQFAST).
+|<div name="ed2in_frqfast"></div>Time interval between analysis output.  If NL%OUTFAST is not a special value and is less than FRQFAST, this means that a new output  will be written into a different file every NL%FRQFAST. Otherwise, files will be created every NL%OUTFAST seconds, and each file will contain one or more times (every NL%FRQFAST).
 |-
 |NL%FRQSTATE
 |<div name="ed2in_frqstate"></div>Similar to NL%FRQFAST, but for history output. 
