@@ -7,7 +7,11 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2021
 
+**Dashti H, Pandit K, Glenn NF, Shinneman DJ, Flerchinger GN, Hudak AT, de Graaf MA, Flores A, Ustin S, Ilangakoon N _et al._ 2021.** Performance of the ecosystem demography model (EDv2.2) in simulating gross primary production capacity and activity in a dryland study area. _Agric. For. Meteorol._ **297**: 108270. doi:[10.1016/j.agrformet.2020.108270](https://dx.doi.org/10.1016/j.agrformet.2020.108270).
+
 **Meunier F, Verbeeck H, Cowdery EM, Schnitzer SA, Smith Martin CM, Powers J, Xu X, Slot M, De Deurwaerder H, Detto M _et al._ 2021.** Unraveling the relative role of light and water competition between lianas and trees in tropical forests: a vegetation model analysis. _J. Ecol._ **109**: 519–540. doi:[10.1111/1365-2745.13540](https://dx.doi.org/10.1111/1365-2745.13540).
+
+**Xu X, Konings AG, Longo M, Feldman A, Xu L, Saatchi S, Wu D, Wu J , Moorcroft P. 2021.** Leaf surface water, not plant water stress, drives diurnal variation in tropical forest canopy water content. _New Phytol._ doi:[10.1111/nph.17254](https://nph.onlinelibrary.wiley.com/doi/abs/10.1111/nph.17254), _in press_.
 
 ## 2020
 
