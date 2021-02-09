@@ -2,7 +2,7 @@
 
 ED2 output is formatted in Hierarchical Data Format 5 (HDF5).  For more information on this data format please see the main HDF5 web page: [http://www.hdfgroup.org/HDF5/].  The HDF5 format was chosen because it offers compression options, api's for parallel I/O, the ability to embed metadata/descriptions to the file, and self description regarding byte sizes and orders.  The current implementation of ED2 does not use compression for output files because compression both slows down file writes and complicates the parallel writing of hyper-slabs. This may change in the future.
 
-A full list of variables can be found at [here](https://xiangtaoxu.github.io/ED2Doc/structed__state__vars_1_1patchtype.html#a6da37901c3e47d1ccc478e46dc857a94)
+A full list of variables can be found at [here](https://xiangtaoxu.github.io/ED2Doc/namespaceed__state__vars.html)
 
 # File Types
 
