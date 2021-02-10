@@ -135,28 +135,61 @@ The table below summarises the settings options for ED-2.2 simulations.  For man
 * 3 - Similar to 1, but the rounding is done differently. This works well but option 1 may be more efficient, so it is preferable to use option 0 instead.
 |-
 |NL%IFOUTPUT
-|This variable, together with IDOUTPUT, IMOUTPUT, IYOUTPUT, and ITOUPUT specifies the time scales on which model generates output.  In all cases, 0 means not to write the output file, and 3 means to write the output file (HDF5 format).  Options 1 (ASCII) and 2 (Binary) are no longer supported and no longer functional.  IFOUTPUT corresponds to the instantaneous state variables(site-averaged).
+|<div name="ed2in_ifoutput"></div> Flag specifying whether or not to write sub-daily averages. The number of output files per day is defined by 86400 / NL%FRQANL.
+* 0 - (<b>ED-2.2 default</b>) No file.  Recommended option for longer simulations (multi-year and longer). For longer simulations when only specific times are needed, consider using NL%IOOUTPUT=3 instead (see below).
+* 1 - (<i>Non-functional</i>) Save ASCII.
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file.
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
 |-
 |NL%IDOUTPUT
-|Flag specifying whether to write out daily averages (site-averaged).
+|<div name="ed2in_idoutput"></div> Flag specifying whether or not to write out daily averages.
+* 0 - (<b>ED-2.2 default</b>) No file.
+* 1 - (<i>Non-functional</i>) Save ASCII.
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file.
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
 |-
 |NL%IMOUTPUT
-|Flag specifying whether to write out monthly averages (site-averaged).
+|<div name="ed2in_imoutput"></div>Flag specifying whether or not to write out monthly averages.
+* 0 - (<b>ED-2.2 default</b>) No file. Recommended if NL%IQOUTPUT = 3.
+* 1 - (<i>Non-functional</i>) Save ASCII.
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file.
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
 |-
 |NL%IQOUTPUT
-|Monthly means of the diurnal cycle (one file per month).  The number of points for the diurnal cycle is 86400 / NL%FRQANL
+|<div name="ed2in_iqoutput"></div> Flag specifying whether to write out monthly averages and the monthly averages by time of day.  The number of points for the diurnal cycle is 86400 / NL%FRQANL.
+* 0 - (<b>ED-2.2 default</b>) No file.
+* 1 - (<i>Non-functional</i>) Save ASCII.
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file.
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
+The files generated with this flag will contain all variables included in the output file generated with NL%IMOUTPUT.  In other words, if NL%IQOUTPUT=3, there is no need to set NL%IMOUTPUT=3 too.
 |-
 |NL%IYOUTPUT
-|Flag specifying whether to write out yearly averages (site-averaged).
+|<div name="ed2in_iyoutput"></div> Flag specifying whether or not to write out yearly averages (site-averaged).
+* 0 - (<b>ED-2.2 default</b>) No file.
+* 1 - (<i>Non-functional</i>) Save ASCII.
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file.
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
 |-
 |NL%ITOUTPUT
-|Flag specifying whether to write out a specific file with instantaneous fluxes combined in a single file per year (site-averaged). This is used for optimization purposes only.
+|<div name="ed2in_itoutput"></div> Flag specifying whether or not to write out a specific file with instantaneous fluxes combined in a single file per year (site-averaged). This is used for optimization purposes only.
+* 0 - (<b>ED-2.2 default</b>) No file.
+* 1 - (<i>Non-functional</i>) Save ASCII.
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file.
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
 |-
 |NL%IOOUTPUT
-|<div name="ed2in_iooutput"></div>Observation time output. Equivalent to IFOUTPUT, except only at the times specified in NL%OBSTIME_DB (see below).
+|<div name="ed2in_iooutput"></div>Observation time output. Similar to NL%IFOUTPUT, except only at the times specified in NL%OBSTIME_DB (see below).
+* 0 - (<b>ED-2.2 alternative</b>) No file.
+* 1 - (<i>Non-functional</i>) Save ASCII
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file (non functional)
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
 |-
 |NL%ISOUTPUT
-|Flag specifying whether history restart files are to be generated.  0 - no file; 1 - save ascii (non functional); 2 - save RAMS-vfm file (non functional); 3 - save HDF5.
+|<div name="ed2in_isoutput"></div>Flag specifying whether history restart files are to be generated.
+* 0 - (<b>ED-2.2 alternative</b>) No file.  This option is deprecated when running simulations that take long to finish.
+* 1 - (<i>Non-functional</i>) Save ASCII
+* 2 - (<i>Non-functional</i>) Save RAMS-vfm file (non functional)
+* 3 - (<b>ED-2.2 default</b>) Save HDF5.
 |-
 |NL%IADD_SITE_MEANS
 | <div name="ed2in_iadd_site_means"></div>This variable, along with NL%IADD_PATCH_MEANS and NL%IADD_COHORT_MEANS, determine which level of aggregation to include in the output. When enabled, the files will contain more detailed output, but they may add a lot of disk space (especially if you want the fast output to have the detailed.  NL%IADD_SITE_MEANS controls the site-level averages.  The options are additive, and the indices below represent the different types of output.
@@ -168,13 +201,13 @@ The table below summarises the settings options for ED-2.2 simulations.  For man
 For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0.  In case you want to generate include site means to both daily and monthly outputs, but not the sub-daily means, set NL%IADD_SITE_MEANS to 3 (1 + 2).  Any combination of the above options is acceptable (i.e., NL%IADD_SITE_MEANS can be any number between 0 and 7, including 0 and 7).
 |-
 |NL%IADD_PATCH_MEANS
-| Flag to determine which output files should include patch-level averages.  This flag works similarly to NL%IADD_SITE_MEANS.
+| <div name="ed2in_iadd_patch_means"></div> Flag to determine which output files should include patch-level averages.  This flag works similarly to NL%IADD_SITE_MEANS.
 |-
 |NL%IADD_COHORT_MEANS
-| Flag to determine which output files should include patch-level averages.  This flag works similarly to NL%IADD_SITE_MEANS.
+| <div name="ed2in_iadd_cohort_means"></div> Flag to determine which output files should include patch-level averages.  This flag works similarly to NL%IADD_SITE_MEANS.
 |-
 |NL%ATTACH_METADATA
-|Flag for attaching metadata to HDF datasets attaching metadata will aid new users in quickly identifying dataset descriptions but will compromise I/O performance significantly. 0 = no metadata, 1 = yes metadata
+|<div name="ed2in_attach_metadata"></div> Flag for attaching metadata to HDF datasets attaching metadata will aid new users in quickly identifying dataset descriptions but will compromise I/O performance significantly. 0 = no metadata, 1 = yes metadata
 |-
 |NL%UNITFAST
 |Flag specifying the units of FRQFAST and OUTFAST.   0 - Seconds; 1 - Days; 2 - Calendar months (variable) 3 - Calendar years  (variable) PS: If NL%OUTFAST is set to special flags (-1 or -2), NL%UNITFAST will be ignored.
