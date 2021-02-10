@@ -1,37 +1,69 @@
 #  Synopsis
 
-ED2 output is formatted in Hierarchical Data Format 5 (HDF5).  For more information on this data format please see the main HDF5 web page: [http://www.hdfgroup.org/HDF5/].  The HDF5 format was chosen because it offers compression options, api's for parallel I/O, the ability to embed metadata/descriptions to the file, and self description regarding byte sizes and orders.  The current implementation of ED2 does not use compression for output files because compression both slows down file writes and complicates the parallel writing of hyper-slabs. This may change in the future.
+ED2 output is formatted in Hierarchical Data Format 5 (HDF5).  For more information on this data format please see the main [HDF5](http://www.hdfgroup.org/HDF5/) web page.  The HDF5 format was chosen because it offers compression options, api's for parallel I/O, the ability to embed metadata/descriptions to the file, and self description regarding byte sizes and orders.  The current implementation of ED2 does not use compression for output files because compression both slows down file writes and complicates the parallel writing of hyper-slabs. This may change in the future.
 
-A full list of variables can be found at [here](https://xiangtaoxu.github.io/ED2Doc/namespaceed__state__vars.html)
+# Output files
 
-# File Types
+## File name convention
 
+All output files in ED use the following convention: ```prefix-X-YYYY-MM-DD-HHNNSS-gGG.h5```:
+* _prefix_: A unique identifier set by the user through variables [NL%FFILOUT](ED2IN-namelist#ed2in_ffilout) and [NL%SFILOUT](ED2IN-namelist#ed2in_sfilout) in ED2IN.  The prefix may contain a full leading path.
+* _X_: A unique identifier for the type of output file (see table).
+* _YYYY_: Year.
+* _MM_: Month. 
+* _DD_: Day. For output files generated at monthly or longer scales, this will be 00.
+* _HHNNSS_: Hour (UTC).  For output files generated at daily or longer scales, this will be 000000.
+* _gGG_: The grid or polygon of interest.  For single-polygon simulations, this will be always g01.
+
+## File types 
 ED2 can generate multiple types of output files, which cover different time scales.  These files are described as the following:
 
-<ul>
-<li> <b>State (history) Files</b>. They use an -S- tag denoting "state" and are written out at a frequency of the users discretion (but we recommend not writing too frequently as these files are large).  These are intended to contain all of the information necessary to restart the simulation at any point and produce output with binary reproducibility with an original (non-restarted) run.  Do not use these files for analysis of results, many variables are either instantaneous or their contents are only meaningful to the model itself, in order for it to restart simulations.</li>
-<li> <b>Fast Files</b.. They use an -F- tag denoting "fast" and are written at a frequency of the user's discretion, but typically at sub-daily scale.  This output is particularly useful for detailed comparison of biophysics processes (e.g., comparisons with hourly data from eddy covariance towers).  These diagnostic variables are either instantaneous, or are average quantities derived from the integration period between the fast file write outs.  The averaged quantities always have the <i>FMEAN</i> prefix.</li>
-<li> <b>Daily Files.</b> They use a -D- tag.  These files are written at 00:00 GMT of simulation time, and the time stamp on the file corresponds to the average of the day. For instance, a file named <code>output-D-2019-02-26-000000-g01.h5</code> contains daily averages for the variables integrated between 2019-02-26 00:00:00 UTC and 2019-02-26 23:59:59 UTC).  These are intended to contain diagnostic variables of the dynamic environmental conditions, and also ecological states.  Dynamic environmental states are reported at the polygon level, averaged over the day.  The averaged quantities always have the <i>DMEAN</i> prefix.</li>
-<li> <b>Monthly Mean + Mean Diurnal Cycle Files.</b> They use the -Q- tag. These files are written at the turn of each month at 00:00 GMT.  The time stamp on the file corresponds to the average of the month. For instance, a file named <code>output-Q-2019-02-00-000000-g01.h5</code> contains daily averages for the variables integrated between 2019-02-01 00:00:00 UTC and 2019-02-28 23:59:59 UTC). These are intended to contain diagnostic variables of the dynamic environmental conditions, and also ecological states. These files contain four types of averages:
-<ul>
-<li> <b>Monthly means</b>, denoted by the <i>MMEAN</i> prefix.</li>
-<li> <b>Monthly mean sum of squares</b>, denoted by the <i>MMSQU</i> prefix.  This can be used to generate the standard deviation.</li>
-<li> <b>Mean diurnal cycle</b>, denoted by the <i>QMEAN</i> prefix.  This will generate the mean diurnal cycle, using the variable <a url="ED2IN-namelist#ed2in_frqfast">NL%FRQFAST in ED2IN</a>.  For example, if <code>NL%UNITFAST=0</code> and <code>NL%FRQFAST=3600</code>, the mean diurnal cycle will contain averages for each hour of the day (UTC).</li>
-<li> <b>Diurnal cycle of mean sum of squares</b>, denoted by the <i>QMSQU</i> prefix.  This is generated similarly to the _QMEAN_ variables, and it can also be used to calculate the standard deviation.</li>
-</ul>
-</li>
-<li> <b>Monthly Files.</b> They use an -E- tag.  These files are similar to the -Q- files, but only the monthly mean and monthly mean sum of squares are written to the output.  These files can be useful when output size is an issue and the user does not need the mean diurnal cycle.</li>
-<li><b>Yearly Files.</b> They use a -Y- tag.  The timing of the file writing and data composition is similar to the monthly and daily files.  It contains ecological state variables (e.g. biomass, soil carbon, etc.) that operate at a slower time scale in contrast to the flux terms that are a larger focus of the daily and monthly files.</li>
-<li> <b>"Tower" Files.</b> They use a -T- tag.  The contents of these files are an annual time-series of fluxes at the "fast" time step and is intended to be analogous to an eddy-covariance tower's output but with additional partitioning of flux terms.  These files are particularly useful for comparison to flux towers or optimization of the model at a tower site.  The information in this file can also be extracted from the Fast Files but without the hassle of manipulating large numbers of files.</li>
-</ul>
+| File type | File identifier<br> (-X- tag) | ED2IN flag<br>controlling<br>output | Example of file name | Time span |
+|-----------|---------------------------|-------------------------------|----------------------|-----------|
+| State (history) | ```-S-``` | [NL%ISOUTPUT](ED2IN-namelist#ed2in_isoutput) | state-S-2021-02-09-120000-g01.h5 | Instantaneous |
+| Sub-daily       | ```-I-``` | [NL%IFOUTPUT](ED2IN-namelist#ed2in_ifoutput) or<br>[NL%IOOUTPUT](ED2IN-namelist#ed2in_iooutput) | analy-I-2021-02-09-120000-g01.h5 | If NL%FRQFAST=3600, average from 2021-02-09 11 UTC to 2021-02-09 12 UTC |
+| Daily           | ```-D-``` | [NL%IDOUTPUT](ED2IN-namelist#ed2in_idoutput) | analy-D-2021-02-09-000000-g01.h5 | Average from 2021-02-09 00 UTC to 2021-02-09 23:59:59 UTC |
+| Monthly         | ```-E-``` | [NL%IMOUTPUT](ED2IN-namelist#ed2in_imoutput) | analy-E-2021-02-00-000000-g01.h5 | Average from 2021-02-01 00 UTC to 2021-02-28 23:59:59 UTC |
+| Monthly &<br> Mean diel | ```-Q-``` | [NL%IQOUTPUT](ED2IN-namelist#ed2in_iqoutput) | analy-Q-2021-02-00-000000-g01.h5 | Average from 2021-02-01 00 UTC to 2021-02-28 23:59:59 UTC |
+| Yearly            | ```-Y-``` | [NL%IYOUTPUT](ED2IN-namelist#ed2in_iyoutput) | analy-Y-2021-00-00-000000-g01.h5 | Average from 2021-01-01 00 UTC to 2021-12-31 23:59:59 UTC |
+| Tower             | ```-T-``` | [NL%ITOUTPUT](ED2IN-namelist#ed2in_itoutput) | analy-T-2021-02-00-000000-g01.h5 | All sub-daily averages from 2021-02-01 00 UTC to 2021-02-28 23:59:59 UTC |
 
-# Trade-offs to consider when deciding which files to write.
+## Additional remarks on output files
 
-The longer the simulation is, the less detail you will probably want, as the volume of information can quickly become unmanageable. For example, the sub-daily averages (_FMEAN_ variables) are typically used in short simulations, where you may want to compare the simulations with detailed measurements at an eddy covariance tower, but probably too much information if your goal is to look at the forest dynamics over the past 500 years (where _MMEAN_ or the yearly output files may be sufficient). The [ED2IN-namelist)(ED2IN) provides multiple options for turning on and turning off output files.
+* **Do not use state (history) files for research**. These files exist to allow resuming an interrupted simulation with binary reproducibility.  Many variables are either instantaneous or their contents are only meaningful to the model itself, and names may often be misleading.
+* **Sub-daily files can quickly become numerous**.  Consider using alternative approaches to reduce unnecessary output files.  For example, use either NL%IOOUTPUT to subset only the times of interest (e.g., when comparing ED2 results with satellite imagery), or try using the NL%ITOUTPUT settings to generate fewer files with multiple times.
 
-The same idea applies to the level of detail.  The polygon averages (_FMEAN_, _DMEAN_, etc. with suffix _PY_) are always written to their respective output files, and for many variables, it even provides a summary by plant functional type and size class.  Site-, patch- and cohort-level averages (suffixes _SI_, _PA_, and _CO_, respectively) can be useful if the goal of the study is to compare the model results against forest inventory plots, or to look at the effects of heterogeneity at a single site, but files can become much larger as averages for each cohort may be produced.  It is possible to control whether or not to output site, patch and cohort averages for each output file, by adjusting variables [NL%IADD_SITE_MEANS](ED2IN-namelist#ed2in_iadd_site_means), [NL%IADD_PATCH_MEANS](ED2IN-namelist#ed2in_iadd_site_means) and [NL%IADD_COHORT_MEANS](ED2IN-namelist#ed2in_iadd_site_means) in ED2IN.
+* **There are trade-offs between detail and file size**.  In general, use the coarser averages for longer simulations, otherwise the volume of information can become unmanageable.  For example, sub-daily averages are typically used in short simulations (~ 5-10 years), but probably too much information if your goal is to look at the forest dynamics over the past 500 years.
 
-Finally, for specific cases where hourly data may be needed but not for every hour (for example, when comparing the ED2 results with satellite measurements), it is possible to specify the times for which the model should generate output.  Check [NL%IOOUTPUT](ED2IN-namelist#ed2in_iooutput) and [NL%OBSTIME_DB](ED2IN-namelist#ed2in_obstime_db) in ED2IN.
+* **Trade-offs apply to time and level of detail**. Polygon averages are always written to their respective output files, and some variables provide a summary by plant functional type and DBH size class.  Site-, patch-, and cohort-level variables may be useful for short-term simulations (e.g., comparing with forest inventory data), but likely excessive for long-term simulations.  It is possible to control whether or not to output site, patch and cohort averages for each output file, by adjusting variables [NL%IADD_SITE_MEANS](ED2IN-namelist#ed2in_iadd_site_means), [NL%IADD_PATCH_MEANS](ED2IN-namelist#ed2in_iadd_site_means) and [NL%IADD_COHORT_MEANS](ED2IN-namelist#ed2in_iadd_site_means) in ED2IN.
+
+
+# Variable names
+
+Most averaged files used for analysis use the following structure: ```XMEAN_VARIABLE-DESCRIPTION_ZZ```, where the prefix ```XMEAN``` corresponds to the time-scale for the averages, the middle part has a unique descriptive name, and the suffix ```ZZ``` indicates the level of aggregation (polygon-, site-, patch-, and cohort-level averages).  The tables below describe prefixes and suffixes:
+
+
+| Prefix     | Description                                  | ED2IN flag controlling output |
+|------------|----------------------------------------------|-------------------------------|
+| **FMEAN**  | Sub-daily (e.g., hourly) averages            | [NL%IFOUTPUT](ED2IN-namelist#ed2in_ifoutput)                   |
+| **DMEAN**  | Daily averages                               | [NL%IDOUTPUT](ED2IN-namelist#ed2in_ifoutput)                   |
+| **MMEAN**  | Monthly averages                             | [NL%IMOUTPUT](ED2IN-namelist#ed2in_imoutput) or [NL%IQOUTPUT](ED2IN-namelist#ed2in_iqoutput)                   |
+| **MMSQU**  | Monthly averages of squares                  | [NL%IMOUTPUT](ED2IN-namelist#ed2in_imoutput) or [NL%IQOUTPUT](ED2IN-namelist#ed2in_iqoutput)                   |
+| **QMEAN**  | Monthly averages by time of day              | [NL%IQOUTPUT](ED2IN-namelist#ed2in_iqoutput)                   |
+| **QMSQU**  | Monthly averages of squares by time of day   | [NL%IQOUTPUT](ED2IN-namelist#ed2in_iqoutput)                   |
+
+| Suffix     | Description                                  | ED2IN flag controlling output                                  |
+|------------|----------------------------------------------|----------------------------------------------------------------|
+| **PY**     | Polygon-level averages                       | None. Always present in the output                             |
+| **SI**     | Site-level averages                          | [NL%IADD_SITE_MEANS](ED2IN-namelist#ed2in_iadd_site_means)     |
+| **PA**     | Patch-level averages                         | [NL%IADD_PATCH_MEANS](ED2IN-namelist#ed2in_iadd_patch_means)   |
+| **CO**     | Cohort-level averages                        | [NL%IADD_COHORT_MEANS](ED2IN-namelist#ed2in_iadd_cohort_means) |
+
+## A few noteworthy points:
+* Most variables can have metadata with description, units, and dimensions.  To include the information, set [NL%ATTACH_METADATA](ED2IN-namelist#ed2in_attach_metadata) to 1. 
+* There are variables that do not follow the standard above and yet may be relevant for analyses of results.  Most of them are not averages, but constant values for the relevant time steps (for example, heartwood biomass does not change over the course of a month).  We are still working towards standardising the suffixes for such variables to help identifying their dimensions.  In the meantime, a full list of variables can be found at [here](https://xiangtaoxu.github.io/ED2Doc/namespaceed__state__vars.html).
+
+
 
 # File Metadata Control
 
