@@ -231,10 +231,10 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 |<div name="ed2in_frqstate"></div>Similar to NL%FRQFAST, but for history output. 
 |-
 |NL%FFILOUT
-|Character string giving the path and prefix of analysis (fast, daily, monthly, yearly, yearly flux) files.
+|<div name="ed2in_ffilout"></div> Character string giving the path and prefix of analysis files (those controlled by NL%IFOUTPUT, NL%IDOUTPUT, NL%IMOUTPUT, NL%IQOUTPUT, NL%IYOUTPUT, NL%IOOUTPUT, and NL%ITOUPUT).
 |-
 |NL%SFILOUT
-|Character string giving the path and prefix of history files.
+|<div name="ed2in_sfilout"></div> Character string giving the path and prefix of history files (controlled by NL%ISOUTPUT).
 |-
 |NL%IED_INIT_MODE
 |<div name="ed2in_ied_init_mode"></div>Flag specifying how the initial model state will be determined:
