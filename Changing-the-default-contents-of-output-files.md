@@ -1,14 +1,12 @@
-# Changing the default contents of output files
+# Caution
 
-**Caution**: Only the default set of variable assigned to each output file type, have been tested.  Many variables are only correct, interpretable and properly averaged, because they are preprocessed at the correct time in the code.  Including variables that were not intended to be output variables in the output can create confusion.  **If in doubt, we recommend opening an issue first**. 
+Only the default set of variable assigned to each output file type, have been tested.  Many variables are only correct, interpretable and properly averaged, because they are preprocessed at the correct time in the code.  Including variables that were not intended to be output variables in the output can create confusion.  **If in doubt, we recommend opening an issue first**. 
 
-There are instances in which the user may need to add or remove variables from the typical output.  Examples of such cases include:
-* Reducing the size of output files by retaining only variables that will be used.
-* Adding new variables to one of the output files, because the default settings do not include a variable deemed necessary.
 
 Currently, there is no way of modifying the output without changing the code, specifically (file [ed_state_vars.f90](https://github.com/EDmodel/ED2/blob/master/ED/src/memory/ed_state_vars.F90)).  To do this, you must know the hierarchical level, the dimensions (e.g., scalar, by soil layer, by PFT, etc.), and the kind of variable (real or integer).  Once you identify, you must look for the proper subroutine and the variable dimension ID (a unique flag used internally by ED2).
 
-For dimensions, we use the following notation:
+# List of output dimensions
+
 | Dimension           | Description                                                  |
 |---------------------|--------------------------------------------------------------|
 | **npoly**           | Number of polygons                                           |
@@ -28,8 +26,8 @@ For dimensions, we use the following notation:
 | **nffhgt**          | Number of height classes for patch fusion                    |
 | **nradprof**        | Number of radiation profiles                                 |
 
+# Existing variable types in ED2
 
-And the following table summarises the existing variable types in ED2:
 | Hierarchical level | Kind    |                Dimensions | Specific type     | Subroutine                        | Dimension ID |
 |--------------------|---------|---------------------------|-------------------|-----------------------------------|-------------:|
 | Global             | Integer |                         1 | n/a               | ```filltab_globtype```            |           90 |
@@ -83,6 +81,8 @@ And the following table summarises the existing variable types in ED2:
 | Cohort  (cpatch)   | Real    | (ndcycle,nradprof,npatch) | _QMEAN_           |```filltab_patchtype_m411```       |         -411 |
 | Cohort  (cpatch)   | Real    |         (nradprof,npatch) | n/a               |```filltab_patchtype_p411```       |          411 |
 | Cohort  (cpatch)   | Real    |         (nmonth+1,npatch) | n/a               |```filltab_patchtype_p491```       |          491 |
+
+# Editing the output controls
 
 Once you identified the sub-routine, go to the code and search for the variable you would like to modify.  You should find a block of code similar to this:
 ```
