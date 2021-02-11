@@ -610,13 +610,13 @@ Demand is always the transpiration rates in case soil moisture is not limiting (
 |This constant determines the relative contribution of light and soil moisture to the density-dependent mortality rate.  Values range from 0 (soil moisture only) to 1 (light only, ED-1 and ED-2.0 default).
 <br>
 <br>
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;\mu_\textrm{DD}=\frac{m_{1}}{1+\exp{[m_{2}\,(\mathrm{CBR}-m_{0})]}}" title="\Large \mu_\textrm{DD}=\frac{m_{1}}{1+\exp{[m_{2}\,(\mathrm{CBR}-m_{0})]}}" />
+<img src="http://latex.codecogs.com/svg.latex?\bg_black&space;\mu_\textrm{DD}=\frac{m_{1}}{1&plus;\exp{[m_{2}\,(\mathrm{CBR}-m_{0})]}}" title="http://latex.codecogs.com/svg.latex?\bg_black \mu_\textrm{DD}=\frac{m_{1}}{1+\exp{[m_{2}\,(\mathrm{CBR}-m_{0})]}}" />
 <br>
 <br>
-<img src="https://latex.codecogs.com/svg.latex?\Large&space;\cfrac{1}{\mathrm{CBR}-\mathrm{CBR}_{\mathrm{SS}}}=\cfrac{\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Light}}-\mathrm{CBR}_{\mathrm{SS}}}+\cfrac{1-\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Moist}}-\mathrm{CBR}_{\mathrm{SS}}}" title="\Large \cfrac{1}{\mathrm{CBR}-\mathrm{CBR}_{\mathrm{SS}}}=\cfrac{\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Light}}-\mathrm{CBR}_{\mathrm{SS}}}+\cfrac{1-\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Moist}}-\mathrm{CBR}_{\mathrm{SS}}}" />
+<img src="http://latex.codecogs.com/svg.latex?\bg_black&space;\cfrac{1}{\mathrm{CBR}-\mathrm{CBR}_{\mathrm{SS}}}=\cfrac{\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Light}}-\mathrm{CBR}_{\mathrm{SS}}}&plus;\cfrac{1-\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Moist}}-\mathrm{CBR}_{\mathrm{SS}}}" title="http://latex.codecogs.com/svg.latex?\bg_black \cfrac{1}{\mathrm{CBR}-\mathrm{CBR}_{\mathrm{SS}}}=\cfrac{\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Light}}-\mathrm{CBR}_{\mathrm{SS}}}+\cfrac{1-\mathrm{DDMORT}_{\mathrm{CONST}}}{\mathrm{CBR}_{\mathrm{Moist}}-\mathrm{CBR}_{\mathrm{SS}}}" />
 <br>
 <br>
-where <img src="https://latex.codecogs.com/svg.latex?\Large&space;\mu_\textrm{DD}" title="\Large \mu_\textrm{DD}" /> is the density-dependent mortality, <img src="https://latex.codecogs.com/svg.latex?\Large&space;\mathrm{CBR}_{\mathrm{SS}}" title="\Large \mathrm{CBR}_{\mathrm{SS}}" /> is a parameter for the most negative carbon balance considered, and <img src="https://latex.codecogs.com/svg.latex?\Large&space;(m_{0};m_{1};m_{2})" title="\Large (m_{0};m_{1};m_{2})" /> are PFT-dependent parameters that control mortality rates.
+where <img src="http://latex.codecogs.com/svg.latex?\bg_black&space;\mu_\textrm{DD}" title="http://latex.codecogs.com/svg.latex?\bg_black \mu_\textrm{DD}" /> is the density-dependent mortality, <img src="http://latex.codecogs.com/svg.latex?\bg_black&space;\mathrm{CBR}_{\mathrm{SS}}" title="http://latex.codecogs.com/svg.latex?\bg_black \mathrm{CBR}_{\mathrm{SS}}" /> is a parameter for the most negative carbon balance considered, and <img src="http://latex.codecogs.com/svg.latex?\bg_black&space;\left(m_{0};m_{1};m_{2}\right)" title="http://latex.codecogs.com/svg.latex?\bg_black \left(m_{0};m_{1};m_{2}\right)" /> are PFT-dependent parameters that control mortality rates.
 |-
 |NL%CARBON_MORTALITY_SCHEME
 |Different methods to calculate negative carbon balance mortality.
