@@ -285,7 +285,7 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 * 2 - Assign either the value set by NL%ISOILCOL (see below). 
 |-
 |NL%NSLCON
-|This specifies the soil textural class when NL%ISOILFLG=2.  Standard soil types are:
+|<div name="ed2in_nslcon"></div>This specifies the soil textural class when NL%ISOILFLG=2.  Standard soil types are:
 * 1 - Sand
 * 2 - Loamy sand
 * 3 - Sandy loam
