@@ -435,7 +435,7 @@ Additional details on all the approaches can be found in [[Marthews et al. (2014
 * 3 - <i>(Beta)</i> Similar to case 2, but we use Jmax to determine the RubP-regeneration (aka light) limitation case, account for the triose phosphate utilisation limitation case (C3), and use the Michaelis-Mentel coefficients along with other parameters from [[von Caemmerer (2000)|https://dx.doi.org/10.1006/anbo.2000.1296]].
 |-
 |NL%IALLOM
-|Which allometry to use. This mostly affects tropical PFTs. Options:
+|<div name="ed2in_iallom"></div>Which allometry to use. This mostly affects tropical PFTs. Options:
 * 0 - (<i>Legacy</i>) Original ED-1.0, included for back compatibility.
 * 1 - (<i>Legacy</I>) Coefficients for structural biomass are set so the total AGB is similar to [[Baker et al (2004)|https://dx.doi.org/10.1111/j.1365-2486.2004.00751.x]], eqn 2. Canopy trees have a root depth of 5 m and grasses and seedlings have a root depth of 0.5 m. Crown area is defined as in [[Poorter et al (2006)|https://dx.doi.org/10.1890/0012-9658(2006)87{$[$}1289:AOMTST{$]$}2.0.CO;2]], imposing a maximum crown area.
 * 2 - <b>(ED-2.2 default)</b> Similar to 1, with the following changes: Height - DBH allometry is as in Poorter et al (2006). BALIVE is retuned, using a few leaf biomass allometric equations for a few genera in Costa Rica ([[Cole and Ewel 2006|https://dx.doi.org/10.1016/j.foreco.2006.04.017]]; [[Calvo Alvarado et al. 2008|https://dx.doi.org/10.1093/treephys/28.11.1601]]))
