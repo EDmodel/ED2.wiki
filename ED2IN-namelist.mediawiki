@@ -544,7 +544,7 @@ The <b>ED-2.2 default</b> is 1.00.  This variable will be eventually removed fro
 |Ignored unless NL%IHRZRAD &ne; 0. Prefix for the output patch table/gap files.
 |-
 |NL%DECOMP_SCHEME
-|Specifies the dependence of soil decomposition on temperature. Options:
+|<div name="ed2in_decomp_scheme"></div>Specifies the dependence of soil decomposition on temperature. Options:
 * <b>0</b> - (<i>Deprecated</i>) ED-2.0 default. Exponential with low temperature limitation only.  This option is known to cause excessive accumulation of soil carbon in the tropics. 
 * <b>1</b> - (<i>Beta</I>)[[Lloyd and Taylor (1994)|https://dx.doi.org/10.2307/2389824]] model. Aditional parameters must be set in an XML file.
 * <b>2</b> - (<b>ED-2.2 default</b>) Similar to ED-1.0 and CENTURY model, heterotrophic respiration reaches a maximum at around 38&deg;C (using the default parameters), then quickly falls to zero at around 50&deg;C.  It applies a similar function for soil moisture, which allows higher decomposition rates when it is close to the optimal, plumetting when it is almost saturated.
@@ -742,7 +742,7 @@ The <b>ED-2.2 default</b> is 0.035.  This variable will be eventually removed fr
 ** NL%SM_FIRE &lt; 0 - Minimum mean soil moisture potential in MPa of the top 1m that will prevent fires from happening. Although this variable can be as negative as -3.1 MPa (residual soil water), it is recommended that  NL%SM_FIRE &gt; -1.5 MPa (wilting point), otherwise fires may never occur.
 |-
 |NL%IANTH_DISTURB
-|This flag controls whether to include anthropogenic disturbances such as land clearing, abandonment, and logging.
+|<div name="ed2in_ianth_disturb"></div>This flag controls whether to include anthropogenic disturbances such as land clearing, abandonment, and logging.
 * 0 - No anthropogenic disturbance.
 * 1 - Use anthropogenic disturbance dataset (<b>ED-2.2 default </b> when anthropogenic disturbance is sought).
 * 2 - Site-specific forest plantation or selective logging cycle (<i>Beta</i>, Longo et al. in prep.) 
