@@ -275,7 +275,7 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 |Maximum number of snow/water pounding layers.  One value for all regions and polygons of interest.  This is used only when snow is accumulating.  If only liquid water is standing, the water will be always collapsed into a single layer.
 |-
 |NL%ISOILFLG
-|This controls how to initialise soil texture.  This must be a list with NL%N_ED_REGION+NL%N_POI elements.  The first N_ED_REGION elements correspond to each gridded domain (from first to last).  Elements between NL%N_ED_REGION+1 and NL%N_ED_REGION+NL%N_POI correspond to the polygons of interest (from 1 to NL%N_POI.  Options are:
+|<div name="ed2in_isoilflg"></div> This controls how to initialise soil texture.  This must be a list with NL%N_ED_REGION+NL%N_POI elements.  The first N_ED_REGION elements correspond to each gridded domain (from first to last).  Elements between NL%N_ED_REGION+1 and NL%N_ED_REGION+NL%N_POI correspond to the polygons of interest (from 1 to NL%N_POI.  Options are:
 *<b>1</b> — Read in soil textural class from the files set in NL%SOIL_DATABASE.
 *<b>2</b> — Assign either the value set by NL%NSLCON (see below) or define soil texture from NL%SLXSAND and NL%SLXCLAY.
 |-
@@ -308,25 +308,25 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 |LEAF-3 and ED-2 soil color classes that the model will use when ISOILFLG is set to 2. Allowed values are 1 to 21. 1 to 20 are soil color class values with 1 being lightest and 20 darkest. Soil type 21 is a special case that uses the albedo method that used to be the default in ED-2.1.  
 |-
 |NL%SLXCLAY
-|If all ISOILFLG are set to 2, then SLXCLAY may be used to compute the soil properties instead of using one the pre-defined classes. If the number given is between 0 and 1, then SLXCLAY is the fraction of clay in the soil. Values outside the range 0-1 means that the user do not want to specify the fraction and use the pre-defined class set by NL%NSLCON.
+|<div name="ed2in_slxclay"></div>If all NL%ISOILFLG are set to 2, then SLXCLAY may be used to compute the soil properties instead of using one the pre-defined classes. If the number given is between 0 and 1, then SLXCLAY is the fraction of clay in the soil. Values outside the range 0-1 means that the user do not want to specify the fraction and use the pre-defined class set by NL%NSLCON.
 |-
 |NL%SLXSAND
-|Similar to NL%SLXCLAY, but when defined between 0 and 1 it means the fraction of sand in the soil.
+|<div name="ed2in_slxsand"></div>Similar to NL%SLXCLAY, but when defined between 0 and 1 it means the fraction of sand in the soil.
 |-
 |NL%SLSOC
-|Prescribed mass fraction of soil organic carbon (kg kg<sup>-1</sup>). Used only when NL%SOIL_HYDRO_SCHEME=2.  Currently this variable, along with NL%SLPH, NL%SLCEC, and NL%SLDBD must be initialised through the namelist (and not through XML as they are site characteristics).  The code will be eventually updated to read these characteristics from HDF5 files (similalrly to soil depth, colour, and texture).
+|<div name="ed2in_slsoc"></div>Prescribed mass fraction of soil organic carbon (kg kg<sup>-1</sup>). Used only when NL%SOIL_HYDRO_SCHEME=2.  Currently this variable, along with NL%SLPH, NL%SLCEC, and NL%SLDBD must be initialised through the namelist (and not through XML as they are site characteristics).  The code will be eventually updated to read these characteristics from HDF5 files (similalrly to soil depth, colour, and texture).
 |-
 |NL%SLPH
-|Prescribed soil potential of hydrogen (pH) (0-14). Used only when NL%SOIL_HYDRO_SCHEME=2.
+|<div name="ed2in_slph"></div>Prescribed soil potential of hydrogen (pH) (0-14). Used only when NL%SOIL_HYDRO_SCHEME=2.
 |-
 |NL%SLCEC
-|Prescribed cation exchange capacity (mol <sup>kg</sup>). Used only when NL%SOIL_HYDRO_SCHEME=2.
+|<div name="ed2in_slcec"></div>Prescribed cation exchange capacity (mol <sup>kg</sup>). Used only when NL%SOIL_HYDRO_SCHEME=2.
 |-
 |NL%SLDBD
-|Prescribed dry bulk density (kg m<sup>-3</sup>). Used only when NL%SOIL_HYDRO_SCHEME=2.
+|<div name="ed2in_sldbd"></div>Prescribed dry bulk density (kg m<sup>-3</sup>). Used only when NL%SOIL_HYDRO_SCHEME=2.
 |-
 |NL%SLZ
-|List of length NL%NZG elements, corresponding to the bottom of each soil layer [metres]. The first element of the list corresponds to the deepest soil layer, and the final element of the list corresponds to the shallowest soil layer.  Values must be negative.  We recommend that the top soil layer 
+|<div name="ed2in_slz"></div>List of length NL%NZG elements, corresponding to the bottom of each soil layer [metres]. The first element of the list corresponds to the deepest soil layer, and the final element of the list corresponds to the shallowest soil layer.  Values must be negative.  We recommend that the top soil layer 
 |-
 |NL%SLMSTR
 |A list of length NL%NZG elements, corresponding to each soil layer.  The first element of the list corresponds to the deepest soil layer, and the final element of the list corresponds to the shallowest soil layer. This is used only if NL%ISOILSTATEINIT=0 (see below).  In this case, NL%SLMSTR will initialize the soil moisture using a soil moisture index.  
@@ -343,7 +343,7 @@ Values can be fraction, in which case they will be linearly interpolated between
 |Character string giving the directory and prefix of the global vegetation class dataset.  This classifies each point in the dataset as either land or water. Many different land cover types are recognized.  In ED-2, this dataset is useful because it provides a land-sea mask. The default file is the Olson Global Ecosystem dataset.
 |-
 |NL%SOIL_DATABASE
-|Character string and prefix for the database files that contain soil textural class data. This is used only when NL%ISOILFLG is set to 1.
+|<div name="ed2in_soil_database"></div> Character string and prefix for the database files that contain soil textural class data. This is used only when NL%ISOILFLG is set to 1.
 |-
 |NL%SLCOL_DATABASE
 |Character string and prefix for the database files that contain soil colour data.  This is used only when NL%ISLCOLFLG is set to 1.
@@ -367,7 +367,7 @@ Values can be fraction, in which case they will be linearly interpolated between
 |If NL%ISOILSTATEINIT is set to 1, this variable specifies the full path of the file that contains soil moisture and temperature information. For more information on the file itself, see documentation on the [[Initial-conditions#Soil_temperature_and_soil_moisture|soil state file]]
 |-
 |NL%SOILDEPTH_DB
-|If NL%ISOILDEPTHFLG is set to 1 or 2 (see below), this variable specifies the full path of the file that contains soil moisture and temperature information. For more information on the file itself, see documentation on the [[Initial-conditions#Soil_temperature_and_soil_moisture|soil state file]].
+|<div name="ed2in_soildepth_db"></div>If NL%ISOILDEPTHFLG is set to 1 or 2 (see below), this variable specifies the full path of the file that contains soil moisture and temperature information. For more information on the file itself, see documentation on the [[Initial-conditions#Soil_temperature_and_soil_moisture|soil state file]].
 |-
 |NL%ISOILSTATEINIT
 |A flag specifying where to obtain soil temperature and soil moisture. 
@@ -375,13 +375,13 @@ Values can be fraction, in which case they will be linearly interpolated between
 * <b>1</b> — (<i>Legacy</i>) Read from a file specified by NL%SOILSTATE_DB (ED-1.0 style, ASCII file).
 |-
 |NL%ISOILDEPTHFLG
-|A flag specifying where to obtain soil depth information. 
+|<div name="ed2in_isoildepthflg"></div> A flag specifying where to obtain soil depth information. 
 * <b>0</b> - No soil depth information is read, and the model defines the soil grid exactly according to NL%NZG and NL%SLZ.  
 * <b>1</b> - The model will read a soil depth file.  All of a grid cell's soil layers lying below NL%SLZ are treated as bedrock.
 * <b>2</b> - Read from SOILDEPTH_DB (ED-2.2 style, hdf5 files + header).
 |-
 |NL%SOIL_HYDRO_SCHEME
-|This flag controls the pedotransfer functions in ED-2.2.
+|<div name="ed2in_soil_hydro_scheme"></div>This flag controls the pedotransfer functions in ED-2.2.
 * <b>0</b> - <b>(ED-2.2 default)</b>  Matric potential and hydraulic conductivity are determined using the Campbell(-Mualem) approach.  Pedotransfer function parameters are determined using the [[Cosby et al. (1984)|https://dx.doi.org/10.1029/WR020i006p00682]] equations, which depend only on sand, silt, and clay fractions and are fitted for US soils.
 * <b>1</b> - <i>(Beta)</i>  Matric potential and hydraulic conductivity are determined using the Campbell(-Mualem) approach, although not assuming that residual moisture is zero.  Pedotransfer function parameters are determined using the [[Tomasella and Hodnett (1998)|https://dx.doi.org/10.1097/00010694-199803000-00003]] equations, which depend only on sand, silt, and clay fractions and are fitted for tropical soils.
 *<b>2</b> - <i>(Beta)</i>  Matric potential and hydraulic conductivity are determined using the van Genuchten(-Mualem) approach. Pedotransfer function parameters are determined using the [[Hodnett and Tomasella (2002)|https://dx.doi.org/10.1016/S0016-7061(02)00105-2]] equations, which depend on sand, silt, and clay fractions, soil organic carbon content, pH, cation exchange capacity, and dry bulk density.
@@ -389,14 +389,14 @@ Values can be fraction, in which case they will be linearly interpolated between
 Additional details on all the approaches can be found in [[Marthews et al. (2014)|https://dx.doi.org/10.5194/gmd-7-711-2014]].
 |-
 |NL%ISOILBC
-|Soil boundary condition at lowest soil level. Possible values:
+|<div name="ed2in_isoilbc"></div>Soil boundary condition at lowest soil level. Possible values:
 * <b>0</b> - Flat bedrock. Flux from the bottom of the bottommost layer is zero.
 * <b>1</b> - Gravitational flow (free drainage). The flux from the bottom of the bottommost layer is due to the gradient of the height only.
 * <b>2</b> - Lateral drainage. Similar to free drainage, but the gradient is reduced by the slope not being completely vertical. The reduction is controlled by SLDRAIN.
 * <b>3</b> - Aquifer. Soil moisture of the ficticious layer beneath the bottom is always at saturation.
 |-
 |NL%SLDRAIN
-| Slope that slows down drainage from the bottommost soil layer. Possible values range from 0 (flat bedrock) to 90 (free drainage). Only used if ISOILBC = 2.
+|<div name="ed2in_sldrain"></div> Slope that slows down drainage from the bottommost soil layer. Possible values range from 0 (flat bedrock) to 90 (free drainage). Only used if ISOILBC = 2.
 |-
 |NL%IVEGT_DYNAMICS
 | Vegetation dynamics scheme.  Possible values:
