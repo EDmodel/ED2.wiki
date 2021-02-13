@@ -1,0 +1,221 @@
+# Vegetation Initialization
+
+The initialization of vegetation structure in the ED-2.2 model requires that the user define, for each polygon, the attributes of the hierarchy of sites, patches, and cohorts.  It is usually relatively easy to convert plot census information into vegetation files by assuming each plot corresponds to a patch and each tree in a patch corresponds to a cohort.  It may be necessary to break large plots or mapped stands into subplots. The following sections explain the structure on how to build these files.  In order to use these files to initialize the model, the user must set [NL%IED_INIT_MODE](ED2IN-namelist#ed2in_ied_init_mode) to 3 (in case site level information is available) or 6 (in case it is not) in ED2IN.
+
+In case you would like to retrieve the forest structure from a previous ED-2.1 or ED-2.2 simulation, the user may set [NL%IED_INIT_MODE=5](ED2IN-namelist#ed2in_ied_init_mode) in ED2IN. **Important**: this will only set the forest structure from the previous simulation, but otherwise it will start a new simulation (e.g. soil moisture, vegetation temperature will use the typical initial conditions).  
+
+In case you would like to resume a previous simulation, use ```NL%RUNTYPE='HISTORY'``` in [[ED2IN-namelist|ED2IN]].  This will read every variable in the history file, and continue the simulation.  <b>Important</b>: this option is intended to be used within the same version of the code (i.e. same Github commit): for example, you may want to use this option to resume a simulation interrupted due to a power outage.  We strongly discourage setting ```NL%RUNTYPE='HISTORY'``` with a new commit and providing history files from an older commit.  
+
+
+## Files types and formats for [NL%IED_INIT_MODE=3](ED2IN-namelist#ed2in_ied_init_mode)
+
+
+### _Site_ file format (*.site)
+
+This file comes in two formats and file format is specified in the file header:
+
+```
+nsites  <num> file_format <ff>
+```
+Both file formats then contain a site attribute header line and then the following site attributes
+
+
+| Attribute    | Unit          | Description                                                        |
+|--------------|---------------|--------------------------------------------------------------------|
+| **sitenum**  | Integer       | Site number                                                        |
+| **area**     | Dimensionless | Site fractional area                                               |
+| **TCI**      | Dimensionless | Topography convergence index ([Bevin and Kirkby, 1979](https://dx.doi.org/10.1080/02626667909491834))) |
+| **elev**     | m             | Elevation                                                          |
+| **slope**    | degrees       | Slope                                                              |
+| **aspect**   | degrees       | Aspect                                                             |
+| **soil**     | 1-17          | Soil class (see [NL%NSLCON](ED2IN-Namelist#ed2in_nslcon) in ED2IN) |
+
+
+For file format #2 there is then an N x (N+1) adjacency matrix that is used in the runoff calculation.  For file format 1 the adjacency matrix is approximated based on the proportional abundance of each site and assuming a random distribution of sites.  File format #3 is like #1 but a soil class is specified for each soil layer rather than one class for all layers.  The adjacency matrix has N+1 columns because the last column is the transition to the water patch.
+
+### _Patch_ file format (*.pss)
+
+The patch file is a space delimited ASCII file, that describe patch-level properties such are the are and the soil carbon and nitrogen stocks.   
+
+| Variable | Units                        | Description                                                                                    |
+|----------|------------------------------|------------------------------------------------------------------------------------------------|
+|**time**  | years                        | Year (dummy variable)                                                                          |
+|**Site**  | integer                      | Site number (arbitrary, but it must be consistent with the site file)                          |
+|**patch** | string                       | Unique patch identifier (arbitrary, but it must be consistent with the css file)               |
+|**trk**   | integer                      | Disturbance type. Allowed classes are <ul><li> <b>-1</b>. Forest plantation</li><li> <b>0</b>. Pasture</li><li> <b>1</b>. Abandoned if [NL%IANTH_DISTURB=0](ED2IN-namelist#ed2in_ianth_disturb), or logging if [NL%IANTH_DISTURB=1](ED2IN-namelist#ed2in_ianth_disturb)</li><li> <b>2</b>. Tree fall</li><li> <b>3</b>. Burnt patch</li><li> <b>4</b>. Abandoned</li><li> <b>5</b>. Logged forest (felling)</li><li> <b>6</b>. Skid trails (felling)</li><li> <b>7</b>. Cropland </li></ul>       |
+|**age**   | years                        | Patch age since last disturbance                                                               |
+|**area**  | fraction                     | Fractional area represented by patch.  The sum of the areas of all patches within the same site must add 1. |
+|**water** | m<sup>3</sup> m<sup>-3</sup> | Soil moisture (dummy variable)                                             |
+|**fsc**   | KgC m<sup>-2</sup>           | Fast soil carbon (below and above ground)                                  |
+|**stsc**  | KgC m<sup>-2</sup>           | Structural soil carbon (below and above ground)                            |
+|**stsl**  | KgL m<sup>-2</sup>           | Structural soil lignin (below and above ground)                            |
+|**ssc**   | KgC m<sup>-2</sup>           | Slow soil carbon.  If [NL%DECOMP_SCHEME = 5](ED2IN-namelist#decomp_scheme), this will be partitioned amongst microbial, humified (slow) and passive pools |
+|**psc**   | dimensionless                | Dummy variable, for back-compatibility with ED-1                           |
+|**msn**   | KgN m<sup>-2</sup>           | Mineralized soil nitrogen                                                  |
+|**fsn**   | KgN m<sup>-2</sup>           | Fast soil nitrogen (below and above ground)                                |
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You can set them to zero, for example.
+
+
+### _Cohort_ file format (*.css)
+
+| Variable   | Unit     | Description                                                      |
+|------------|----------|------------------------------------------------------------------|
+| **time**   | years    | Year (dummy variable)                                            |
+| **patch**  | string   | Patch identifier (arbitrary, but it must be consistent with the pss file) |
+| **cohort** | string   | Cohort identifier (arbitrary, it must be unique within the same patch) |
+| **dbh**    | cm       | Stem diameter at breast height                                   |
+| **hite**   | m        | Tree height (dummy variable)                                     |
+| **pft**    | integer  | Plant Functional Type, consistent with [the default numbers](Plant-functional-types) or [the XML-defined PFTs](Model-parameters-and-xml-parameter-files) |
+| **n**      | plant (stem) m<sup>-2</sup> | Local (within-patch) stem density.            |
+| **bdead**  | KgC plant<sup>-1</sup>      | Biomass of structural carbon (dummy variable) |
+| **balive** | KgC plant<sup>-1</sup>      | Biomass of living tissues - leaf, fine root, sapwood, bark (dummy variable) |
+| **lai**    | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable) |
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
+
+## Files types and formats for [NL%IED_INIT_MODE=6](ED2IN-namelist#ed2in_ied_init_mode)
+
+### _Patch_ file format (*.pss)
+
+| Variable | Unit                               | Description                                                                      |
+|----------|------------------------------------|----------------------------------------------------------------------------------|
+| **time** | years                              | Year (dummy variable)                                                            |
+|**patch** | string                             | Unique patch identifier (arbitrary, but it must be consistent with the css file) |
+|**trk**   | integer                            | Disturbance type. Allowed classes are <ul><li> <b>-1</b>. Forest plantation</li><li> <b>0</b>. Pasture</li><li> <b>1</b>. Abandoned if [NL%IANTH_DISTURB=0](ED2IN-namelist#ed2in_ianth_disturb), or logging if [NL%IANTH_DISTURB=1](ED2IN-namelist#ed2in_ianth_disturb)</li><li> <b>2</b>. Tree fall</li><li> <b>3</b>. Burnt patch</li><li> <b>4</b>. Abandoned</li><li> <b>5</b>. Logged forest (felling)</li><li> <b>6</b>. Skid trails (felling)</li><li> <b>7</b>. Cropland </li></ul>       |
+|**age**   | years                              | Patch age since last disturbance                                                 |
+|**area**  | fraction                           | Fractional area represented by patch.  The sum of the areas of all patches within the same site must add 1. |
+|**water** | m<sup>3</sup> m<sup>-3</sup>       | Soil moisture (dummy variable)                                                   |
+|**fsc**   | KgC m<sup>-2</sup>                 | Fast soil carbon (below and above ground)                                        |
+|**stsc**  | KgC m<sup>-2</sup>                 | Structural soil carbon (below and above ground)                                  |
+|**stsl**  | KgL m<sup>-2</sup>                 | Structural soil lignin (below and above ground)                                  |
+|**ssc**   | KgC m<sup>-2</sup>                 | Slow soil carbon.  If [NL%DECOMP_SCHEME = 5](ED2IN-namelist#decomp_scheme), this will be partitioned amongst microbial, humified (slow) and passive pools |
+| **lai**  | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable)                       |
+|**msn**   | KgN m<sup>-2</sup>                 | Mineralized soil nitrogen                                                        |
+|**fsn**   | KgN m<sup>-2</sup>                 | Fast soil nitrogen (below and above ground)                                      |
+|**nep**   | kgC m<sup>-2</sup> yr<sup>-1</sup> | Net ecosystem productivity (dummy variable)                                      |
+|**gpp**   | kgC m<sup>-2</sup> yr<sup>-1</sup> | Gross primary productivity (dummy variable)                                      |
+|**rh**    | kgC m<sup>-2</sup> yr<sup>-1</sup> | Heterotrophic respiration (dummy variable)                                       |
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You can set them to zero, for example.
+
+### _Cohort_ file format (*.css)
+
+
+| Variable   | Unit     | Description                                                      |
+|------------|----------|------------------------------------------------------------------|
+| **time**   | years    | Year (dummy variable)                                            |
+| **patch**  | string   | Patch identifier (arbitrary, but it must be consistent with the pss file) |
+| **cohort** | string   | Cohort identifier (arbitrary, it must be unique within the same patch) |
+| **dbh**    | cm       | Stem diameter at breast height                                   |
+| **hite**   | m        | Tree height (dummy variable)                                     |
+| **pft**    | integer  | Plant Functional Type, consistent with [the default numbers](Plant-functional-types) or [the XML-defined PFTs](Model-parameters-and-xml-parameter-files) |
+| **n**      | plant (stem) m<sup>-2</sup> | Local (within-patch) stem density.            |
+| **bdead**  | KgC plant<sup>-1</sup>      | Biomass of structural carbon (dummy variable) |
+| **balive** | KgC plant<sup>-1</sup>      | Biomass of living tissues - leaf, fine root, sapwood, bark (dummy variable) |
+| **lai**    | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable) |
+
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
+
+# Converting forest inventory data to pss/css files 
+
+A sample set of scripts to convert forest inventory plots to pss/css files ([NL%IED_INIT_MODE=6](ED2IN-namelist#ed2in_ied_init_mode)) is available [here](https://github.com/mpaiao/ED2_Support_Files/tree/master/pss%2Bcss_processing).  Currently this script works only for tropical forest PFTs.
+
+To use it, you must download all the three files, and place them in the same directory.
+* ```allometry.r```.  This subroutine computes the dummy variables in the css files, so they are consistent.
+* ```pft_allom_table.csv```. List of default parameters by allometry (consistent as of Jan 2019).
+* ```make_bioinit.r```.  The main script, which calls/reads the other files.
+
+You must also provide a standardised forest inventory plot file in CSV format.  The script expects the following variables (names are case sensitive and must appear in the first line of the CSV file, the order does not matter).
+
+| Variable       | Description.                         |
+|----------------|--------------------------------------|
+| **plots**      | Unique plot identification. Refrain from using very large plots.  The definition of "gap" in ED-2 is typically associated with the crown area of a large tree (about 175 m<sup>2</sup> in the tropics).  In case the plot is much larger than this, split the original plots and provide the smaller plots in the CSV file. |
+| **tag**        | Unique ID for tree.  Do not repeat tags for trees in the same plot. |
+| **scientific** | Scientific name.  Currently not used by the script, but it could be useful for non-tropical PFTs.
+| **wood.dens**  | Wood density (g cm<sup>-3</sup>).  In case the wood density is not known, use some wood density data base (e.g. [Chave et al.,2009](https://dx.doi.org/10.1111/j.1461-0248.2009.01285.x)) and the scientific names to provide estimates. |
+| **dbh**        |  Stem diameter at breast height (cm). |
+
+You must also edit the first few lines of the ```make_bioinit.r``` script, specifically, set the following variables:
+
+| Variable | Description |
+|----------|-------------|
+| **place** | Name of the site, for output directory. |
+| **census.csv** | Name of the CSV file with the forest inventory data (no paths). |
+| **iata** | Short code used to identify the site. |
+| **identity** | Tag for forest inventory data (it may be useful for multiple data sets in the same site). |
+| **lon** | Site longitude.  Longitude goes from -180 to 180.  Make sure to use the correct coordinates, because ED-2 reads this information. |
+| **lat** | Site latitude.  Make sure to use the correct coordinates, because ED-2 reads this information. |
+| **year** | Year of measurements, used to populate dummy variable <i>year</i>. |
+| **subplot.area** | Area of sub-plots (m<sup>2</sup>), in case of differential sampling efforts.  Put the full size in case all trees the same sampling effort was used for all measured trees. |
+| **allplot.area** | Total plot area (m<sup>2</sup>). |
+| **nplots** | Number of plots. |
+| **min.dbh.subplot** | Minimum DBH (cm) for trees to be measured in the sub-plot.  In case the same sampling effort was used for all measured trees, set this to the minimum DBH measured in the plot. |
+| **min.dbh.allplot** | Minimum DBH (cm) for trees to be measured in the entire plot. |
+| **fast.soil.c** | Carbon stocks in the fast (metabolic litter + microbial) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
+| **struct.soil.c** | Carbon stocks in the structural (woody debris) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
+| **struct.soil.l** | Lignin stocks in the structural (woody debris) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
+| **fast.soil.c** | Carbon stocks in the slow (humified + passive) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
+| **min.soil.n** | Nitrogen stocks in the mineralised pool (kg<sub>N</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
+| **fast.soil.c** | Nitrogen stocks in the fast (metabolic litter + microbial) soil pool (kg<sub>N</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
+| **iallom** | Allometric setting to fill in the dummy variables in the css files.  This is consistent with [NL%IALLOM](ED2IN-namelist#ed2in_iallom) in ED2IN. |
+| **pft.idx** | List of PFTs to use.  Currently the script works only for tropical forest PFTs (2,3,4). |
+
+# Soil characteristics
+
+## Soil texture
+
+Soil texture is used to determine various hydraulic and thermal parameters in ED2.  The canonical soil texture types in ED2 represent the entire range of silt, clay, and sand fractions, and closely follows the [USDA texture classification](https://www.nrcs.usda.gov/wps/portal/nrcs/detail/soils/survey/?cid=nrcs142p2_054167) but with further division of clayey soils that are frequently found in tropical regions.<img src="https://github.com/mpaiao/ED2_figures/blob/main/soils_ed22.png" width="300" style="float: right;">
+
+
+| Soil class             | [NL%SLCON](ED2IN-Namelist#ed2in_nslcon) | Sand (%) | Silt (%) | Clay (%) |
+|------------------------|-----------------------------------------|----------|----------|----------|
+| Sand (Sa)              |                                     1   |    92.0  |     5.0  |     3.0  |
+| Loamy sand (LSa)       |                                     2   |    82.5  |    11.5  |    06.0  |
+| Sandy loam (SaL)       |                                     3   |    66.0  |    23.0  |    11.0  |
+| Silt loam (SiL)        |                                     4   |    20.0  |    64.0  |    16.0  |
+| Loam (L)               |                                     5   |    41.0  |    42.0  |    17.0  |
+| Sandy clay loam (SaCL) |                                     6   |    59.0  |    14.0  |    27.0  |
+| Silty clay loam (SiCL) |                                     7   |    10.0  |    56.0  |    34.0  |
+| Clay loam (CL)         |                                     8   |    32.0  |    34.0  |    34.0  |
+| Sandy clay (SaC)       |                                     9   |    52.0  |     6.0  |    42.0  |
+| Silty clay (SiC)       |                                    10   |     6.0  |    47.0  |    47.0  |
+| Clay (C)               |                                    11   |    20.0  |    20.0  |    60.0  |
+| Peat (P)               |                                    12   |      --  |      --  |      --  |
+| Bedrock (BR)           |                                    13   |      --  |      --  |      --  |
+| Silt (Si)              |                                    14   |     7.5  |    87.5  |     5.0  |
+| Heavy clay (CC)        |                                    15   |    10.0  |    10.0  |    80.0  |
+| Clayey sand (CSa)      |                                    16   |    37.5  |    10.0  |    52.5  |
+| Clayey silt (CSi)      |                                    17   |    12.5  |    35.0  |    52.5  |
+
+The peat and bedrock hydraulic and thermal properties are not determined through texture fraction.
+
+Soil texture can be initialised in a few different ways in ED2:
+* **Read from existing soil texture data bases**.  To do this, you must set [NL%ISOILFLG=1](ED2IN-namelist#ed2in_isoilflg) and provide the path to the collection of gridded texture files (in HDF5 format) in [NL%SOIL_DATABASE](ED2IN-namelist#ed2in_soil_database).  In case you have gridded sand, silt, and clay data (e.g., from [SoilGrids](https://soilgrids.org)) and would like to convert the data to HDF5, consider the R scripts available [here](https://github.com/mpaiao/ED2_Support_Files/tree/master/soil_data_processing). 
+* **Specify the soil texture class for all polygons**. To do this, set [NL%ISOILFLG=2](ED2IN-namelist#ed2in_isoilflg), and set [NL%NSLCON](ED2IN-namelist#ed2in_nslcon) to the preferred texture.  Make sure variables [NL%SLXSAND](ED2IN-namelist#ed2in_slxsand) and [NL%SLXCLAY](ED2IN-namelist#ed2in_slxclay) are outside the range [0-1].
+* **Specify the sand and clay fractions for all polygons**. To do this, set [NL%ISOILFLG=2](ED2IN-namelist#ed2in_isoilflg), and set variables [NL%SLXSAND](ED2IN-namelist#ed2in_slxsand) and [NL%SLXCLAY](ED2IN-namelist#ed2in_slxclay) are set bounded between 0 and 1, and that their sum is also bounded between 0 and 1.
+
+Currently the three approaches assume constant soil texture classes across all layers.  There is ongoing efforts to allow heterogeneous textures and this may change in the future.   Also, note that if you use the [van Genuchten (1980)](https://dx.doi.org/10.2136/sssaj1980.03615995004400050002x) based parametrisation ([NL%SOIL_HYDRO_SCHEME=2](ED2IN-namelist#ed2in_soil_hydro_scheme)), you must specify additional properties, namely: soil organic content ([NL%SLSOC](ED2IN-namelist#ed2in_slsoc)), soil pH ([NL%SLPH](ED2IN-namelist#ed2in_slph)), soil cation exchange capacity (([NL%SLCEC](ED2IN-namelist#ed2in_slcec))), and dry bulk density (([NL%SLDBD](ED2IN-namelist#ed2in_sldbd))).  If unsure, you can obtain estimates from [SoilGrids](https://soilgrids.org), but currently the model cannot read gridded data for these properties. 
+
+## Soil depth
+
+Soil depth to bedrock controls the maximum rooting depth of plants and can be an important abiotic constraint.  In ED2, there are a few different ways to specify the depth:
+* For single polygon runs, it is possible to specify the soil layers in ED2IN (variable [NL%SLZ](ED2IN-namelist#ed2in_slz)) down to the depth to bedrock or the maximum rooting depth in the case of very deep soils. In both cases, it is advisable to also set the bottom soil boundary conditions accordingly (variables [NL%ISOILBC](ED2IN-namelist#ed2in_isoilbc) and [NL%SLDRAIN](ED2IN-namelist#ed2in_sldrain) in ED2IN).
+* For regional simulations, or to avoid adjusting the soil layers for each polygon of interest, it is possible to read soil depth through gridded data bases.  In this case, set [NL%ISOILDEPTHFLG=2](ED2IN-namelist#ed2in_isoildepthflg) and provide the path and prefix of gridded data in [NL%SOILDEPTH_DB=2](ED2IN-namelist#ed2in_soildepth_db) in ED2IN.  The gridded data set must be provided in HDF5 format; in case you have gridded soil depth data (e.g., from [SoilGrids](https://soilgrids.org)) and would like to convert the data to HDF5, consider using the R scripts available [here](https://github.com/mpaiao/ED2_Support_Files/tree/master/soil_data_processing). 
+
+## Soil temperature and soil moisture
+
+There are a number of ways for the user to prescribe the initial soil temperature, and soil moisture content.  These are controlled by the ED2IN setting ISTWFLG:
+
+* 0 – Interpolate from the coarser nested grid
+* 1 – Read values from file (ISTWFLN)
+* 2 – Set values prescribed values
+
+For case 1, refer to the function “ecmwf_soil” for the exact file format.  For case 2, soil moisture is set based on the values given in the ED2IN setting SLMSTR.  Soil temperature, on the other hand, is based on subtracting the values in STGOFF from the air temperature.  In all cases, soil heat is set based on soil temperature and moisture.
+
+# Land cover
+
+Land cover setting is specified by the ED2IN setting IVEGTFLG. This setting is used only for regional runs, and the idea is to eliminate polygons that would fall over a water body (ocean, lakes, rivers).  In case of regional run, the first grid should always have IVEGTFLG set to 1.  The standard land cover setting comes from the Olson Global Ecosystem data with roughly 1 km resolution.  Even though the data itself contains information on which type of vegetation (or water) exists at each point, all that ED2 uses is the information on whether the point has land or water.
+
+The subroutines that control the land cover mapping are adaptations of the ones available at RAMS and BRAMS.
