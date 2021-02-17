@@ -67,3 +67,4 @@ The ED2 code is continuously being developed.  The latest release of ED2 is avai
 * [[User Scripts]]
 
 * [http://pecanproject.github.io/ PEcAn: The Predictive Ecosystem Analyzer]
+* [[ED2 Documentation with Doxygen]]
