@@ -12,8 +12,8 @@ The following is a list of the most common mistakes made that lead to either the
 ## Initial conditions and model 
 * Forgetting to create output directories.  ED2 cannot create them. 
 * Failing to check for errors in INPUT files (invalid data, file format errors, etc) before assuming the bug is in the code
-** A carriage return must appear after the last line of a pss, css, or site file
-** Setting [NL%IED_INIT_MODE in ED2IN](ED2IN-namelist#ed2in_ied_init_mode) inconsistently with the site/pss/css file format. Check the instructions for [initial conditions](Initial-conditions) with site/pss/css files.
+  * A carriage return must appear after the last line of a pss, css, or site file
+  * Setting [NL%IED_INIT_MODE in ED2IN](ED2IN-namelist#ed2in_ied_init_mode) inconsistently with the site/pss/css file format. Check the instructions for [initial conditions](Initial-conditions) with site/pss/css files.
 
 ## Time settings
 * ED2 uses GMT for all calculations.  The model relies on longitude and latitude to determine the zenith angle and interpolate incoming solar radiation, so providing the data in local time will likely create unrealistic radiation profiles.  
