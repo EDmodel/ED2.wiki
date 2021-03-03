@@ -102,7 +102,7 @@ The variable names (case sensitive) must be provided in the first line of the CS
 Additional notes on the CSV file:
 *File name must follow the convention <i>filled_<b>name</b>.txt</i>, where <i>name</i> can be any simple name (no spaces or non-standard characters, underscores can be used). 
 *The data must contain full calendar years of meteorological measurements.
-*The time series of all variables must be complete, i.e. <b>no measurement gaps<b>.  In case your data set has gaps, use must fill the gaps before running these <code>R</code> scripts.
+*The time series of all variables must be complete, i.e. <b>no measurement gaps<b>.  In case your data set has gaps, use must fill the gaps as a pre-processing steps.  There are some <code>R</code>-based gap-filling scripts available [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/tower_gapfilling_preproc]], and you can find the technical documentation in [[Longo (2014)|http://nrs.harvard.edu/urn-3:HUL.InstRepos:11744438]] (Appendix D). Mind that these scripts likely need substantial editing/development to work in other sites.
 *Time stamps must be in <b>UTC</b>, no daylight saving time. You must also know whether the time stamp corresponds to the beginning, middle, or end of the averaging period. 
 *ED-2 needs subdaily data. Ideally use hourly data or more frequent.
 
