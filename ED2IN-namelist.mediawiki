@@ -986,7 +986,7 @@ This variable is ignored in near bare ground or history runs.
 <b>Important</b>: The user must obtain the correct information for each meteorological driver before running the model, and set this variable consistently.  Inconsistent settings are known to cause numerical instabilities, particularly at around sunrise and sunset times.
 |-
 |NL%IMETRAD
-|What should the model do with the input shortwave radiation? Options:
+|<div name="ed2in_imetrad"></div>What should the model do with the input shortwave radiation? Options:
 * 0 - (<b>ED-2.2 default</b> when radiation components were measured) Nothing, use it as is
 * 1 - (<i>Legacy</i>) Add radiation components back together, then use the SiB method ([[Sellers et al. 1986|https://dx.doi.org/10.1175/1520-0469(1986)043<0505:ASBMFU>2.0.CO;2]] to split radiation into the four components (PAR direct, PAR diffuse, NIR direct, NIR diffuse).
 * 2 - (<b>ED-2.2 default</b> when radiation components were not measured) Add radiation components back together, then use the method by [[Weiss and Norman (1985)|https://dx.doi.org/10.1016/0168-1923(85)90020-6]] to split radiation to the four components.
