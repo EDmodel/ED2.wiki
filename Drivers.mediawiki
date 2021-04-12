@@ -128,9 +128,9 @@ Note that the script estimates the fraction of incoming shortwave radiation that
 
 Below is a list of reanalysis and gridded data sets for which we have R preprocessors (check with @mpaiao for scripts not yet listed here) :
 * [[MERRA-2|https://dx.doi.org/10.1175/JCLI-D-16-0758.1]] (R scripts are available [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/reanalysis_processing/MERRA2]]).
+* [[WFDE5|https://dx.doi.org/10.5194/essd-12-2097-2020]] (R scripts are available [[here|https://github.com/mpaiao/ED2_Support_Files/tree/master/reanalysis_processing/WFDE5]]).
 * [[ERA5|https://dx.doi.org/10.1002/qj.3803]]
 * [[Princeton Global Meteorological Forcing|https://dx.doi.org/10.1175/JCLI3790.1]] 
-* [[WFDE5|https://dx.doi.org/10.5194/essd-12-2097-2020]]
 
 Also, the ED-2 distribution comes with [[RAPP]], which pre-processes and converts NCEP reanalyses to ED-2 format; however we no longer update or maintain this feature and consider deprecated.
 
