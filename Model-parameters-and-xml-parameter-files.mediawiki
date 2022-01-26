@@ -37,7 +37,7 @@ Soil types for individual types can be specified in the site file, as described 
 Configuration files are encoded in XML format using the above tags.  The parser doesn't care about the order or number of tags in the config file.  In fact, one must specify one <pft> section per plant functional type.  Currently there are a large number of defaults built into the model.  The config file is read AFTER all the defaults have been set, so any values not set in the config stay at their default.  Within a section, as few or as many values can be set as the user desires.  An example of a config file might be:
 
  <nowiki>
-<?xml version=”1.0”>
+<?xml version="1.0">
 <config>
 	<ed_misc>
 		<restart_target_year>1993</restart_target_year>
@@ -47,8 +47,7 @@ Configuration files are encoded in XML format using the above tags.  The parser 
 		<name>SouthernPine</name>
 		<SLA>10</SLA>
 	</pft>
-</config>
-</nowiki>
+</config></nowiki>
 
 Since XML can be easily read/written by a large number of programs/languages, the use of XML config files makes it easy to generate “batch jobs” or “ensembles” of runs where parameters can be sampled from, as is done in http://pecanproject.org  https://github.com/PecanProject/pecan/tree/master/models/ed
 
