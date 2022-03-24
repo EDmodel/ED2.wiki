@@ -84,12 +84,12 @@ For <code>rhdf5</code>, follow instructions from the [[Bioconductor|https://www.
 The meteorological data must be a CSV file, and must be placed in the same directory as the <code>R</code> scripts.  The CSV file must contain the following variables, in these units.  
 
 The variable names (case sensitive) must be provided in the first line of the CSV.  The order does not matter, but you must provide all of them, in the units shown below:
-*<b>year</b> — Year
-*<b>month</b> — Month
-*<b>day</b> — Day
-*<b>hour</b> — Hour
-*<b>min</b> — Minute
-*<b>sec</b> — Second
+*<b>year</b> — Year (time in <b>UTC</b>)
+*<b>month</b> — Month (time in <b>UTC</b>)
+*<b>day</b> — Day (time in <b>UTC</b>)
+*<b>hour</b> — Hour (time in <b>UTC</b>)
+*<b>min</b> — Minute (time in <b>UTC</b>)
+*<b>sec</b> — Second (time in <b>UTC</b>)
 *<b>atm.tmp</b> — Air temperature (K)
 *<b>atm.prss</b> — Atmospheric pressure (Pa)
 *<b>atm.shv</b> — Specific humidity (kg<sub>H<sub>2</sub>O</sub> kg<sub>Air</sub><sup>-1</sup>
