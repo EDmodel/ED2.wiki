@@ -1,13 +1,58 @@
 # Vegetation Initialization
 
-The initialization of vegetation structure in the ED-2.2 model requires that the user define, for each polygon, the attributes of the hierarchy of sites, patches, and cohorts.  It is usually relatively easy to convert plot census information into vegetation files by assuming each plot corresponds to a patch and each tree in a patch corresponds to a cohort.  It may be necessary to break large plots or mapped stands into subplots. The following sections explain the structure on how to build these files.  In order to use these files to initialize the model, the user must set [NL%IED_INIT_MODE](ED2IN-namelist#ed2in_ied_init_mode) to 3 (in case site level information is available) or 6 (in case it is not) in ED2IN.
+The initialization of vegetation structure in the ED-2.2 model requires that the user define, for each polygon, the attributes of the hierarchy of sites, patches, and cohorts.  It is usually relatively easy to convert plot census information into vegetation files by assuming each plot corresponds to a patch and each tree in a patch corresponds to a cohort.  It may be necessary to break large plots or mapped stands into subplots. The following sections explain the structure on how to build these files.  In order to use these files to initialize the model, the user must set [NL%IED_INIT_MODE](ED2IN-namelist#ed2in_ied_init_mode) to 6. This option does not allow representing multiple sites.  There is a legacy option with multiple sites for running with TOPMODEL (NL%IED_INIT_MODE=3), but TOPMODEL is no longer supported and may require code development and debugging to successfully run. 
 
 In case you would like to retrieve the forest structure from a previous ED-2.1 or ED-2.2 simulation, the user may set [NL%IED_INIT_MODE=5](ED2IN-namelist#ed2in_ied_init_mode) in ED2IN. **Important**: this will only set the forest structure from the previous simulation, but otherwise it will start a new simulation (e.g. soil moisture, vegetation temperature will use the typical initial conditions).  
 
-In case you would like to resume a previous simulation, use ```NL%RUNTYPE='HISTORY'``` in [[ED2IN-namelist|ED2IN]].  This will read every variable in the history file, and continue the simulation.  <b>Important</b>: this option is intended to be used within the same version of the code (i.e. same Github commit): for example, you may want to use this option to resume a simulation interrupted due to a power outage.  We strongly discourage setting ```NL%RUNTYPE='HISTORY'``` with a new commit and providing history files from an older commit.  
+In case you would like to resume a previous simulation, use ```NL%RUNTYPE='HISTORY'``` in [ED2IN](ED2IN-namelist).  This will read every variable in the history file, and continue the simulation.  <b>Important</b>: this option is intended to be used within the same version of the code (i.e. same Github commit): for example, you may want to use this option to resume a simulation interrupted due to a power outage.  We strongly discourage setting ```NL%RUNTYPE='HISTORY'``` with a new commit and providing history files from an older commit.  
 
 
-## Files types and formats for [NL%IED_INIT_MODE=3](ED2IN-namelist#ed2in_ied_init_mode)
+## Files types and formats for [NL%IED_INIT_MODE=6](ED2IN-namelist#ed2in_ied_init_mode)
+
+### _Patch_ file format (*.pss)
+
+| Variable | Unit                               | Description                                                                      |
+|----------|------------------------------------|----------------------------------------------------------------------------------|
+| **time** | years                              | Year (dummy variable)                                                            |
+|**patch** | string                             | Unique patch identifier (arbitrary, but it must be consistent with the css file) |
+|**trk**   | integer                            | Disturbance type. Allowed classes are <ul><li> <b>-1</b>. Forest plantation</li><li> <b>0</b>. Pasture</li><li> <b>1</b>. Abandoned if [NL%IANTH_DISTURB=0](ED2IN-namelist#ed2in_ianth_disturb), or logging if [NL%IANTH_DISTURB=1](ED2IN-namelist#ed2in_ianth_disturb)</li><li> <b>2</b>. Tree fall</li><li> <b>3</b>. Burnt patch</li><li> <b>4</b>. Abandoned</li><li> <b>5</b>. Logged forest (felling)</li><li> <b>6</b>. Skid trails (felling)</li><li> <b>7</b>. Cropland </li></ul>       |
+|**age**   | years                              | Patch age since last disturbance                                                 |
+|**area**  | fraction                           | Fractional area represented by patch.  The sum of the areas of all patches within the same site must add 1. |
+|**water** | m<sup>3</sup> m<sup>-3</sup>       | Soil moisture (dummy variable)                                                   |
+|**fsc**   | KgC m<sup>-2</sup>                 | Fast soil carbon (below and above ground)                                        |
+|**stsc**  | KgC m<sup>-2</sup>                 | Structural soil carbon (below and above ground)                                  |
+|**stsl**  | KgL m<sup>-2</sup>                 | Structural soil lignin (below and above ground)                                  |
+|**ssc**   | KgC m<sup>-2</sup>                 | Slow soil carbon.  If [NL%DECOMP_SCHEME = 5](ED2IN-namelist#decomp_scheme), this will be partitioned amongst microbial, humified (slow) and passive pools |
+| **lai**  | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable)                       |
+|**msn**   | KgN m<sup>-2</sup>                 | Mineralized soil nitrogen                                                        |
+|**fsn**   | KgN m<sup>-2</sup>                 | Fast soil nitrogen (below and above ground)                                      |
+|**nep**   | kgC m<sup>-2</sup> yr<sup>-1</sup> | Net ecosystem productivity (dummy variable)                                      |
+|**gpp**   | kgC m<sup>-2</sup> yr<sup>-1</sup> | Gross primary productivity (dummy variable)                                      |
+|**rh**    | kgC m<sup>-2</sup> yr<sup>-1</sup> | Heterotrophic respiration (dummy variable)                                       |
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You can set them to zero, for example.
+
+### _Cohort_ file format (*.css)
+
+
+| Variable   | Unit     | Description                                                      |
+|------------|----------|------------------------------------------------------------------|
+| **time**   | years    | Year (dummy variable)                                            |
+| **patch**  | string   | Patch identifier (arbitrary, but it must be consistent with the pss file) |
+| **cohort** | string   | Cohort identifier (arbitrary, it must be unique within the same patch) |
+| **dbh**    | cm       | Stem diameter at breast height                                   |
+| **hite**   | m        | Tree height (dummy variable)                                     |
+| **pft**    | integer  | Plant Functional Type, consistent with [the default numbers](Plant-functional-types) or [the XML-defined PFTs](Model-parameters-and-xml-parameter-files) |
+| **n**      | plant (stem) m<sup>-2</sup> | Local (within-patch) stem density.            |
+| **bdead**  | KgC plant<sup>-1</sup>      | Biomass of structural carbon (dummy variable) |
+| **balive** | KgC plant<sup>-1</sup>      | Biomass of living tissues - leaf, fine root, sapwood, bark (dummy variable) |
+| **lai**    | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable) |
+
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
+
+
+## Files types and formats for [NL%IED_INIT_MODE=3](ED2IN-namelist#ed2in_ied_init_mode) (Currently not supported)
 
 
 ### _Site_ file format (*.site)
@@ -74,49 +119,7 @@ Dummy variables are legacy variables that are no longer needed by ED-2.  You can
 
 Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
 
-## Files types and formats for [NL%IED_INIT_MODE=6](ED2IN-namelist#ed2in_ied_init_mode)
 
-### _Patch_ file format (*.pss)
-
-| Variable | Unit                               | Description                                                                      |
-|----------|------------------------------------|----------------------------------------------------------------------------------|
-| **time** | years                              | Year (dummy variable)                                                            |
-|**patch** | string                             | Unique patch identifier (arbitrary, but it must be consistent with the css file) |
-|**trk**   | integer                            | Disturbance type. Allowed classes are <ul><li> <b>-1</b>. Forest plantation</li><li> <b>0</b>. Pasture</li><li> <b>1</b>. Abandoned if [NL%IANTH_DISTURB=0](ED2IN-namelist#ed2in_ianth_disturb), or logging if [NL%IANTH_DISTURB=1](ED2IN-namelist#ed2in_ianth_disturb)</li><li> <b>2</b>. Tree fall</li><li> <b>3</b>. Burnt patch</li><li> <b>4</b>. Abandoned</li><li> <b>5</b>. Logged forest (felling)</li><li> <b>6</b>. Skid trails (felling)</li><li> <b>7</b>. Cropland </li></ul>       |
-|**age**   | years                              | Patch age since last disturbance                                                 |
-|**area**  | fraction                           | Fractional area represented by patch.  The sum of the areas of all patches within the same site must add 1. |
-|**water** | m<sup>3</sup> m<sup>-3</sup>       | Soil moisture (dummy variable)                                                   |
-|**fsc**   | KgC m<sup>-2</sup>                 | Fast soil carbon (below and above ground)                                        |
-|**stsc**  | KgC m<sup>-2</sup>                 | Structural soil carbon (below and above ground)                                  |
-|**stsl**  | KgL m<sup>-2</sup>                 | Structural soil lignin (below and above ground)                                  |
-|**ssc**   | KgC m<sup>-2</sup>                 | Slow soil carbon.  If [NL%DECOMP_SCHEME = 5](ED2IN-namelist#decomp_scheme), this will be partitioned amongst microbial, humified (slow) and passive pools |
-| **lai**  | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable)                       |
-|**msn**   | KgN m<sup>-2</sup>                 | Mineralized soil nitrogen                                                        |
-|**fsn**   | KgN m<sup>-2</sup>                 | Fast soil nitrogen (below and above ground)                                      |
-|**nep**   | kgC m<sup>-2</sup> yr<sup>-1</sup> | Net ecosystem productivity (dummy variable)                                      |
-|**gpp**   | kgC m<sup>-2</sup> yr<sup>-1</sup> | Gross primary productivity (dummy variable)                                      |
-|**rh**    | kgC m<sup>-2</sup> yr<sup>-1</sup> | Heterotrophic respiration (dummy variable)                                       |
-
-Dummy variables are legacy variables that are no longer needed by ED-2.  You can set them to zero, for example.
-
-### _Cohort_ file format (*.css)
-
-
-| Variable   | Unit     | Description                                                      |
-|------------|----------|------------------------------------------------------------------|
-| **time**   | years    | Year (dummy variable)                                            |
-| **patch**  | string   | Patch identifier (arbitrary, but it must be consistent with the pss file) |
-| **cohort** | string   | Cohort identifier (arbitrary, it must be unique within the same patch) |
-| **dbh**    | cm       | Stem diameter at breast height                                   |
-| **hite**   | m        | Tree height (dummy variable)                                     |
-| **pft**    | integer  | Plant Functional Type, consistent with [the default numbers](Plant-functional-types) or [the XML-defined PFTs](Model-parameters-and-xml-parameter-files) |
-| **n**      | plant (stem) m<sup>-2</sup> | Local (within-patch) stem density.            |
-| **bdead**  | KgC plant<sup>-1</sup>      | Biomass of structural carbon (dummy variable) |
-| **balive** | KgC plant<sup>-1</sup>      | Biomass of living tissues - leaf, fine root, sapwood, bark (dummy variable) |
-| **lai**    | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable) |
-
-
-Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
 
 # Converting forest inventory data to pss/css files 
 
