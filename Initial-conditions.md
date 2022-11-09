@@ -11,6 +11,10 @@ In case you would like to resume a previous simulation, use ```NL%RUNTYPE='HISTO
 
 ### _Patch_ file format (*.pss)
 
+Below is the list of variables that must be provided in the pss file. The first line contains the header, and it is ignored.
+
+**Important**. The columns must be given in the same order as below. The code will not check the header.
+
 | Variable | Unit                               | Description                                                                      |
 |----------|------------------------------------|----------------------------------------------------------------------------------|
 | **time** | years                              | Year (dummy variable)                                                            |
@@ -34,6 +38,10 @@ Dummy variables are legacy variables that are no longer needed by ED-2.  You can
 
 ### _Cohort_ file format (*.css)
 
+
+Below is the list of variables that must be provided in the css file. The first line contains the header, and it is ignored.
+
+**Important**. The columns must be given in the same order as below. The code will not check the header.
 
 | Variable   | Unit     | Description                                                      |
 |------------|----------|------------------------------------------------------------------|
@@ -62,7 +70,9 @@ This file comes in two formats and file format is specified in the file header:
 ```
 nsites  <num> file_format <ff>
 ```
-Both file formats then contain a site attribute header line and then the following site attributes
+Both file formats then contain a site attribute header line and then the following site attributes.
+
+**Important**. The columns must be given in the same order as below. The code will not check the header.
 
 
 | Attribute    | Unit          | Description                                                        |
@@ -78,9 +88,11 @@ Both file formats then contain a site attribute header line and then the followi
 
 For file format #2 there is then an N x (N+1) adjacency matrix that is used in the runoff calculation.  For file format 1 the adjacency matrix is approximated based on the proportional abundance of each site and assuming a random distribution of sites.  File format #3 is like #1 but a soil class is specified for each soil layer rather than one class for all layers.  The adjacency matrix has N+1 columns because the last column is the transition to the water patch.
 
+
 ### _Patch_ file format (*.pss)
 
-The patch file is a space delimited ASCII file, that describe patch-level properties such are the are and the soil carbon and nitrogen stocks.   
+The patch file is a space delimited ASCII file, that describe patch-level properties such are the are and the soil carbon and nitrogen stocks. The first line contains the header, and it is ignored. 
+**Important**. The columns must be given in the same order as below. The code will not check the header.
 
 | Variable | Units                        | Description                                                                                    |
 |----------|------------------------------|------------------------------------------------------------------------------------------------|
@@ -103,6 +115,10 @@ Dummy variables are legacy variables that are no longer needed by ED-2.  You can
 
 
 ### _Cohort_ file format (*.css)
+
+Below is the list of variables that must be provided in the css file. The first line contains the header, and it is ignored.
+
+**Important**. The columns must be given in the same order as below. The code will not check the header.
 
 | Variable   | Unit     | Description                                                      |
 |------------|----------|------------------------------------------------------------------|
