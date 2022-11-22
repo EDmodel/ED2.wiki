@@ -174,7 +174,7 @@ You must also edit the first few lines of the ```make_bioinit.r``` script, speci
 | **min.dbh.allplot** | Minimum DBH (cm) for trees to be measured in the entire plot. |
 | **fast.soil.c** | Carbon stocks in the fast (metabolic litter + microbial) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
 | **struct.soil.c** | Carbon stocks in the structural (woody debris) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
-| **struct.soil.l** | Lignin stocks in the structural (woody debris) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
+| **struct.soil.l** | Lignin stocks in the structural (woody debris) soil carbon (kg<sub>L</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
 | **fast.soil.c** | Carbon stocks in the slow (humified + passive) soil carbon (kg<sub>C</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
 | **min.soil.n** | Nitrogen stocks in the mineralised pool (kg<sub>N</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
 | **fast.soil.c** | Nitrogen stocks in the fast (metabolic litter + microbial) soil pool (kg<sub>N</sub> m<sup>-2</sup>).  Currently the same value is used for all plots. |
