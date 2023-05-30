@@ -5,11 +5,41 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ***
 
+## 2023
+
+**Schneider FD, Longo M, Paul-Limoges E, Scholl VM, Schmid B, Morsdorf F, Pavlick RP, Schaepman ME, Schimel DS , Moorcroft PR. 2023.** Remote sensing-based forest modeling reveals positive effects of functional diversity on productivity at local spatial scale. _J. Geophys. Res.-Biogeosci._, doi:[10.1029/2023JG007421](https://dx.doi.org/10.1029/2023JG007421), advance online publication.
+
+**Vieira LCdS, Manzi AO, Silva VdP, Satyamurty P, Dantas VdA, Santos AdS. 2023.** Impacts of scenarios RCP4.5 and RCP8.5 on plant physiology in Tapajos National Forest in the Brazilian Amazon using the ED2.2 model. _Acta Amaz._ **53**: 73–83. doi:[10.1590/1809-4392202103184](https://dx.doi.org/10.1590/1809-4392202103184).
+
+## 2022
+
+**Antonarakis AS, Bogan SA, Goulden ML, Moorcroft PR. 2022.** Impacts of the 2012–2015 Californian drought on carbon, water and energy fluxes in the Californian Sierras: Results from an imaging spectrometry-constrained terrestrial biosphere model. _Glob. Change Biol._ **28**: 1823–1852. doi:[10.1111/gcb.15995](https://dx.doi.org/10.1111/gcb.15995).
+
+**Hanbury-Brown AR, Powell TL, Muller-Landau HC, Wright SJ , Kueppers LM. 2022.** Simulating environmentally-sensitive tree recruitment in vegetation demographic models. _New Phytol._ **235**: 78–93. doi:[10.1111/nph.18059](https://dx.doi.org/10.1111/nph.18059).
+
+**Kim J, Kim Y, Kim J, Cho K, Hong J, Hong JW, Jo S, Park C , Chun JH. 2022.** A transiting temperate-subtropical mixed forest: carbon cycle projection and uncertainty. _Environ. Res. Lett._ **17**: 094010. doi:[10.1088/1748-9326/ac87c0](https://dx.doi.org/10.1088/1748-9326/ac87c0).
+
+**Larson EJL, Schiferl LD, Commane R, Munger JW, Trugman AT, Ise T, Euskirchen ES, Wofsy S, Moorcroft PR. 2022.** The changing carbon balance of tundra ecosystems: results from a vertically-resolved peatland biosphere model. _Environ. Res. Lett._ **17**: 014019. doi:[10.1088/1748-9326/ac4070](https://dx.doi.org/10.1088/1748-9326/ac4070).
+
+**Meunier F, Verbruggen W, Verbeeck H, Peaucelle M. 2022.** Low sensitivity of three terrestrial biosphere models to soil texture over the South American tropics. _Geosci. Model Dev._ **15**: 7573–7591. doi:[10.5194/gmd-15-7573-2022](https://dx.doi.org/10.5194/gmd-15-7573-2022).
+
+**Schwartz NB, Medvigy D, Tijerin J, Pérez-Aviles D, Rivera-Polanco D, Pereira D, Vargas G. G, Werden L, Du D, Arnold L _et al._ 2022.** Intra-annual variation in microclimatic conditions in relation to vegetation type and structure in two tropical dry forests undergoing secondary succession. _Forest Ecol. Manag._ **511**: 120132. doi:[10.1016/j.foreco.2022.120132](https://dx.doi.org/10.1016/j.foreco.2022.120132).
+
+**Xie M, Zhu Y, Liu S, Deng D, Zhu L, Zhao M , Wang Z. 2022.** Simulating the impacts of drought and warming in summer and autumn on the productivity of subtropical coniferous forests. _Forests_ **13**: 2147. doi:[10.3390/f13122147](https://dx.doi.org/10.3390/f13122147).
+
+**Zhang J, Bras RL, Longo M , Heartsill Scalley T. 2022.** Future hurricanes will increase palm abundance and decrease aboveground biomass in a tropical forest. _Geophys. Res. Lett._ **49**: e2022GL100090. doi:[10.1029/2022GL100090](https://dx.doi.org/10.1029/2022GL100090).
+
+**Zhang J, Bras RL, Longo M , Heartsill Scalley T. 2022.** The impact of hurricane disturbances on a tropical forest: Implementing a palm plant functional type and hurricane disturbance module in ed2-hudi v1.0. _Geosci. Model Dev._ **15**: 5107–5126. doi:[10.5194/gmd-15-5107-2022](https://dx.doi.org/10.5194/gmd-15-5107-2022).
+
 ## 2021
 
 **Dashti H, Pandit K, Glenn NF, Shinneman DJ, Flerchinger GN, Hudak AT, de Graaf MA, Flores A, Ustin S, Ilangakoon N _et al._ 2021.** Performance of the ecosystem demography model (EDv2.2) in simulating gross primary production capacity and activity in a dryland study area. _Agric. For. Meteorol._ **297**: 108270. doi:[10.1016/j.agrformet.2020.108270](https://dx.doi.org/10.1016/j.agrformet.2020.108270).
 
+**Kim J, Kim Y, Zona D, Oechel W, Park SJ, Lee BY, Yi Y, Erb A , Schaaf CL. 2021.** Carbon response of tundra ecosystems to advancing greenup and snowmelt in Alaska. _Nat. Commun._ **12**: 6879. doi:[10.1038/s41467-021-26876-7](https://dx.doi.org/10.1038/s41467-021-26876-7).
+
 **Meunier F, Verbeeck H, Cowdery EM, Schnitzer SA, Smith Martin CM, Powers J, Xu X, Slot M, De Deurwaerder H, Detto M _et al._ 2021.** Unraveling the relative role of light and water competition between lianas and trees in tropical forests: a vegetation model analysis. _J. Ecol._ **109**: 519–540. doi:[10.1111/1365-2745.13540](https://dx.doi.org/10.1111/1365-2745.13540).
+
+**Restrepo-Coupe N, Albert LP, Longo M, Baker I, Levine NM, Mercado LM, de Arau ́jo AC, Christoffersen BO, Costa MH, Fitzjarrald DR _et al._ 2021.** Understanding water and energy fluxes in the Amazonia: Lessons from an observation-model intercomparison. _Glob. Change Biol._ **27**: 1802–1819. doi:[10.1111/gcb.15555](https://dx.doi.org/10.1111/gcb.15555).
 
 **Xu X, Konings AG, Longo M, Feldman A, Xu L, Saatchi S, Wu D, Wu J , Moorcroft P. 2021.** Leaf surface water, not plant water stress, drives diurnal variation in tropical forest canopy water content. _New Phytol._ doi:[10.1111/nph.17254](https://nph.onlinelibrary.wiley.com/doi/abs/10.1111/nph.17254), _in press_.
 
