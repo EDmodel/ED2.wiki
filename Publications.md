@@ -7,7 +7,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2023
 
-**Schneider FD, Longo M, Paul-Limoges E, Scholl VM, Schmid B, Morsdorf F, Pavlick RP, Schaepman ME, Schimel DS , Moorcroft PR. 2023.** Remote sensing-based forest modeling reveals positive effects of functional diversity on productivity at local spatial scale. _J. Geophys. Res.-Biogeosci._, doi:[10.1029/2023JG007421](https://dx.doi.org/10.1029/2023JG007421), advance online publication.
+**Schneider FD, Longo M, Paul-Limoges E, Scholl VM, Schmid B, Morsdorf F, Pavlick RP, Schaepman ME, Schimel DS, Moorcroft PR. 2023.** Remote sensing-based forest modeling reveals positive effects of functional diversity on productivity at local spatial scale. _J. Geophys. Res.-Biogeosci._ **128**: e2023JG007421. doi:[10.1029/2023JG007421](https://dx.doi.org/10.1029/2023JG007421).
 
 **Vieira LCdS, Manzi AO, Silva VdP, Satyamurty P, Dantas VdA, Santos AdS. 2023.** Impacts of scenarios RCP4.5 and RCP8.5 on plant physiology in Tapajos National Forest in the Brazilian Amazon using the ED2.2 model. _Acta Amaz._ **53**: 73–83. doi:[10.1590/1809-4392202103184](https://dx.doi.org/10.1590/1809-4392202103184).
 
