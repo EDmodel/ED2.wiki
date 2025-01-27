@@ -280,7 +280,7 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 *<b>1</b> — Read in soil textural class from the files set in NL%SOIL_DATABASE.
 *<b>2</b> — Assign either the value set by NL%NSLCON (see below) or define soil texture from NL%SLXSAND and NL%SLXCLAY.
 |-
-|NL%ISLCOLFLG
+|<div name="ed2in_islclflg"></div>NL%ISLCOLFLG
 |This controls how to initialise soil colour.  This must be a list with NL%N_ED_REGION+NL%N_POI elements.  The first NL%N_ED_REGION elements correspond to each gridded domain (from first to last).  Elements between NL%N_ED_REGION+1 and NL%N_ED_REGION+NL%N_POI correspond to the polygons of interest (from 1 to NL%N_POI).  Options are:
 * 1 - Read in soil colour class from the files set in NL%SLCOL_DATABASE (see below).
 * 2 - Assign either the value set by NL%ISOILCOL (see below). 
@@ -305,8 +305,10 @@ For example, in case you don't want any site output, set NL%IADD_SITE_MEANS to 0
 * 16 - Clayey sand
 * 17 - Clayey silt
 |-
-|NL%ISOILCOL
-|LEAF-3 and ED-2 soil color classes that the model will use when ISOILFLG is set to 2. Allowed values are 1 to 21. 1 to 20 are soil color class values with 1 being lightest and 20 darkest. Soil type 21 is a special case that uses the albedo method that used to be the default in ED-2.1.  
+|<div name="ed2in_isoilcol"></div>NL%ISOILCOL
+|ED-2 soil color classes that the model will use when ISOILFLG is set to 2. Allowed values are 1 to 21. 1 to 20 are soil color class values with 1 being lightest and 20 darkest. Soil type 21 is a special case that uses the albedo method that used to be the default in ED-2.1.  
+
+
 |-
 |NL%SLXCLAY
 |<div name="ed2in_slxclay"></div>If all NL%ISOILFLG are set to 2, then SLXCLAY may be used to compute the soil properties instead of using one the pre-defined classes. If the number given is between 0 and 1, then SLXCLAY is the fraction of clay in the soil. Values outside the range 0-1 means that the user do not want to specify the fraction and use the pre-defined class set by NL%NSLCON.
@@ -346,7 +348,7 @@ Values can be fraction, in which case they will be linearly interpolated between
 |NL%SOIL_DATABASE
 |<div name="ed2in_soil_database"></div> Character string and prefix for the database files that contain soil textural class data. This is used only when NL%ISOILFLG is set to 1.
 |-
-|NL%SLCOL_DATABASE
+|<div name="ed2in_slcol_database"></div>NL%SLCOL_DATABASE
 |Character string and prefix for the database files that contain soil colour data.  This is used only when NL%ISLCOLFLG is set to 1.
 |-
 |NL%LU_DATABASE
