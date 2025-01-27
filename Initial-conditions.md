@@ -1,10 +1,13 @@
 # Vegetation Initialization
 
-The initialization of vegetation structure in the ED-2.2 model requires that the user define, for each polygon, the attributes of the hierarchy of sites, patches, and cohorts.  It is usually relatively easy to convert plot census information into vegetation files by assuming each plot corresponds to a patch and each tree in a patch corresponds to a cohort.  It may be necessary to break large plots or mapped stands into subplots. The following sections explain the structure on how to build these files.  In order to use these files to initialize the model, the user must set [NL%IED_INIT_MODE](ED2IN-namelist#ed2in_ied_init_mode) to 6. This option does not allow representing multiple sites.  There is a legacy option with multiple sites for running with TOPMODEL (NL%IED_INIT_MODE=3), but TOPMODEL is no longer supported and may require code development and debugging to successfully run. 
+The initialization of vegetation structure in the ED-2.2 model requires that the user define, for each polygon, the attributes of the hierarchy of sites, patches, and cohorts.  It is usually relatively easy to convert plot census information into vegetation files by assuming each plot corresponds to a patch and each tree in a patch corresponds to a cohort.  It may be necessary to break large plots or mapped stands into subplots. The following sections explain the structure on how to build these files.  In order to use these files to initialize the model, the user must set [NL%IED_INIT_MODE = 6](ED2IN-namelist#ed2in_ied_init_mode). This option does not allow representing multiple sites. If users want to have multiple sites, they should follow instructions on how to set [NL%IED_INIT_MODE = 8](ED2IN-namelist#ed2in_ied_init_mode). 
 
-In case you would like to retrieve the forest structure from a previous ED-2.1 or ED-2.2 simulation, the user may set [NL%IED_INIT_MODE=5](ED2IN-namelist#ed2in_ied_init_mode) in ED2IN. **Important**: this will only set the forest structure from the previous simulation, but otherwise it will start a new simulation (e.g. soil moisture, vegetation temperature will use the typical initial conditions).  
+In case users would like to retrieve the forest structure from a previous ED-2.1 or ED-2.2 simulation, they may set [NL%IED_INIT_MODE=5](ED2IN-namelist#ed2in_ied_init_mode) in ED2IN. **Important**: this will only set the forest structure from the previous simulation, but otherwise it will start a new simulation (e.g. soil moisture, vegetation temperature will use the typical initial conditions).  
 
-In case you would like to resume a previous simulation, use ```NL%RUNTYPE='HISTORY'``` in [ED2IN](ED2IN-namelist).  This will read every variable in the history file, and continue the simulation.  <b>Important</b>: this option is intended to be used within the same version of the code (i.e. same Github commit): for example, you may want to use this option to resume a simulation interrupted due to a power outage.  We strongly discourage setting ```NL%RUNTYPE='HISTORY'``` with a new commit and providing history files from an older commit.  
+There is a legacy option with multiple sites for running with TOPMODEL ([NL%IED_INIT_MODE=3](ED2IN-namelist#ed2in_ied_init_mode)), but TOPMODEL is no longer supported and may require code development and debugging to successfully run. <b>Users are advised to not set [NL%IED_INIT_MODE=3](ED2IN-namelist#ed2in_ied_init_mode) unless they are re-implementing TOPMODEL</b>.
+
+In case users would like to resume a previous simulation, they must set ```NL%RUNTYPE='HISTORY'``` in [ED2IN](ED2IN-namelist).  This will read every variable in the history file, and continue the simulation.  <b>Important</b>: this option is intended to be used within the same version of the code (i.e. same Github commit): for example, you may want to use this option to resume a simulation interrupted due to a power outage.  <b>We strongly discourage setting ```NL%RUNTYPE='HISTORY'``` with a new commit and providing history files from an older commit.</b>  
+
 
 
 ## Files types and formats for [NL%IED_INIT_MODE=6](ED2IN-namelist#ed2in_ied_init_mode)
@@ -60,6 +63,96 @@ Below is the list of variables that must be provided in the css file. The first 
 Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
 
 
+## Files types and formats for [NL%IED_INIT_MODE=8](ED2IN-namelist#ed2in_ied_init_mode)
+
+### _Site_ file format (*.sss)
+
+Below is the list of variables that must be provided in the sss file. The first line contains the header, and it is ignored.
+
+**Important**. The columns must be given in the same order as below. The code will not check the header.
+
+| Variable    | Unit                      | Description                                                                               |
+|-------------|---------------------------|-------------------------------------------------------------------------------------------|
+| **time**    | years                     | Year (ignored by ED2)                                                                     |
+| **site**    | string                    | Unique site identifier (it must be consistent with pss/css files).                        |
+| **area**    | fraction                  | Fractional area represented by site.  The sum of the areas of all patches within the same site must add 1.                                                                                                                      |
+| **depth**   | m                         | Soil depth to bedrock.                                                                    |
+| **nscol**   | integer                   | Soil colour, see the [Soil colour](Initial-conditions#soil_colour) section below          |
+| **ntext**   | integer                   | Soil texture class. (ignored by ED2)                                                      |
+| **sand**    | fraction                  | Sand fraction. Make sure that sand + clay < 1                                             |
+| **clay**    | fraction                  | Clay fraction. Make sure that sand + clay < 1                                             |
+| **slsoc**   | kg kg<sup>&minus;1</sup>  | Mass fraction of soil organic carbon                                                      |
+| **slph**    | 0-14                      | Soil potential of hydrogen (pH)                                                           |
+| **slcec**   | mol kg<sup>&minus;1</sup> | Cation exchange capacity                                                                  |
+| **sldbd**   | kg m<sup>&minus;3</sup>   | Dry bulk density                                                                          |
+| *elevation* | m                         | Terrain elevation (not used, may eventually be used with TOPMODEL)                        |
+| **slope**   | degrees                   | Terrain slope (not used, may eventually be used with TOPMODEL)                            |
+| **aspect**  | degrees                   | Terrain aspect (not used, may eventually be used with TOPMODEL)                           |
+| **TCI**     | dimensionless             | Topography convergence index ([Bevin and Kirkby, 1979](https://dx.doi.org/10.1080/02626667909491834))                                                                                      |
+| **moist_f** | m<sup>&minus;1</sup>      | Rate of exponential decay of soil conductance with depth (not used, may eventually be used with TOPMODEL)                                                                                                                        |
+| **moist_w** | dimensionless             | Soil wetness index (not used, may eventually be used with TOPMODEL)                       |
+
+Variables that are ignored by ED2 must be present, but do not need to have exact values (i.e., it is fine to set them to zero). However, it is best if they are filled with actual information for clarity.
+
+
+### _Patch_ file format (*.pss)
+
+Below is the list of variables that must be provided in the pss file. The first line contains the header, and it is ignored.
+
+**Important**. The columns must be given in the same order as below. The code will not check the header.
+
+| Variable  | Unit                                           | Description                                                          |
+|-----------|------------------------------------------------|----------------------------------------------------------------------|
+| **time**  | years                                          | Year (ignored by ED2)                                                |
+| **site**  | string                                         | Unique site identifier (it must be consistent with sss/css files)    |
+| **patch** | string                                         | Unique patch identifier (it must be consistent with sss/css files)   |
+| **dtype** | integer                                        | Disturbance type. Allowed classes are <ul><li> <b>1</b>. Pasture</li><li> <b>2</b>. Forest plantation</li><li> <b>3</b>. Tree fall</li><li> <b>4</b>. Burnt patch</li><li> <b>5</b>. Abandoned managed land</li><li> <b>6</b>. Logged forest (felling)</li><li> <b>7</b>. Skid trails (felling)</li><li> <b>8</b>. Cropland </li></ul>              |
+| **age**   | years                                          | Patch age since last disturbance                                     |
+| **area**  | fraction                                       | Fractional area represented by patch.  The sum of the areas of all patches within the same site must add 1.                             |
+| **fgc**   | KgC m<sup>-2</sup>                             | Fast soil carbon (above ground)                                      |
+| **fsc**   | KgC m<sup>-2</sup>                             | Fast soil carbon (below ground)                                      |
+| **stgc**  | KgC m<sup>-2</sup>                             | Structural soil carbon (above ground)                                |
+| **stgl**  | KgL m<sup>-2</sup>                             | Structural soil lignin (above ground)                                |
+| **stsc**  | KgC m<sup>-2</sup>                             | Structural soil carbon (below ground)                                |
+| **stsl**  | KgL m<sup>-2</sup>                             | Structural soil lignin (below ground)                                |
+| **msc**   | KgC m<sup>-2</sup>                             | Microbial soil carbon.  If [NL%DECOMP_SCHEME ≠ 5](ED2IN-namelist#decomp_scheme), this will be combined with humified (slow) and passive (very slow) pools                                   |
+| **ssc**   | KgC m<sup>-2</sup>                             | Humified (slow) soil carbon.  If [NL%DECOMP_SCHEME ≠ 5](ED2IN-namelist#decomp_scheme), this will be combined with microbial and passive (very slow) pools                                         |
+| **psc**   | KgC m<sup>-2</sup>                             | Passive (very slow) soil carbon.  If [NL%DECOMP_SCHEME ≠ 5](ED2IN-namelist#decomp_scheme), this will be combined with microbial and humified (slow) pools                                             |
+| **fsn**   | KgN m<sup>-2</sup>                             | Fast soil nitrogen (below and above ground)                          |
+| **msn**   | KgN m<sup>-2</sup>                             | Mineralised soil nitrogen                                            |
+| **npl**   | plant (stem)  m<sub>Ground</sub><sup>-2</sup>  | Total stem number density (ignored by ED2, useful for checking)      |
+| **agb**   | kgC m<sub>Ground</sub><sup>-2</sup>            | Aboveground biomass carbon density (ignored by ED2)                  |
+| **bsa**   | cm<sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Basal area (ignored by ED2)                                          |
+| **lai**   | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (ignored by ED2)                       |
+
+Variables that are ignored by ED2 must be present, but do not need to have exact values (i.e., it is fine to set them to zero). However, it is best if they are filled with actual information for clarity.
+
+### _Cohort_ file format (*.css)
+
+
+Below is the list of variables that must be provided in the css file. The first line contains the header, and it is ignored.
+
+**Important**. The columns must be given in the same order as below. The code will not check the header.
+
+| Variable   | Unit     | Description                                                      |
+|------------|----------|------------------------------------------------------------------|
+| **time**   | years    | Year (ignored by ED2)                                            |
+| **site**   | string   | Patch identifier (it must be consistent with sss/pss files) |
+| **patch**  | string   | Patch identifier (it must be consistent with sss/pss files) |
+| **cohort** | string   | Cohort identifier (arbitrary, it must be unique within the same patch) |
+| **dbh**    | cm       | Stem diameter at breast height                                   |
+| **height** | m        | Tree height (ignored by ED2)                                     |
+| **pft**    | integer  | Plant Functional Type, consistent with [the default numbers](Plant-functional-types) or [the XML-defined PFTs](Model-parameters-and-xml-parameter-files) |
+| **nplant** | plant (stem) m<sup>-2</sup> | Local (within-patch) stem density.            |
+| **bdead**  | KgC plant<sup>-1</sup>      | Biomass of structural carbon (dummy variable) |
+| **balive** | KgC plant<sup>-1</sup>      | Biomass of living tissues - leaf, fine root, sapwood, bark (dummy variable) |
+| **lai**    | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable) |
+
+
+Dummy variables are legacy variables that are no longer needed by ED-2.  You may want to include the values to keep things consistent, but otherwise, you may set them to zero.
+
+
+
 ## Files types and formats for [NL%IED_INIT_MODE=3](ED2IN-namelist#ed2in_ied_init_mode) (Currently not supported)
 
 
@@ -83,7 +176,7 @@ Both file formats then contain a site attribute header line and then the followi
 | **elev**     | m             | Elevation                                                          |
 | **slope**    | degrees       | Slope                                                              |
 | **aspect**   | degrees       | Aspect                                                             |
-| **soil**     | 1-17          | Soil class (see [NL%NSLCON](ED2IN-Namelist#ed2in_nslcon) in ED2IN) |
+| **soil**     | 1-17          | Soil class (see the [Soil texture](Initial-conditions#soil_texture) below) |
 
 
 For file format #2 there is then an N x (N+1) adjacency matrix that is used in the runoff calculation.  For file format 1 the adjacency matrix is approximated based on the proportional abundance of each site and assuming a random distribution of sites.  File format #3 is like #1 but a soil class is specified for each soil layer rather than one class for all layers.  The adjacency matrix has N+1 columns because the last column is the transition to the water patch.
@@ -183,7 +276,7 @@ You must also edit the first few lines of the ```make_bioinit.r``` script, speci
 
 # Soil characteristics
 
-## Soil texture
+## Soil texture <div name="soil_texture"></div> 
 
 Soil texture is used to determine various hydraulic and thermal parameters in ED2.  The canonical soil texture types in ED2 represent the entire range of silt, clay, and sand fractions, and closely follows the [USDA texture classification](https://www.nrcs.usda.gov/wps/portal/nrcs/detail/soils/survey/?cid=nrcs142p2_054167) but with further division of clayey soils that are frequently found in tropical regions.<img src="https://github.com/mpaiao/ED2_figures/blob/main/soils_ed22.png" width="300" style="float: right;">
 
@@ -217,11 +310,48 @@ Soil texture can be initialised in a few different ways in ED2:
 
 Currently the three approaches assume constant soil texture classes across all layers.  There is ongoing efforts to allow heterogeneous textures and this may change in the future.   Also, note that if you use the [van Genuchten (1980)](https://dx.doi.org/10.2136/sssaj1980.03615995004400050002x) based parametrisation ([NL%SOIL_HYDRO_SCHEME=2](ED2IN-namelist#ed2in_soil_hydro_scheme)), you must specify additional properties, namely: soil organic content ([NL%SLSOC](ED2IN-namelist#ed2in_slsoc)), soil pH ([NL%SLPH](ED2IN-namelist#ed2in_slph)), soil cation exchange capacity (([NL%SLCEC](ED2IN-namelist#ed2in_slcec))), and dry bulk density (([NL%SLDBD](ED2IN-namelist#ed2in_sldbd))).  If unsure, you can obtain estimates from [SoilGrids](https://soilgrids.org), but currently the model cannot read gridded data for these properties. 
 
+
+## Soil colour <div name="soil_colour"></div> 
+
+Soil colour controls the soil albedo values along soil moisture variability, going from residual moisture (Dry) to porosity (Saturated). Possible classes, and the corresponding albedo under dry and saturated conditions are defined in the table below:
+
+| [NL%ISOILCOL](ED2IN-Namelist#ed2in_isoilcol) | PAR<sub>Dry</sub> | NIR<sub>Dry</sub> | PAR<sub>Dry</sub> | NIR<sub>Sat</sub> |
+|----------------------------------------------|-------------------|-------------------|-------------------|-------------------|
+|                                            1 |              0.36 |              0.61 |              0.25 |              0.50 |
+|                                            2 |              0.34 |              0.57 |              0.23 |              0.46 |
+|                                            3 |              0.32 |              0.53 |              0.21 |              0.42 |
+|                                            4 |              0.31 |              0.51 |              0.20 |              0.40 |
+|                                            5 |              0.30 |              0.49 |              0.19 |              0.38 |
+|                                            6 |              0.29 |              0.48 |              0.18 |              0.36 |
+|                                            7 |              0.28 |              0.45 |              0.17 |              0.34 |
+|                                            8 |              0.27 |              0.43 |              0.16 |              0.32 |
+|                                            9 |              0.26 |              0.41 |              0.15 |              0.30 |
+|                                           10 |              0.25 |              0.39 |              0.14 |              0.28 |
+|                                           11 |              0.24 |              0.37 |              0.13 |              0.26 |
+|                                           12 |              0.23 |              0.35 |              0.12 |              0.24 |
+|                                           13 |              0.22 |              0.33 |              0.11 |              0.22 |
+|                                           14 |              0.20 |              0.31 |              0.10 |              0.20 |
+|                                           15 |              0.18 |              0.29 |              0.09 |              0.18 |
+|                                           16 |              0.16 |              0.27 |              0.08 |              0.16 |
+|                                           17 |              0.14 |              0.25 |              0.07 |              0.14 |
+|                                           18 |              0.12 |              0.23 |              0.06 |              0.12 |
+|                                           19 |              0.10 |              0.21 |              0.05 |              0.10 |
+|                                           20 |              0.08 |              0.16 |              0.04 |              0.08 |
+|                                           21 |              0.31 |              0.31 |              0.14 |              0.14 |
+
+For classes 1-20, the scaling from dry to wet soil moisture conditions follow the CLM-4.0 approach (predictor is soil moisture in m<sup>3</sup> m<sup>&minus;3</sup>. For class 21, the scaling uses the original ED-2.1 approach (predictor is soil moisture relative to porosity).
+
+Soil colour can be initialised in a few different ways in ED2:
+* **Read from existing soil colour data bases**.  To do this, you must set [NL%ISLCOLFLG=1](ED2IN-namelist#ed2in_islcolflg) and provide the path to the collection of gridded colour files (in HDF5 format) in [NL%SLCOL_DATABASE](ED2IN-namelist#ed2in_slcol_database). 
+* **Specify the soil texture class for all polygons**. To do this, set [NL% ISLCOLFLG =2](ED2IN-namelist#ed2in_islcolflg), and set [NL%ISOILCOL](ED2IN-namelist#ed2in_isoilcol) to the intended colour class.
+
 ## Soil depth
 
 Soil depth to bedrock controls the maximum rooting depth of plants and can be an important abiotic constraint.  In ED2, there are a few different ways to specify the depth:
 * For single polygon runs, it is possible to specify the soil layers in ED2IN (variable [NL%SLZ](ED2IN-namelist#ed2in_slz)) down to the depth to bedrock or the maximum rooting depth in the case of very deep soils. In both cases, it is advisable to also set the bottom soil boundary conditions accordingly (variables [NL%ISOILBC](ED2IN-namelist#ed2in_isoilbc) and [NL%SLDRAIN](ED2IN-namelist#ed2in_sldrain) in ED2IN).
 * For regional simulations, or to avoid adjusting the soil layers for each polygon of interest, it is possible to read soil depth through gridded data bases.  In this case, set [NL%ISOILDEPTHFLG=2](ED2IN-namelist#ed2in_isoildepthflg) and provide the path and prefix of gridded data in [NL%SOILDEPTH_DB=2](ED2IN-namelist#ed2in_soildepth_db) in ED2IN.  The gridded data set must be provided in HDF5 format; in case you have gridded soil depth data (e.g., from [SoilGrids](https://soilgrids.org)) and would like to convert the data to HDF5, consider using the R scripts available [here](https://github.com/mpaiao/ED2_Support_Files/tree/master/soil_data_processing). 
+
+## Soil color
 
 ## Soil temperature and soil moisture
 
