@@ -351,8 +351,6 @@ Soil depth to bedrock controls the maximum rooting depth of plants and can be an
 * For single polygon runs, it is possible to specify the soil layers in ED2IN (variable [NL%SLZ](ED2IN-namelist#ed2in_slz)) down to the depth to bedrock or the maximum rooting depth in the case of very deep soils. In both cases, it is advisable to also set the bottom soil boundary conditions accordingly (variables [NL%ISOILBC](ED2IN-namelist#ed2in_isoilbc) and [NL%SLDRAIN](ED2IN-namelist#ed2in_sldrain) in ED2IN).
 * For regional simulations, or to avoid adjusting the soil layers for each polygon of interest, it is possible to read soil depth through gridded data bases.  In this case, set [NL%ISOILDEPTHFLG=2](ED2IN-namelist#ed2in_isoildepthflg) and provide the path and prefix of gridded data in [NL%SOILDEPTH_DB=2](ED2IN-namelist#ed2in_soildepth_db) in ED2IN.  The gridded data set must be provided in HDF5 format; in case you have gridded soil depth data (e.g., from [SoilGrids](https://soilgrids.org)) and would like to convert the data to HDF5, consider using the R scripts available [here](https://github.com/mpaiao/ED2_Support_Files/tree/master/soil_data_processing). 
 
-## Soil color
-
 ## Soil temperature and soil moisture
 
 There are a number of ways for the user to prescribe the initial soil temperature, and soil moisture content.  These are controlled by the ED2IN setting ISTWFLG:
