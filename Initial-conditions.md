@@ -146,6 +146,7 @@ Below is the list of variables that must be provided in the css file. The first 
 | **nplant** | plant (stem) m<sup>-2</sup> | Local (within-patch) stem density.            |
 | **bdead**  | KgC plant<sup>-1</sup>      | Biomass of structural carbon (dummy variable) |
 | **balive** | KgC plant<sup>-1</sup>      | Biomass of living tissues - leaf, fine root, sapwood, bark (dummy variable) |
+| **agb**    | KgC plant<sup>-1</sup>      | Aboveground biomass (dummy variable) |
 | **lai**    | m<sub>Leaf</sub><sup>2</sup> m<sub>Ground</sub><sup>-2</sup> | Leaf area index (dummy variable) |
 
 
