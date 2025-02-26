@@ -82,7 +82,7 @@ Below is the list of variables that must be provided in the sss file. The first 
 | **sand**    | fraction                  | Sand fraction. Make sure that sand + clay < 1                                             |
 | **clay**    | fraction                  | Clay fraction. Make sure that sand + clay < 1                                             |
 | **slsoc**   | kg kg<sup>&minus;1</sup>  | Mass fraction of soil organic carbon                                                      |
-| **slph**    | 0-14                      | Soil potential of hydrogen (pH)                                                           |
+| **slph**    | pH                        | Soil acidity                                                                              |
 | **slcec**   | mol kg<sup>&minus;1</sup> | Cation exchange capacity                                                                  |
 | **sldbd**   | kg m<sup>&minus;3</sup>   | Dry bulk density                                                                          |
 | *elevation* | m                         | Terrain elevation (not used, may eventually be used with TOPMODEL)                        |
