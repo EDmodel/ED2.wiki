@@ -73,7 +73,6 @@ Below is the list of variables that must be provided in the sss file. The first 
 
 | Variable    | Unit                      | Description                                                                               |
 |-------------|---------------------------|-------------------------------------------------------------------------------------------|
-| **time**    | years                     | Year (ignored by ED2)                                                                     |
 | **site**    | string                    | Unique site identifier (it must be consistent with pss/css files).                        |
 | **area**    | fraction                  | Fractional area represented by site.  The sum of the areas of all patches within the same site must add 1.                                                                                                                      |
 | **depth**   | m                         | Soil depth to bedrock.                                                                    |
