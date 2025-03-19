@@ -176,24 +176,29 @@ To impose anthropogenic land use change in ED-2, you must provide ASCII files wi
 
 The land use transition file should look like the following:
 ```
-WEST.LONGITUDE = -52.500
-EAST.LONGITUDE = -52.000
-SOUTH.LATITUDE = -1.000
-NORTH.LATITUDE = -0.500
-BLOCK.AREA     = 3090800389.4662
-FIRST.LUYEAR   = 1500
-LAST.LUYEAR    = 2099
-N.PFT.HARVEST  = 13
-HARVEST.PFT    = 2 3 4 6 7 8 9 10 11 12 13 14 15
-MINDBH.SLOG    = 50 50 50 0 0 0 0 0 0 50 50 50 50
-HARVPROB.SLOG  = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
-MINDBH.FPLT    = 50 50 50 0 0 0 0 0 0 50 50 50 50
-HARVPROB.FPLT  = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
-year cp pc pv vp vc cv sc cs sp ps vs sbh f_sbh vbh f_vbh sbh2 f_sbh2 vbh2 f_vbh2
-2019 0.000411 0.000000 0 0.009455 0.000030 0 0 0.000030 0 0.004355 0.000000 1.787300e+07 0.000794        0.0 0.000000 0 0 0 0
-2020 0.000000 0.001769 0 0.004306 0.000030 0 0 0.000030 0 0.008779 0.000000 1.811700e+07 0.000804        0.0 0.000000 0 0 0 0
-2021 0.000000 0.001769 0 0.003890 0.000148 0 0 0.000148 0 0.008363 0.000000 1.818400e+07 0.000807        0.0 0.000000 0 0 0 0
-2022 0.000000 0.001769 0 0.003474 0.000266 0 0 0.000266 0 0.007947 0.000000 1.825100e+07 0.000824        0.0 0.000000 0 0 0 0
+WEST.LONGITUDE   = -52.500
+EAST.LONGITUDE   = -52.000
+SOUTH.LATITUDE   = -1.000
+NORTH.LATITUDE   = -0.500
+BLOCK.AREA       = 3090800389.4662
+FIRST.LUYEAR     = 1500
+LAST.LUYEAR      = 2099
+SKID.AREA        = 0.600
+N.PFT.HARVEST    = 13
+HARVEST.PFT      = 2 3 4 6 7 8 9 10 11 12 13 14 15
+MINDBH.SLOG      = 50 50 50 0 0 0 0 0 0 50 50 50 50
+HARVPROB.SLOG    = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
+MINDBH.FPLT      = 50 50 50 0 0 0 0 0 0 50 50 50 50
+HARVPROB.FPLT    = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
+SKID_DBH_THRESH  = 25 25 25 25 25 25
+SKID_S_GTHARV    = 0.75 0.75 0.75 0.75 0.75 0.75
+SKID_S_LTHARV    = 0.3 0.3 0.3 0.3 0.3 0.3
+FELLING_S_LTHARV = 0.1 0.1 0.1 0.1 0.1 0.1
+year      cp      pc pv      vp      vc cv sc       cs sp       ps      vs        sbh   f_sbh        vbh   f_vbh sbh2 f_sbh2 vbh2 f_vbh2
+2019 0.00041 0.00000  0 0.00946 0.00003  0  0 0.000030  0 0.004355 0.00030 1.7873e+07 0.00079 1.2453e+05 0.00033    0      0    0      0
+2020 0.00000 0.00176  0 0.00431 0.00003  0  0 0.000030  0 0.008779 0.00115 1.8117e+07 0.00080 6.4521e+05 0.00236    0      0    0      0
+2021 0.00000 0.00177  0 0.00389 0.00015  0  0 0.000148  0 0.008363 0.00078 1.8184e+07 0.00080 2.3257e+05 0.00098    0      0    0      0
+2022 0.00000 0.00176  0 0.00347 0.00027  0  0 0.000266  0 0.007947 0.00000 1.8251e+07 0.00082 8.1743e+04 0.00019    0      0    0      0
 ```
 
 <b>Header</b>:
@@ -204,12 +209,17 @@ year cp pc pv vp vc cv sc cs sp ps vs sbh f_sbh vbh f_vbh sbh2 f_sbh2 vbh2 f_vbh
 * <b>BLOCK.AREA</b> – Total area of the grid cell (m<sup>2</sup>).  This should be found using solid angle (see below).
 * <b>FIRST.LUYEAR</b> – First year in the land use data set.
 * <b>LAST.LUYEAR</b> – Last year in the land use data set.
+* <b>SKID.AREA</b> - The fraction of area associated with additional disturbance impact associated with logging that is caused by collateral damage (e.g., skid trails, roads, logging decks). For example, if this number is 0.6, for every "x" area impacted by tree felling, and additional area of "0.6 x" will be impacted by collateral damage.
 * <b>N.PFT.HARVEST</b> – Number of PFTs that may be harvested.
 * <b>HARVEST.PFT</b> – List of PFTs that may be harvested in selective logging.
-* <b>MINDBH.SLOG</b> – Minimum DBH that can be harvested in selective logging.  For clear-cut logging, set the DBH to zero.
+* <b>MINDBH.SLOG</b> – Minimum diameter at breast height (DBH) that can be harvested in selective logging.  For clear-cut logging, set the DBH to zero.
 * <b>HARVPROB.SLOG</b> – Probability of tree of being selectively logged when no biomass demand is provided.  For clear-cut logging, set it to 1.0.
 * <b>MINDBH.FPLT</b> – Minimum DBH that can be harvested in forest plantation.  For clear-cut logging, set the DBH to zero.
 * <b>HARVPROB.FPLT</b> – Probability of tree of being harvested in forest plantation when no biomass demand is provided.  For clear-cut logging, set it to 1.0.
+* <b>SKID.DBH.THRESH</b> - DBH threshold for collateral damage impacts on plants due to skid trails and roads. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to any number but make sure the two quantities below are set to zero.
+* <b>SKID.S.GTHARV</b> - Collateral damage survivorship for plants with DBH greater than SKID.DBH.THRESH. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to zero.
+* <b>SKID.S.LTHARV</b> - Collateral damage survivorship for plants with DBH less than SKID.DBH.THRESH. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to zero.
+* <b>FELLING.S.LTHARV</b> - Tree felling survivorship for plants with DBH less than MINDBH.SLOG. This represents the survivorship of trees directly impacted by the tree felling, within the footprint of the actual tree felling footprint. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to zero.
 
 Transition table:
 *<b>year</b> – Simulation year to apply the disturbances.
@@ -224,13 +234,13 @@ Transition table:
 *<b>sp</b> – Secondary forest to pasture (yr<sup>-1</sup>).
 *<b>ps</b> – Pasture to secondary forest (in ED-2 this goes to abandonment) (yr<sup>-1</sup>).
 *<b>ps</b> – Primary forest to secondary forest (assumed logging in ED-2) (yr<sup>-1</sup>).
-*<b>sbh</b> – Timber demand on mature secondary forest (kgC).
+*<b>sbh</b> – Timber demand on mature secondary forest (kgC). If the selective logging is to be based on the header parameters instead of biomass-based, set this to -1.0.
 *<b>f_sbh</b> – Timber demand on mature secondary forest (grid fraction). This is currently ignored in ED-2.
-*<b>vbh</b> – Timber demand on mature primary forest (kgC).  This is combined with <i>vbh2</i> (see below).
+*<b>vbh</b> – Timber demand on mature primary forest (kgC).  This is combined with <i>vbh2</i> (see below). If the selective logging is to be based on the header parameters instead of biomass-based, set this to -1.0.
 *<b>f_vbh</b> – Timber demand on mature primary forest (grid fraction). This is currently ignored in ED-2.
-*<b>sbh</b> – Timber demand on young secondary forest (kgC).
+*<b>sbh</b> – Timber demand on young secondary forest (kgC). If the selective logging is to be based on the header parameters instead of biomass-based, set this to 0.0.
 *<b>f_sbh2</b> – Timber demand on young secondary forest (grid fraction). This is currently ignored in ED-2.
-*<b>vbh2</b> – Timber demand on primary vegetation other than forest (kgC).  This is combined with <i>vbh</i> (see above).
+*<b>vbh2</b> – Timber demand on primary vegetation other than forest (kgC).  This is combined with <i>vbh</i> (see above). If the selective logging is to be based on the header parameters instead of biomass-based, set this to 0.0.
 *<b>f_vbh2</b> – Timber demand on primary vegetation other than forest (grid fraction). This is currently ignored in ED-2.
 
 The transition rates (&lambda;) for an area (A<sub>0</sub>) are defined based on the area of the grid cell area that was disturbed (&Delta;A) using the following equation: &Delta;A = A<sub>0</sub> exp(-&lambda;)
