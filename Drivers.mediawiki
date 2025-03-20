@@ -233,7 +233,7 @@ Transition table:
 *<b>cs</b> – Cropland to secondary forest (in ED-2 this goes to abandonment) (yr<sup>-1</sup>).
 *<b>sp</b> – Secondary forest to pasture (yr<sup>-1</sup>).
 *<b>ps</b> – Pasture to secondary forest (in ED-2 this goes to abandonment) (yr<sup>-1</sup>).
-*<b>ps</b> – Primary forest to secondary forest (assumed logging in ED-2) (yr<sup>-1</sup>).
+*<b>vs</b> – Primary forest to secondary forest (assumed logging in ED-2) (yr<sup>-1</sup>).
 *<b>sbh</b> – Timber demand on mature secondary forest (kgC). If the selective logging is to be based on the header parameters instead of biomass-based, set this to -1.0.
 *<b>f_sbh</b> – Timber demand on mature secondary forest (grid fraction). This is currently ignored in ED-2.
 *<b>vbh</b> – Timber demand on mature primary forest (kgC).  This is combined with <i>vbh2</i> (see below). If the selective logging is to be based on the header parameters instead of biomass-based, set this to -1.0.
