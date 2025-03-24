@@ -5,6 +5,25 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ***
 
+## 2025
+
+**Haber LT, Bond-Lamberty B, Chan D, Dorheim K, Matthes JH , Gough C. 2025.** Simulating biotic disturbance responses in forests requires a balance of model performance, complexity, and accessibility. _Ecol. Model._ **502**: 111033. doi:[10.1016/j.ecolmodel.2025.111033](https://dx.doi.org/10.1016/j.ecolmodel.2025.111033).
+
+**Karimi H, Binford M, Kleindl W, Starr G, Murphy BA, Desai AR, Fu CS, Dietze MC, Staudhammer C. 2025.** Drivers of forest productivity in two regions of the United States: Relative impacts of management and environmental variables. _J. Environ. Manage._ **374**: 124040.
+doi:[10.1016/j.jenvman.2025.124040](10.1016/j.jenvman.2025.124040).
+
+**Murphy BA, Rollinson CR, Dietze MC, Staudhammer CL, VonHedemann NR, Schultz CA, Kleindl WJ , Desai AR. 2025.** Insights into nature-based climate solutions: Managing forests for climate resilience and carbon stability. _J. Geophys. Res.-Biogeosci._ **130**: e2024JG008391. doi:[10.1029/2024JG008391](https://dx.doi.org/10.1029/2024JG008391).
+
+## 2024
+
+**Li S, Waring B, Powers J , Medvigy D. 2024.** Tropical dry forest response to nutrient fertilization: a model validation and sensitivity analysis. _Biogeosciences_ **21**: 455–471. doi:[10.5194/bg-21-455-2024](https://dx.doi.org/10.5194/bg-21-455-2024).
+
+**Lim H, Medvigy D, Mäkelä A, Kim D, Albaugh TJ, Knier A, Blaško R, C. Campoe O, Deshar R, Franklin O _et al._ 2024.** Overlooked branch turnover creates a widespread bias in forest carbon accounting. _Proc. Natl. Acad. Sci. U. S. A._ **121**: e2401035121. doi:[10.1073/pnas.2401035121](https://dx.doi.org/10.1073/pnas.2401035121).
+
+**Verbeeck H, De Deurwaerder HPT, Kearsley E, Moorthy SMK, Mundondo FM, Coppieters K, Schnitzer SA, Longo M, Peaucelle M, Bauters M _et al._ 2024.** Towards a liana plant functional type for vegetation models. _Ecol. Model._ **498**: 110901. doi:[10.1016/j.ecolmodel.2024.110901](10.1016/j.ecolmodel.2024.110901).
+
+**Xu X, van der Sleen P, Groenendijk P, Vlam M, Medvigy D, Moorcroft P, Petticord D, Ma Y, Zuidema PA. 2024.** Constraining long-term model predictions for woody growth using tropical tree rings. _Glob. Change Biol._ **30**: e17075. doi:[10.1111/gcb.17075](https://dx.doi.org/10.1111/gcb.17075).
+
 ## 2023
 
 **Schneider FD, Longo M, Paul-Limoges E, Scholl VM, Schmid B, Morsdorf F, Pavlick RP, Schaepman ME, Schimel DS, Moorcroft PR. 2023.** Remote sensing-based forest modeling reveals positive effects of functional diversity on productivity at local spatial scale. _J. Geophys. Res.-Biogeosci._ **128**: e2023JG007421. doi:[10.1029/2023JG007421](https://dx.doi.org/10.1029/2023JG007421).
@@ -14,6 +33,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 ## 2022
 
 **Antonarakis AS, Bogan SA, Goulden ML, Moorcroft PR. 2022.** Impacts of the 2012–2015 Californian drought on carbon, water and energy fluxes in the Californian Sierras: Results from an imaging spectrometry-constrained terrestrial biosphere model. _Glob. Change Biol._ **28**: 1823–1852. doi:[10.1111/gcb.15995](https://dx.doi.org/10.1111/gcb.15995).
+
+**Dorheim K, Gough CM, Haber LT, Mathes KC, Shiklomanov AN, Bond-Lamberty B. 2022.** Climate Drives Modeled Forest Carbon Cycling Resistance and Resilience in the Upper Great Lakes Region, USA. _J. Geophysical. Res.-Biogeosci._ **127**: e2021JG006587. doi:[10.1029/2021JG006587](https://doi.org/10.1029/2021JG006587).
 
 **Hanbury-Brown AR, Powell TL, Muller-Landau HC, Wright SJ , Kueppers LM. 2022.** Simulating environmentally-sensitive tree recruitment in vegetation demographic models. _New Phytol._ **235**: 78–93. doi:[10.1111/nph.18059](https://dx.doi.org/10.1111/nph.18059).
 
