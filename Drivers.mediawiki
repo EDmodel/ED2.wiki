@@ -172,7 +172,7 @@ For the first of these cases (0), phenology is not a direct boundary condition, 
 
 ==Land use transition matrix==
 
-To impose anthropogenic land use change in ED-2, you must provide ASCII files with instructions on the transition rates.  The format and rationale follow [[Hurtt et al. (2006)|https://dx.doi.org/10.1111/j.1365-2486.2006.01150.x]].  All land use drivers must be placed in the same path, and the path and prefix must be provided in [[ED2IN-namelist|ED2IN]] (variable <code>NL%LU_DATABASE</code>). Ensure that the .lu file is of the following structure: e.g. 'landuse_dummy-lat50lon-25.lu' for a site level run with latitude 50 and longitude -25. The anthropogenic disturbance flag (variable <code>NL%IANTH_DISTURB</code>) must be set to 1. Disturbances are applied on yearly basis.
+To impose anthropogenic land use change in ED-2, you must provide ASCII files with instructions on the transition rates.  The format and rationale follow [[Hurtt et al. (2006)|https://dx.doi.org/10.1111/j.1365-2486.2006.01150.x]].  All land use drivers must be placed in the same path, and the path and prefix must be provided in [[ED2IN-namelist|ED2IN]] (variable <code>NL%LU_DATABASE</code>). Ensure that the .lu file is of the following structure: e.g. 'prefix-lat50lon-25.lu' for a site level run with latitude 50 and longitude -25. The anthropogenic disturbance flag (variable <code>NL%IANTH_DISTURB</code>) must be set to 1. Disturbances are applied on yearly basis.
 
 The land use transition file should look like the following:
 ```
