@@ -10,7 +10,11 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Haber LT, Bond-Lamberty B, Chan D, Dorheim K, Matthes JH , Gough C. 2025.** Simulating biotic disturbance responses in forests requires a balance of model performance, complexity, and accessibility. _Ecol. Model._ **502**: 111033. doi:[10.1016/j.ecolmodel.2025.111033](https://dx.doi.org/10.1016/j.ecolmodel.2025.111033).
 
 **Karimi H, Binford M, Kleindl W, Starr G, Murphy BA, Desai AR, Fu CS, Dietze MC, Staudhammer C. 2025.** Drivers of forest productivity in two regions of the United States: Relative impacts of management and environmental variables. _J. Environ. Manage._ **374**: 124040.
-doi:[10.1016/j.jenvman.2025.124040](10.1016/j.jenvman.2025.124040).
+doi:[10.1016/j.jenvman.2025.124040](https://dx.doi.org/10.1016/j.jenvman.2025.124040).
+
+**Longo M, Keller M, Kueppers LM, Bowman KW, Csillik O, Ferraz A, Moorcroft PR, Ometto JP, Soares-Filho BS, Xu X _et al._ 2025.** Degradation and deforestation increase the sensitivity of the Amazon forest to climate extremes. _Environ. Res. Lett._ **20**: 054024. doi:[10.1088/1748-9326/adc58c](https://dx.doi.org/10.1088/1748-9326/adc58c).
+
+**Ma Y, Moorcroft PR, Wright SJ, Rogers A, Lamour J, Davidson KJ, Serbin SP, Detto M, Xu X. 2025.** Constraining light-driven plasticity in leaf traits with observations improves the prediction of tropical forest demography, structure, and biomass dynamics. _J. Geophys. Res.-Biogeosci._ **130**: e2025JG008814. doi:[10.1029/2025JG008814](https://dx.doi.org/10.1029/2025JG008814).
 
 **Murphy BA, Rollinson CR, Dietze MC, Staudhammer CL, VonHedemann NR, Schultz CA, Kleindl WJ , Desai AR. 2025.** Insights into nature-based climate solutions: Managing forests for climate resilience and carbon stability. _J. Geophys. Res.-Biogeosci._ **130**: e2024JG008391. doi:[10.1029/2024JG008391](https://dx.doi.org/10.1029/2024JG008391).
 
