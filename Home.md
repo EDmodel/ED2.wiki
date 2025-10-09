@@ -35,16 +35,16 @@ The ED2 code is continuously being developed.  The latest release of ED2 is avai
 * [[Event Files]]: Allows specification of dates and impacts of specific management activities and disturbance events
 
 * [[Initial Conditions]]
-** Land cover
-** Vegetation composition and structure
-** Soil biogeochemisty and thermodynamics
+  * [Vegetation composition and structure](Initial-conditions#vegetation-initialization)
+  * [Soil characteristics and thermodynamic state](Initial-conditions#soil-characteristics)
+  * [Land cover](Initial-conditions#land-cover)
 
 * [[Plant Functional Types]]
 
 * [[Drivers]]
-** Meteorology
-** Phenology
-** Land use
+  * [Meteorology](Drivers#input-meteorology)
+  * [Phenology](Drivers#phenology)
+  * [Land use](Drivers#land-use-and-plantation-rotation)
 
 ## Output
 
