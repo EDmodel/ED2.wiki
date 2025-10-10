@@ -1,6 +1,6 @@
 # Ecosystem Demography Model (ED) version 2.2
 
-<img width="25%" alt="ED2_Logo_Trees_DarkBG" src="https://github.com/user-attachments/assets/c5226ab4-8401-4475-9d36-a8b4aaac2ef7" />
+<img width="30%" alt="ED2_Logo_Trees_DarkBG" src="https://github.com/user-attachments/assets/c5226ab4-8401-4475-9d36-a8b4aaac2ef7" />
 
 The ED2 code is continuously being developed.  The latest release of ED2 is available [here on GitHub](https://github.com/EDmodel/ED2/releases/tag/v.2.2.0).  The code associated with the [ED-2.2 model description paper](https://dx.doi.org/10.5194/gmd-12-4309-2019) is permanently stored in [Zenodo](https://dx.doi.org/10.5281/zenodo.3365659).  Previous releases of the ED code can be found on the [Moorcroft Lab website](https://www.oeb.harvard.edu/faculty/moorcroft/code_and_data/index.html).  
 
