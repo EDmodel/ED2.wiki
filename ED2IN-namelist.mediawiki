@@ -453,27 +453,12 @@ Additional details on all the approaches can be found in [[Marthews et al. (2014
 |NL%IGRASS
 |Controls the dynamics and growth calculation for grasses. 
 * 0 - <i>(Legacy)</i> Original ED-1/ED-2.0 method, grasses are miniature trees, bdead is positive, and growth happens monthly.
-* 1 - <b>(ED-2.2 default)</b>  Heartwood biomass is always 0, height is a function of BLEAF, and growth happens daily. With this option, grasses are evergreen regardless of IPHEN_SCHEME.
+* 1 - <b>(ED-2.2 default)</b>  Heartwood biomass is always 0, height is a function of BLEAF, and growth happens daily. With this option, grasses must be evergreen.
 |-
 |NL%IPHEN_SCHEME
-|Flag that specifies the phenology scheme. In the old scheme, plants shed their leaves once the instantaneous amount of available water becomes less than a critical value; in the new scheme, a 10-day running average of available water is used. Options:
-* -1 - (<b>ED-2.2 default</b> for evergreen tropical) grasses are evergreen; tropicals are evergreen; conifers are evergreen; hardwoods are cold deciduous (Botta et al).
-* 0 - (<i>Deprecated</i>) grasses are drought deciduous (old scheme); tropicals are drought deciduous (old scheme); conifers are evergreen; and hardwoods are cold deciduous.
-* 1 - (<b>ED-2.2 default</b> for prescribed phenology; <i>deprecated</i> for tropical trees) phenology is prescribed according to Harvard Forest conditions.
-* 2 - (<b>ED-2.2 default</b> for drought-deciduous tropical) grasses are drought-deciduous (new scheme); tropicals are drought-deciduous (new scheme); conifers are evergreen; and hardwoods are cold deciduous.
-* 3 - <i>(Beta)</i> grasses are drought-deciduous (new scheme); tropicals are drought-deciduous with light-based phenology; conifers are evergreen; hardwoods are cold deciduous.
-* 4 - <i>(Beta)</i> grasses are drought-deciduous (hydraulics-based); tropicals are drought-deciduous (hydraulics-based); conifers are evergreen; hardwoods are cold deciduous.
-
-Differences between old and new schemes:
-* Old scheme: plants shed their leaves once instantaneous amount of available water becomes less than a critical value.
-* New scheme: plants shed their leaves once a 10-day running average of available water becomes less than a critical value.
-* Hydraulics-based: plants shed their leaves once their pre-dawn leaf water potential is lower than the turgor loss point for 10 consecutive days.
-|-
-|NL%RADINT
-|Intercept of the phenology response to radiation. Only used if IPHEN_SCHEME = 3.
-|-
-|NL%RADSLP
-|Slope of the phenology response to radiation. Only used if IPHEN_SCHEME = 3. 
+| It controls how phenology is updated for non-evergreen PFTs. This variable NO LONGER controls which leaf phenology strategy each PFT adopts. This is defined directly by PFT-parameter phenology. Options:
+* 0 - <b>(ED-2.2 default)</b> Predicted internally for all plant functional types.
+* 1 - <b>(ED-2.2 alternative)</b> Phenology is prescribed for cold-deciduous broadleaf trees and predicted for all other PFTs.
 |-
 |NL%REPRO_SCHEME
 |Controls plant reproduction and dispersal. Possible values:
@@ -507,38 +492,6 @@ Differences between old and new schemes:
 * 2 - <i>(Beta)</i>  Similar to option 1, except that height for trees with DBH > DBH_crit are rescaled to calculate CCI. (Morton et al., in review)
 * 3 - <i>(Beta)</i>  This creates patches following NL%IHRZRAD = 1, but then assumes that the light scaling factor is 1 for all patches. This is only useful to isolate the effect of heterogeneous illumination from the patch count.
 * 4 - <i>(Beta)</i>  Similar to option 3, but it applies the same method as NL%IHRZRAD=2.
-|-
-|NL%LTRANS_VIS
-|Leaf transmittance for tropical plants in the visible (PAR) band (<b>ED-2.2 default</b> is 0.05).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%LTRANS_NIR
-|Leaf transmittance for tropical plants in the near infrared (NIR) band (<b>ED-2.2 default</b> is 0.20).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%LREFLECT_VIS
-|Leaf reflectance for tropical plants  in the visible (PAR) band (<b>ED-2.2 default</b> is 0.10).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%LREFLECT_NIR
-|Leaf reflectance for tropical plants in the near infrared (NIR) band (<b>ED-2.2 default</b> is 0.40).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%ORIENT_TREE
-|Leaf orientation factor for tropical trees.  Values can range from -1 (all leaves are oriented in the vertical) to 1 (all leaves are oriented in the horizontal), and 0 means that leaf orientation is perfectly random.  In practice, values outside the (-0.4;0.6) range are not recommended ([[Goudriaan 1977|http://library.wur.nl/WebQuery/clc/104086]]). 
-<br>
-The <b>ED-2.2 default</b> is 0.10.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%ORIENT_GRASS
-|Leaf orientation factor for tropical grasses.  Values can range from -1 (all leaves are oriented in the vertical) to 1 (all leaves are oriented in the horizontal), and 0 means that leaf orientation is perfectly random.  In practice, values outside the (-0.4;0.6) range are not recommended ([[Goudriaan 1977|http://library.wur.nl/WebQuery/clc/104086]]). 
-<br>
-The <b>ED-2.2 default</b> is 0.00.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%CLUMP_TREE
-|Clumping factor for tropical trees. Values range from approaching 0 (black hole) to 1 (homogeneously spread - no clumping). 0 itself is not acceptable.
-<br>
-The <b>ED-2.2 default</b> is 0.80.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%CLUMP_GRASS
-|Clumping factor for tropical grasses. Values range from approaching 0 (black hole) to 1 (homogeneously spread - no clumping). 0 itself is not acceptable.
-<br>
-The <b>ED-2.2 default</b> is 1.00.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
 |-
 |NL%IGOUTPUT
 |Ignored unless NL%IHRZRAD &ne; 0. Write the patch table and gap realisation files? (0 -- no; 1 -- yes).  Note these files are still in text files so they may take considerable disk space.
@@ -631,82 +584,6 @@ where <img src="http://latex.codecogs.com/png.latex?\dpi{150}&space;\bg_black&sp
 |Different methods to calculate hydraulic failure mortality.
 * 0 - <b>(ED-2.2 default)</b> No hydraulic failure mortality.
 * 1 - <i>(Beta)</i> Hydraulic failure mortality based on monthly mean xylem percentage loss of conductance (PLC).
-|-
-|NL%VMFACT_C3
-|Factor multiplying the default Vm0 for C3 plants (<b>ED-2.2 default</b> is 1.0).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set Vm0 instead.
-|-
-|NL%VMFACT_C4
-|Factor multiplying the default Vm0 for C4 plants (<b>ED-2.2 default</b> is 1.0).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set Vm0 instead.
-|-
-|NL%MPHOTO_TRC3
-|Stomatal slope (M) for tropical C3 plants (<b>ED-2.2 default</b> is 9.0).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%MPHOTO_TEC3
-|Stomatal slope (M) for conifers and temperate C3 plants (<b>ED-2.2 default</b> is 7.2).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%MPHOTO_C4
-|Stomatal slope (M) for C4 plants (<b>ED-2.2 default</b> is 5.2).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%BPHOTO_BLC3
-|Cuticular conductance (&mu;mol m<sup>-2</sup>s<sup>-1</sup>) for broadleaf C3 plants (<b>ED-2.2 default</b> is 10000.).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%BPHOTO_NLC3
-|Cuticular conductance (&mu;mol m<sup>-2</sup>s<sup>-1</sup>) for needleleaf C3 plants (<b>ED-2.2 default</b> is 1000.).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%BPHOTO_C4
-|Cuticular conductance (&mu;mol m<sup>-2</sup>s<sup>-1</sup>) for C4 plants (<b>ED-2.2 default</b> is 10000.).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%KW_GRASS
-|Water conductance (m2 yr<sup>-1</sup>kgC<sub>Fine Root</sub>) for grasses (<b>ED-2.2 default</b> is 900 along with NL%H2O_PLANT_LIMIT=2).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%KW_TREE
-|Water conductance (m2 yr<sup>-1</sup>kgC<sub>Fine Root</sub>) for trees (<b>ED-2.2 default</b> is 600 along with NL%H2O_PLANT_LIMIT=2).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%GAMMA_C3
-|The respiration:carboxylation ratio (Rd0/Vm0) for C3 plants.  In case this is set to 0 (</i>Beta</i>), find the ratio following Atkin et al. (2015, <i>New Phytol.</i>).
-
-The <b>ED-2.2 default</b> is 0.015.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter or Rd0 instead.
-|-
-|NL%GAMMA_C4
-|The respiration:carboxylation factor (Rd0/Vm0) for C4 plants.  In case this is set to 0 (</i>Beta</i>), find the ratio following Atkin et al. (2015, <i>New Phytol.</i>).
-
-The <b>ED-2.2 default</b> is 0.035.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter or Rd0 instead.
-|-
-|NL%D0_GRASS
-|The leaf vapour pressure deficit control (mol mol<sup>-1</sup>) in stomatal conductance for grasses (C3/C4), following Leuning (1995, <i>Plant Cell Environ.</i>) (<b>ED-2.2 default</b> is 0.016.).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%D0_TREE
-|The leaf vapour pressure deficit control (mol mol<sup>-1</sup>) in stomatal conductance for trees, following Leuning (1995, <i>Plant Cell Environ.</i>) (<b>ED-2.2 default</b> is 0.016.).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%ALPHA_C3
-|Quantum yield of all C3 plants.  This variable is used only when NL%QUANTUM_EFFICIENCY_T = 0 and NL%IPHYSIOL is 0 or 2 (<b>ED-2.2 default</b> is 0.080.).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%ALPHA_C4
-|Quantum yield of all C3 plants.  This variable is used only when NL%IPHYSIOL is 0 or 2 (<b>ED-2.2 default</b> is 0.080.).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%KLOWCO2IN
-|The initial slope (mol<sub>Air</sub> mol<sub>CO<sub>2</sub></sub><sup>-1</sup>) for the PEP carboxylase for C4 plants (<b>ED-2.2 default</b> is 17949).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%RRFFACT
-|Factor multiplying the fine root respiration function ALL PFTs (<b>ED-2.2 default</b> is 1.0).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set the fine root respiration parameters instead. 
-|-
-|NL%GROWTHRESP
-|The actual growth respiration factor for tropical PFTs (<b>ED-2.2 default</b> is 0.333).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%LWIDTH_GRASS
-|Leaf width (m) for grasses, which is used to control the leaf boundary layer conductance (<b>ED-2.2 default</b> is 0.05).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%LWIDTH_BLTREE
-|Leaf width (m) for broadleaf trees, which is used to control the leaf boundary layer conductance (<b>ED-2.2 default</b> is 0.10).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%LWIDTH_NLTREE
-|Leaf width (m) for needleleaf trees, which is used to control the leaf boundary layer conductance (<b>ED-2.2 default</b> is 0.05).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%Q10_C3
-|Q10 factor for carboxylation and leaf and fine root respiration for C3 plants.  This is used only if NL%IPHYSIOL is set to 2 or 3 (<b>ED-2.2 default</b> is 2.4).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
-|-
-|NL%Q10_C4
-|Q10 factor for carboxylation and leaf and fine root respiration for C4 plants.  This is used only if NL%IPHYSIOL is set to 2 or 3 (<b>ED-2.2 default</b> is 2.4).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead. 
 |-
 |NL%THETACRIT
 |Leaf drought phenology threshold. The sign matters. If the value is: 
@@ -824,21 +701,6 @@ This option is used only when NL%IANTH_DISTURB=2.
 
 In all cases the beta term is modified so it approaches zero as soil moisture goes to dry air soil.
 |-
-|NL%GAMM
-|Gamma coefficient for momentum, unstable case (dimensionless). A control for the similarity theory model. For more, check [[Beljaars and Holtslag (1991)|https://dx.doi.org/10.1175/1520-0450(1991)030<0327:FPOLSF>2.0.CO;2]] (<b>ED-2.2 default</b> is 13.0).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.  
-|-
-|NL%GAMH
-|Gamma coefficient for heat, unstable case (dimensionless). A control for the similarity theory model. For more, check [[Beljaars and Holtslag (1991)|https://dx.doi.org/10.1175/1520-0450(1991)030<0327:FPOLSF>2.0.CO;2]] (<b>ED-2.2 default</b> is 13.0).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.  
-|-
-|NL%TPRANDTL
-|Turbulent Prandtl number. A control for the similarity theory model. For more, check Beljaars and Holtslag (1991, <i>J. Appl. Meteorol.</i>) (<b>ED-2.2 default</b> is 0.74).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.  
-|-
-|NL%RIBMAX
-|Maximum bulk Richardson number. A control for the similarity theory model. For more, check Beljaars and Holtslag (1991, <i>J. Appl. Meteorol.</i>) (<b>ED-2.2 default</b> is 0.50).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.  
-|-
-|NL%LEAF_MAXWHC
-|Maximum amount of water (interception + dew/frost) that can stand on top of leaves (kg m<sub>Leaf</sub><sup>-2</sup>) (<b>ED-2.2 default</b> is 0.11).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
 |NL%IPERCOL
 |Control for percolation and infiltration. Options:
 * 0 - (<b>ED-2.2 default</b>). Based on LEAF-3 ([[Walko et al. 2000|https://dx.doi.org/10.1175/1520-0450(2000)039<0931:CABHMF>2.0.CO;2]]). This assumes soil conductivity is constant. For the temporary surface water, it sheds liquid in excess of a 1:9 liquid-to-ice ratio through percolation. Temporary surface water exists only if the top soil layer is at saturation.
@@ -916,9 +778,6 @@ This variable is ignored in near bare ground or history runs.
 
 <b>Important</b>: This is not enforced by the model, but we recommend that NL%MIN_PATCH_AREA &le; 1/NL%MAXPATCH, otherwise the model may never reach NL%MAXPATCH.
 |-
-|NL%ZROUGH
-|Roughness length (m) of non-vegetated soil (<b>ED-2.2 default</b> is 0.1).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
 |NL%TREEFALL_DISTURBANCE_RATE
 |This sets the background (time-independent) disturbance rate due to tree fall.
 * 0. - No treefall disturbance
@@ -929,15 +788,6 @@ This variable is ignored in near bare ground or history runs.
 |-
 |NL%RUNOFF_TIME
 |In case a temporary surface water (TSW) is created, this is the <i>e-folding lifetime</i> of the TSW in seconds due to runoff.  The <b>ED-2.2 default</b> is 3600.  In case you don't want runoff to happen, set this variable to 0 (discouraged for long runs).
-|-
-|NL%UBMIN
-|Minimum wind speed (m s<sup>-1</sup>) at the top of the canopy air space. The <b>ED-2.2 default</b> is 1.0.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.   
-|-
-|NL%UGBMIN
-|Minimum wind speed (m s<sup>-1</sup>) at the leaf level. The <b>ED-2.2 default</b> is 0.25.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
-|-
-|NL%USTMIN
-|Minimum friction velocity (m s<sup>-1</sup>) also known as u<sup>*</sup>. The <b>ED-2.2 default</b> is 0.10.  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set this parameter instead.
 |-
 |NL%IPRINTPOLYS
 |
