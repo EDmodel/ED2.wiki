@@ -115,9 +115,9 @@ In most cases, these libraries will be in one of the following standard paths: `
 ### Preparing the compiler instructions
 
 Once you've cloned the mainline and set up the compilers, HDF5 libraries, and optionally the MPI libraries, navigate to `ED2/ED/build/make`.  There are a few templates of files based on the operational system and family of compilers:
-* `include.mk.gnu`. Linux using `gfortran` and `gcc`
-* `include.mk.intel`. Linux using `ifx` and `icx`
-* `include.mk.macos`. MacOS using one version of `gfortran` and `gcc`
+- `include.mk.gnu`. Linux using `gfortran` and `gcc`
+- `include.mk.intel`. Linux using `ifx` and `icx`
+- `include.mk.macos`. MacOS using one version of `gfortran` and `gcc`
 
 Select the one that is the closest to your system, and copy it to a unique file in the same directory. For example:
 `(cd /path/to/ED2/ED/build/make; cp include.mk.gnu include.mk.mylab)`
