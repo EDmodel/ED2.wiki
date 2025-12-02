@@ -121,7 +121,7 @@ Once you've cloned the mainline and set up the compilers, HDF5 libraries, and op
 
 Select the one that is the closest to your system, and copy it to a unique file in the same directory. For example:
 `(cd /path/to/ED2/ED/build/make; cp include.mk.gnu include.mk.mylab)`
-Then make sure to edit it. For more information, check the [compiler instructions](Compiler-instructions-(aka-the-include.mk-files)) page.
+Then make sure to edit it. For more information, check the [compiler instructions](https://github.com/EDmodel/ED2/wiki/Compiler-instructions-%28aka-the-include.mk-files%29) page.
 
 ### Compiling ED2
 To compile ED2, navigate to `ED2/ED/build/make`, where you should find the `install.sh` script. 
