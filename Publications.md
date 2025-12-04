@@ -7,7 +7,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2025
 
-**Chang LL, Liu S, Antonarakis AS, Longo M, Tang H, Armston JD, Dubayah R, Moorcroft P. 2025.** Legacies of model initialization on predictions of future ecosystem dynamics in California’s Sierra Nevada: insights from GEDI. _New Phytol._ **248**: 2809–2832, doi:[10.1111/nph.70657](https://dx.doi.org/10.1111/nph.70657).
+**Chang LL, Liu S, Antonarakis AS, Longo M, Tang H, Armston JD, Dubayah R, Moorcroft P. 2025.** Legacies of model initialization on predictions of future ecosystem dynamics in California’s Sierra Nevada: insights from GEDI. _New Phytol._ **248**: 2809–2832. doi:[10.1111/nph.70657](https://dx.doi.org/10.1111/nph.70657).
 
 **Fitzpatrick L, Murphy BA, Midgley MG, Desai AR, Dietze MC, Dreisilker K, Rollinson CR.
 2025.** Harvest legacies and climate change interact to shape forest structure and biomass through time.
@@ -17,6 +17,8 @@ _J. Environ. Manage._ **390**: 126272, doi:[10.1016/j.jenvman.2025.126272](https
 
 **Karimi H, Binford M, Kleindl W, Starr G, Murphy BA, Desai AR, Fu CS, Dietze MC, Staudhammer C. 2025.** Drivers of forest productivity in two regions of the United States: Relative impacts of management and environmental variables. _J. Environ. Manage._ **374**: 124040.
 doi:[10.1016/j.jenvman.2025.124040](https://dx.doi.org/10.1016/j.jenvman.2025.124040).
+
+**Li Y, Zhang K, Zhang N, Chao L, Shen X, Yang X, Zhang P. 2025.** Mechanisms of fine-scale landscape heterogeneity in shaping eco-hydrological processes in a typical subtropical forest of Southeast China: Insights from ground observations and a fine-scale terrestrial biosphere model. _Ecol. Indic._ **178**: 113986 doi:[10.1016/j.ecolind.2025.113986](https://dx.doi.org/10.1016/j.ecolind.2025.113986).
 
 **Longo M, Keller M, Kueppers LM, Bowman KW, Csillik O, Ferraz A, Moorcroft PR, Ometto JP, Soares-Filho BS, Xu X _et al._ 2025.** Degradation and deforestation increase the sensitivity of the Amazon forest to climate extremes. _Environ. Res. Lett._ **20**: 054024. doi:[10.1088/1748-9326/adc58c](https://dx.doi.org/10.1088/1748-9326/adc58c).
 
