@@ -7,11 +7,13 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ## 2025
 
-**Fitzpatrick L, Murphy BA, Midgley MG, Desai AR, Dietze MC, Dreisilker K , Rollinson CR.
+**Chang LL, Liu S, Antonarakis AS, Longo M, Tang H, Armston JD, Dubayah R, Moorcroft P. 2025.** Legacies of model initialization on predictions of future ecosystem dynamics in California’s Sierra Nevada: insights from GEDI. _New Phytol._ **248**: 2809–2832, doi:[10.1111/nph.70657](https://dx.doi.org/10.1111/nph.70657).
+
+**Fitzpatrick L, Murphy BA, Midgley MG, Desai AR, Dietze MC, Dreisilker K, Rollinson CR.
 2025.** Harvest legacies and climate change interact to shape forest structure and biomass through time.
 _J. Environ. Manage._ **390**: 126272, doi:[10.1016/j.jenvman.2025.126272](https://dx.doi.org/10.1016/j.jenvman.2025.126272).
 
-**Haber LT, Bond-Lamberty B, Chan D, Dorheim K, Matthes JH , Gough C. 2025.** Simulating biotic disturbance responses in forests requires a balance of model performance, complexity, and accessibility. _Ecol. Model._ **502**: 111033. doi:[10.1016/j.ecolmodel.2025.111033](https://dx.doi.org/10.1016/j.ecolmodel.2025.111033).
+**Haber LT, Bond-Lamberty B, Chan D, Dorheim K, Matthes JH, Gough C. 2025.** Simulating biotic disturbance responses in forests requires a balance of model performance, complexity, and accessibility. _Ecol. Model._ **502**: 111033. doi:[10.1016/j.ecolmodel.2025.111033](https://dx.doi.org/10.1016/j.ecolmodel.2025.111033).
 
 **Karimi H, Binford M, Kleindl W, Starr G, Murphy BA, Desai AR, Fu CS, Dietze MC, Staudhammer C. 2025.** Drivers of forest productivity in two regions of the United States: Relative impacts of management and environmental variables. _J. Environ. Manage._ **374**: 124040.
 doi:[10.1016/j.jenvman.2025.124040](https://dx.doi.org/10.1016/j.jenvman.2025.124040).
