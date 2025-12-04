@@ -239,7 +239,7 @@ doi:[10.1016/j.jenvman.2025.124040](https://dx.doi.org/10.1016/j.jenvman.2025.12
 
 ## 2007
 
-**Desai AR, Moorcroft PR, Bolstad PV, Davis KJ. 2007.** Regional carbon fluxes from an ob- servationally constrained dynamic ecosystem model: Impacts of disturbance, CO<sub>2</sub> fertilization, and heterogeneous land cover. _J. Geophys. Res.-Biogeosci._ **112**:G01017. doi:[10.1029/2006JG000264](https://dx.doi.org/10.1029/2006JG000264).
+**Desai AR, Moorcroft PR, Bolstad PV, Davis KJ. 2007.** Regional carbon fluxes from an observationally constrained dynamic ecosystem model: Impacts of disturbance, CO<sub>2</sub> fertilization, and heterogeneous land cover. _J. Geophys. Res.-Biogeosci._ **112**:G01017. doi:[10.1029/2006JG000264](https://dx.doi.org/10.1029/2006JG000264).
 
 ## 2006
 
