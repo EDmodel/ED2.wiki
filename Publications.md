@@ -5,6 +5,10 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ***
 
+## 2026
+
+**Zhu Y, Wang C, Wang J, Li Q, Zhu L, Zhao M, Gao F, Wang Z , Liu S. 2026.** Tree size-dependent effects of tree diversity on aboveground biomass during development in subtropical coniferous forests. _Carbon Balance Manage._ **21**: 36, doi:[10.1186/s13021-025-00388-z](https://dx.doi.org/10.1186/s13021-025-00388-z).
+
 ## 2025
 
 **Chang LL, Liu S, Antonarakis AS, Longo M, Tang H, Armston JD, Dubayah R, Moorcroft P. 2025.** Legacies of model initialization on predictions of future ecosystem dynamics in California’s Sierra Nevada: insights from GEDI. _New Phytol._ **248**: 2809–2832. doi:[10.1111/nph.70657](https://dx.doi.org/10.1111/nph.70657).
