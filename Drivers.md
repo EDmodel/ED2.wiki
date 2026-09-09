@@ -185,24 +185,29 @@ To impose anthropogenic land use change in ED-2, you must provide ASCII files wi
 
 The land use transition file should look like the following:
 ```
-WEST_LONGITUDE   = -52.500
-EAST_LONGITUDE   = -52.000
-SOUTH_LATITUDE   = -1.000
-NORTH_LATITUDE   = -0.500
-BLOCK_AREA       = 3090800389.4662
-FIRST_LUYEAR     = 1500
-LAST_LUYEAR      = 2099
-SKID_AREA        = 0.600
-N_PFT_HARVEST    = 13
-HARVEST_PFT      = 2 3 4 6 7 8 9 10 11 12 13 14 15
-MINDBH_SLOG      = 50 50 50 0 0 0 0 0 0 50 50 50 50
-HARVPROB_SLOG    = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
-MINDBH_FPLT      = 50 50 50 0 0 0 0 0 0 50 50 50 50
-HARVPROB_FPLT    = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
-SKID_DBH_THRESH  = 25 25 25 25 25 25
-SKID_S_GTHARV    = 0.75 0.75 0.75 0.75 0.75 0.75
-SKID_S_LTHARV    = 0.3 0.3 0.3 0.3 0.3 0.3
-FELLING_S_LTHARV = 0.1 0.1 0.1 0.1 0.1 0.1
+WEST_LONGITUDE      = -52.500
+EAST_LONGITUDE      = -52.000
+SOUTH_LATITUDE      = -1.000
+NORTH_LATITUDE      = -0.500
+BLOCK_AREA          = 3090800389.4662
+FIRST_LUYEAR        = 1500
+LAST_LUYEAR         = 2099
+SKID_AREA           = 0.600
+THINNING_FRAC_AREA  = 0.25
+THINNING_AGE_OFFSET = 10
+N_PFT_HARVEST       = 13
+HARVEST_PFT         = 2 3 4 6 7 8 9 10 11 12 13 14 15
+MINDBH_SLOG         = 50 50 50 0 0 0 0 0 0 50 50 50 50
+HARVPROB_SLOG       = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
+MINDBH_FPLT         = 50 50 50 0 0 0 0 0 0 50 50 50 50
+HARVPROB_FPLT       = 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25
+SKID_DBH_THRESH     = 25 25 25 0 0 0 0 0 0 25 25 25 25
+SKID_S_GTHARV       = 0.75 0.75 0.75 1.0 1.0 1.0 1.0 1.0 1.0 0.75 0.75 0.75 0.75
+SKID_S_LTHARV       = 0.3 0.3 0.3 1.0 1.0 1.0 1.0 1.0 1.0 0.3 0.3 0.3 0.3
+FELLING_S_LTHARV    = 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1
+THIN_DBH_THRESH     = 20 20 20 5 5 5 5 5 5 20 20 20 20
+THIN_S_LTHARV       = 0.25 0.25 0.25 0.0 0.0 0.0 0.0 0.0 0.0 0.25 0.25 0.25 0.25
+THIN_S_GTHARV       = 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0
 year      cp      pc pv      vp      vc cv sc       cs sp       ps      vs        sbh   f_sbh        vbh   f_vbh sbh2 f_sbh2 vbh2 f_vbh2
 2019 0.00041 0.00000  0 0.00946 0.00003  0  0 0.000030  0 0.004355 0.00030 1.7873e+07 0.00079 1.2453e+05 0.00033    0      0    0      0
 2020 0.00000 0.00176  0 0.00431 0.00003  0  0 0.000030  0 0.008779 0.00115 1.8117e+07 0.00080 6.4521e+05 0.00236    0      0    0      0
@@ -220,6 +225,8 @@ year      cp      pc pv      vp      vc cv sc       cs sp       ps      vs      
 * `FIRST_LUYEAR` – First year in the land use data set.
 * `LAST_LUYEAR` – Last year in the land use data set.
 * `SKID_AREA` - The fraction of area associated with additional disturbance impact associated with logging that is caused by collateral damage (e.g., skid trails, roads, logging decks). For example, if this number is 0.6, for every "x" area impacted by tree felling, and additional area of "0.6 x" will be impacted by collateral damage.
+* `THINNING_FRAC_AREA` - The fraction of area of a logged patch that will experience additional disturbance due to canopy thinning (e.g., girdling). For example, if this number is 0.25, 25% of the logged patch will be thinning once the patch reaches the age defined by `THINNING_AGE_OFFSET`.
+* `THINNING_AGE_OFFSET` - The age after logging in which canopy thinning will occur. By canopy thinning we mean forest management aimed at killing small trees to reduce competition for large trees (and thus reducing the canopy rotation period).
 
 <sup>&dagger;</sup> Variable names must be in capital letters, and can use either `_` or `.` (e.g., the code will equally accept `WEST_LONGITUDE` or `WEST.LONGITUDE`)
 
@@ -231,12 +238,15 @@ year      cp      pc pv      vp      vc cv sc       cs sp       ps      vs      
 * `MINDBH_FPLT` – Minimum DBH that can be harvested in forest plantation.  For clear-cut logging, set the DBH to zero.
 * `HARVPROB_FPLT` – Probability of tree of being harvested in forest plantation when no biomass demand is provided.  For clear-cut logging, set it to 1.0.
 * `SKID_DBH_THRESH` - DBH threshold for collateral damage impacts on plants due to skid trails and roads. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to any number but make sure the two quantities below are set to zero.
-* `SKID_S_GTHARV` - Collateral damage survivorship for plants with DBH greater than SKID_DBH_THRESH. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to zero.
-* `SKID_S_LTHARV` - Collateral damage survivorship for plants with DBH less than SKID_DBH_THRESH. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to zero.
-* `FELLING_S_LTHARV` - Tree felling survivorship for plants with DBH less than MINDBH_SLOG. This represents the survivorship of trees directly impacted by the tree felling, within the footprint of the actual tree felling footprint. This must be defined for each PFT listed in HARVEST_PFT. For clear-cut logging, set DBH to zero.
-* `FELLING_S_GTHARV` - (**Deprecated**) Tree felling survivorship for plants with DBH greater than MINDBH_SLOG. This represents the survivorship of trees directly removed by tree felling. For the time being, users should not set this variable in the header, because there is no reason for this number to be non-zero. In the future, if we implement resprouting in ED2, this may become relevant.
+* `SKID_S_GTHARV` - Collateral damage survivorship for plants with DBH greater than `SKID_DBH_THRESH`. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to zero.
+* `SKID_S_LTHARV` - Collateral damage survivorship for plants with DBH less than `SKID_DBH_THRESH`. This must be defined for each PFT listed in HARVEST.PFT. For clear-cut logging, set DBH to zero.
+* `FELLING_S_LTHARV` - Tree felling survivorship for plants with DBH less than `MINDBH_SLOG`. This represents the survivorship of trees directly impacted by the tree felling, within the footprint of the actual tree felling footprint. This must be defined for each PFT listed in HARVEST_PFT. For clear-cut logging, set DBH to zero.
+* `FELLING_S_GTHARV` - (**Deprecated**) Tree felling survivorship for plants with DBH greater than `MINDBH_SLOG`. This represents the survivorship of trees directly removed by tree felling. For the time being, users should not set this variable in the header, because there is no reason for this number to be non-zero. In the future, if we implement resprouting in ED2, this may become relevant.
+* `THIN_DBH_THRESH` - DBH threshold for canopy thinning. Typically, canopy thinning will selectively kill a large fraction of trees with DBH below the threshold.
+* `THIN_S_LTHARV` - Canopy thinning survivorship for trees with DBH less than `THIN_DBH_THRESH`. These are trees typically targeted for canopy thinning, so this should be a small number.
+* `THIN_S_GTHARV` - Canopy thinning survivorship for trees with DBH greater than `THIN_DBH_THRESH`. Typically this should be 1.0 and the code is mostly written with the assumption that canopy thinning has minimal impact by tree felling, so beware that if you make this number less than 1.0, thinning may overestimate the under storey survivorship. 
 
-<sup>&dagger;</sup> Variable names must be in capital letters, and can use either _ or . (e.g., the code will equally accept N_PFT_HARVEST or N.PFT.HARVEST)
+<sup>&dagger;</sup> Variable names must be in capital letters, and can use either _ or . (e.g., the code will equally accept `N_PFT_HARVEST` or `N.PFT.HARVEST`).
 
 
 Transition table:
