@@ -97,7 +97,7 @@ Below is an example of a meteorological header file for a single flux tower site
 ```
 
 
-## Instructions to generate drivers from single site data==
+## Instructions to generate drivers from single site data
 
 Some general `R` scripts that convert meteorological measurements to HDF5 are available [here](https://github.com/mpaiao/ED2_Support_Files/tree/master/tower_processing).  You must download the three `R` scripts and place them in the same directory:
 * `radutils.r`. Script with functions to decompose shortwave radiation.
