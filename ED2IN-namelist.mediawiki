@@ -411,6 +411,12 @@ Additional details on all the approaches can be found in [[Marthews et al. (2014
 * 0 -  No, use the standard size- and age-structure [[(Moorcroft et al. 2001)|https://dx.doi.org/10.1890/0012-9615(2001)071{$[$}0557:AMFSVD{$]$}2.0.CO;2]].  This is the recommended method for most applications.
 * 1 - <i>Big-leaf</i> ED [[Levine et al. 2016|https://dx.doi.org/10.1073/pnas.1511344112]]:  this will have no horizontal or vertical heterogeneities; 1 patch per PFT and 1 cohort per patch; no vertical growth, recruits will 'appear' instantaneously at maximum height. In case you set NL%IBIGLEAF=1, you MUST turn off the crown model (NL%CROWN_MOD = 0).
 |-
+|NL%ESAT_METHOD
+| This selects the method to use for computing vapour pressure at saturation.
+* 0 -  (<i>Deprecated</i>) Original ED2 formulation, based on [[Flatau et al. (1992)|https://doi.org/10.1175/1520-0450(1992)031<1507:PFTSVP>2.0.CO;2]]. This is not recommended because the function is not continuous at T = 0&deg;C.
+* 1 - (<b>ED-2.2 default</b>) Based on [[Murphy and Koop (2005)|https://doi.org/10.1256/qj.04.94]]. This is a fairly robust approach and it is continuous at the triple point. The main downside is that it makes the estimate slightly inconsistent with the second law of thermodynamics.
+* 2 - (<b>ED-2.2 alternative</b>) Based on [[Ambaum (2020)|https://doi.org/10.1002/qj.3899]]. This is intended to become the default. It is accurate, and uses the same assumptions as the definition of enthalpy and latent heat of vaporisation and sublimation, so it is consistent with the second law of thermodynamics. The only minor disadvantage is that the function is continuous but not differentiable at the fusion point.
+|-
 |NL%INTEGRATION_SCHEME
 |This determines how the fast time step is integrated.
 * 0 - (<i>Deprecated</i>) Euler step.  The fastest, but it has only a very crude estimate of time-step errors.
